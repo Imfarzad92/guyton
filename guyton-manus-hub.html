@@ -13,7 +13,7 @@
   --bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1c2420; --muted:#5b6660;
   --line:#ddd8cc; --accent:#0f6b4f; --accent-soft:#e3efe9; --gold:#8a6d1f; --gold-bg:#faf3da;
   --formula-bg:#eef3f6; --danger:#9c2b2b;
-  --radius:14px;
+  --radius:14px; --chbar-h:36px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#141816; --surface:#1e2421; --surface2:#262d29; --ink:#e8ece9; --muted:#a7b3ac;
@@ -37,7 +37,7 @@ header.top .meta a{color:var(--accent)}
 .verify h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent)}
 .verify p{margin:0 0 6px;font-size:.95rem}
 .verify p:last-child{margin-bottom:0}
-nav.toc{position:sticky;top:57px;z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+nav.toc{position:sticky;top:calc(var(--chbar-h,36px) + 57px);z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
 nav.toc .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 nav.toc .row::-webkit-scrollbar{display:none}
 nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;min-height:2.25rem;display:inline-flex;align-items:center}
@@ -62,7 +62,12 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-al
 th{background:var(--surface2);font-weight:700}
 .num{font-weight:700}
 footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
-.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.chapter-bar{position:sticky;top:0;z-index:30;height:var(--chbar-h,36px);display:flex;align-items:center;gap:8px;background:var(--bg);border-bottom:1px solid var(--line);font-size:.86rem;line-height:1.4;white-space:nowrap;overflow:hidden}
+.chapter-bar .ch-num{flex:0 0 auto;background:var(--accent);color:#fff;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:800;line-height:1.7}
+@media (prefers-color-scheme: dark){ .chapter-bar .ch-num{color:#0e241b} }
+.chapter-bar .ch-title{font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.chapter-bar .ch-src{color:var(--muted);font-weight:400;font-size:.8rem;overflow:hidden;text-overflow:ellipsis}
+.tabs{position:sticky;top:var(--chbar-h,36px);z-index:20;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
 .tabbtn{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 10px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 .tabbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme: dark){ .tabbtn.active{color:#0e241b} }
@@ -112,7 +117,8 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
   header.top h1{font-size:1.4rem}
   table{min-width:0}
 }
-@media print{ nav.toc,.tabs{display:none} section.page{break-inside:avoid;border:none} body{background:#fff} }
+@media (max-width:560px){ .chapter-bar .ch-src{display:none} }
+@media print{ nav.toc,.tabs,.chapter-bar{display:none} section.page{break-inside:avoid;border:none} body{background:#fff} }
 </style>
 </head>
 <body>
@@ -123,6 +129,8 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
   <p class="sub">Acid–Base Regulation · <img class="brand-logo logo-light" src="data:image/png;base64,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" alt="لوگوی Manus" width="800" height="600"><img class="brand-logo logo-dark" src="data:image/png;base64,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" alt="لوگوی Manus" width="800" height="600"> Manus</p>
   <p class="meta">خلاصه‌ی جامع فصل ۳۱ از فایل اشتراکی Manus · <a href="https://manus.im/share/file/fa1f3aaf-f487-475b-96a1-092c5b2b3b49" target="_blank" rel="noopener">فایل اصلی در Manus</a></p>
 </header>
+
+<div class="chapter-bar" role="region" aria-label="فصل جاری"><span class="ch-num">فصل ۳۱</span><span class="ch-title">تنظیم اسید–باز</span><span class="ch-src">· گایتون — Manus</span></div>
 
 <nav class="tabs" aria-label="بخش‌های اسپیس">
   <button class="tabbtn active" type="button" data-tab="summaries">خلاصه‌ها</button>
@@ -409,8 +417,8 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
   <button type="button" class="fc-btn" id="fcNext">بعدی →</button>
 </div>
 <div class="fc-marks">
-  <button type="button" class="fc-mark known" id="fcKnown">بلدم</button>
   <button type="button" class="fc-mark unknown" id="fcUnknown">بلد نیستم</button>
+  <button type="button" class="fc-mark known" id="fcKnown">بلدم</button>
 </div>
 <p class="fc-stats" id="fcStats"></p>
 </section>
