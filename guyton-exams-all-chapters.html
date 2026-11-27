@@ -28889,5 +28889,89 @@ renderReview();
   cg31RenderChallenging();
 })();
 </script>
+<script>
+(function () {
+  "use strict";
+  // Chapter-jump guard. Every exam iframe starts at min-height:900px and
+  // grows to its full height when its srcdoc finishes loading. When a
+  // chapter is picked from the top nav (or the page is opened with a
+  // #chNN hash) before the exams above it have grown, the browser lands
+  // on the target's pre-growth position; the exams above then expand and
+  // push the target down, so an earlier chapter's exam ends up on screen
+  // while the chapter bar still names the picked chapter. While a target
+  // is active, keep re-aligning to it as iframes load/grow, until the
+  // layout settles or the reader scrolls by hand.
+  var frames = Array.prototype.slice.call(document.querySelectorAll('section.chapter iframe'));
+  if (!frames.length) return;
+  var loaded = frames.map(function (f) {
+    try { return !!(f.contentDocument && f.contentDocument.readyState === 'complete'); }
+    catch (e) { return false; }
+  });
+  var target = null;      // section element being followed
+  var timer = null;
+  var deadline = 0;
+  var lastTop = null;
+  var stableHits = 0;
+
+  function allLoaded() {
+    for (var i = 0; i < loaded.length; i++) if (!loaded[i]) return false;
+    return true;
+  }
+  function stop() {
+    target = null;
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function align() {
+    if (!target) return;
+    var rect = target.getBoundingClientRect();
+    var margin = 132; // .chapter scroll-margin-top
+    // Only correct downward drift (growth above pushed the target down);
+    // never pull the reader back up.
+    if (rect.top > margin + 8) {
+      try { target.scrollIntoView({ block: 'start' }); }
+      catch (e) { target.scrollIntoView(); }
+    }
+    // Settle check: same absolute position twice in a row, all frames in.
+    var top = rect.top + window.pageYOffset;
+    if (allLoaded() && lastTop !== null && Math.abs(top - lastTop) < 2) {
+      stableHits++;
+      if (stableHits >= 3) { stop(); return; }
+    } else {
+      stableHits = 0;
+    }
+    lastTop = top;
+    if (Date.now() > deadline) stop();
+  }
+  function follow(id) {
+    var sec = id && document.getElementById(id);
+    if (!sec || !sec.classList || !sec.classList.contains('chapter')) { stop(); return; }
+    target = sec;
+    lastTop = null;
+    stableHits = 0;
+    deadline = Date.now() + 30000;
+    if (!timer) timer = setInterval(align, 200);
+    align();
+  }
+  frames.forEach(function (f, i) {
+    f.addEventListener('load', function () { loaded[i] = true; align(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.topbar nav a[href^="#ch"]'), function (a) {
+    a.addEventListener('click', function () { follow(a.getAttribute('href').slice(1)); });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').slice(1);
+    if (h.indexOf('ch') === 0) follow(h);
+  });
+  // Any deliberate scroll gesture hands control back to the reader.
+  ['wheel', 'touchmove'].forEach(function (ev) {
+    window.addEventListener(ev, stop, { passive: true });
+  });
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(e.key) >= 0) stop();
+  });
+  var initial = (location.hash || '').slice(1);
+  if (initial.indexOf('ch') === 0) follow(initial);
+})();
+</script>
 </body>
 </html>
