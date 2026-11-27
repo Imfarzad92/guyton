@@ -62,13 +62,50 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .cg31-wrap .qtools { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 12px; }
 .cg31-wrap .markbtn { border:1px solid var(--cg-line); background:var(--cg-surface); color:var(--cg-muted); border-radius:999px; padding:6px 14px; font-family:inherit; font-size:.88rem; font-weight:700; cursor:pointer; min-height:2.25rem; }
 .cg31-wrap .markbtn.on { background:var(--cg-gold-bg); border-color:var(--cg-gold); color:var(--cg-gold); }
+
+.cq-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; font-size: 11pt; }
+.cq-toolbar .cnt { background: #b3402a; color: #fff; border-radius: 20px; padding: 2px 12px; font-weight: 800; font-size: 11pt; }
+.cq-btn { border: 1px solid #0b3d62; background: #fff; color: #0b3d62; border-radius: 10px; padding: 6px 14px; font-size: 10.5pt; font-family: inherit; cursor: pointer; }
+.cq-btn:hover { background: #eef5fb; }
+.cq-empty { background: #faf7f1; border: 1px dashed #c9bda9; border-radius: 14px; padding: 26px 20px; text-align: center; color: #555; line-height: 2; margin-top: 12px; font-size: 11pt; }
+.cq-group { margin-top: 20px; }
+.cq-group > h3 { color: #0b3b5e; font-size: 13pt; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cq-group > h3 .cnt { background: #0b3d62; color: #fff; border-radius: 20px; padding: 1px 11px; font-size: 10pt; font-weight: 800; }
+.cq-card { background: #fbf8f2; border: 1px solid #e2d9cb; border-radius: 14px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
+.cq-card.wrong { border-right: 5px solid #b3402a; }
+.cq-card.unanswered { border-right: 5px solid #8a6d1d; }
+.cq-card.marked { border-right: 5px solid #0b3d62; }
+.cq-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cq-qnum { background: #0b3b5e; color: #fff; min-width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; padding: 0 5px; box-sizing: border-box; }
+.cq-chap { font-size: 10pt; color: #555; font-weight: 700; }
+.cq-topic { color: #0b3d62; font-size: 10.5pt; font-weight: 700; }
+.cq-badge { background: #f3e3d3; color: #7a4a12; border-radius: 12px; padding: 1px 9px; font-size: 9.5pt; font-weight: 700; }
+.cq-badge.bad { background: #fbe3df; color: #8f2b1d; }
+.cq-badge.skip { background: #fdf3d0; color: #6d5410; }
+.cq-badge.star { background: #e2eefb; color: #0b3d62; }
+.cq-status { margin: 10px 0 0; padding: 7px 12px; border-radius: 10px; font-size: 11pt; font-weight: 800; }
+.cq-status.ok { background: #e7f4ea; color: #1d6b34; border: 1px solid #7cb98d; }
+.cq-status.bad { background: #fbe3df; color: #8f2b1d; border: 1px solid #d89a90; }
+.cq-status.skip { background: #fdf3d0; color: #6d5410; border: 1px solid #d9c27a; }
+.cq-status.na { background: #ececec; color: #555; border: 1px solid #ccc; }
+.cq-qtext { font-size: 12pt; line-height: 2; margin: 10px 0 6px; }
+.cq-opts { margin: 10px 0 4px; display: grid; gap: 6px; }
+.cq-opt { display: flex; gap: 8px; align-items: baseline; border: 1px solid #e2d9cb; border-radius: 10px; padding: 7px 10px; font-size: 11pt; line-height: 1.8; background: #fff; }
+.cq-opt .cq-bullet { font-weight: 800; color: #0b3d62; flex: 0 0 auto; }
+.cq-opt.is-correct { background: #e7f4ea; border-color: #7cb98d; }
+.cq-opt.is-wrong { background: #fbe3df; border-color: #d89a90; }
+.cq-opt .opt-tag { font-size: 9.5pt; font-weight: 800; color: #1d6b34; margin-inline-start: auto; white-space: nowrap; }
+.cq-opt.is-wrong .opt-tag { color: #8f2b1d; }
+.cq-exp { background: #fff; border: 1px solid #eee3cf; border-radius: 10px; padding: 10px 12px; font-size: 11pt; line-height: 2; margin: 8px 0 0; }
+.cq-jump { margin-top: 10px; border: 1px solid #0b3d62; background: #fff; color: #0b3d62; border-radius: 10px; padding: 5px 12px; font-size: 10.5pt; font-family: inherit; cursor: pointer; }
+.cq-jump:hover { background: #eef5fb; }
 </style>
 </head>
 <body id="top">
 <header class="topbar">
 <h1>آزمون‌های جامع گایتون</h1>
 <div class="sub">۲۶ فصل · هر فصل ۳۰ سؤال · ۷۸۰ سؤال · سطح لیسانس به پزشکی</div>
-<nav><a href="#ch02">فصل ۲</a> <a href="#ch04">فصل ۴</a> <a href="#ch05">فصل ۵</a> <a href="#ch06">فصل ۶</a> <a href="#ch07">فصل ۷</a> <a href="#ch08">فصل ۸</a> <a href="#ch09">فصل ۹</a> <a href="#ch10">فصل ۱۰</a> <a href="#ch11">فصل ۱۱</a> <a href="#ch12">فصل ۱۲</a> <a href="#ch14">فصل ۱۴</a> <a href="#ch15">فصل ۱۵</a> <a href="#ch16">فصل ۱۶</a> <a href="#ch17">فصل ۱۷</a> <a href="#ch18">فصل ۱۸</a> <a href="#ch19">فصل ۱۹</a> <a href="#ch20">فصل ۲۰</a> <a href="#ch21">فصل ۲۱</a> <a href="#ch24">فصل ۲۴</a> <a href="#ch25">فصل ۲۵</a> <a href="#ch26">فصل ۲۶</a> <a href="#ch27">فصل ۲۷</a> <a href="#ch28">فصل ۲۸</a> <a href="#ch29">فصل ۲۹</a> <a href="#ch30">فصل ۳۰</a> <a href="#ch31">فصل ۳۱</a></nav>
+<nav><a href="#challenging">سوالات چالشی</a> <a href="#ch02">فصل ۲</a> <a href="#ch04">فصل ۴</a> <a href="#ch05">فصل ۵</a> <a href="#ch06">فصل ۶</a> <a href="#ch07">فصل ۷</a> <a href="#ch08">فصل ۸</a> <a href="#ch09">فصل ۹</a> <a href="#ch10">فصل ۱۰</a> <a href="#ch11">فصل ۱۱</a> <a href="#ch12">فصل ۱۲</a> <a href="#ch14">فصل ۱۴</a> <a href="#ch15">فصل ۱۵</a> <a href="#ch16">فصل ۱۶</a> <a href="#ch17">فصل ۱۷</a> <a href="#ch18">فصل ۱۸</a> <a href="#ch19">فصل ۱۹</a> <a href="#ch20">فصل ۲۰</a> <a href="#ch21">فصل ۲۱</a> <a href="#ch24">فصل ۲۴</a> <a href="#ch25">فصل ۲۵</a> <a href="#ch26">فصل ۲۶</a> <a href="#ch27">فصل ۲۷</a> <a href="#ch28">فصل ۲۸</a> <a href="#ch29">فصل ۲۹</a> <a href="#ch30">فصل ۳۰</a> <a href="#ch31">فصل ۳۱</a></nav>
 <div class="chapbar"><span class="cb-tag">فصل جاری:</span> <span class="cb-name" id="nowChapter">فصل ۲ — سلول و عملکردهای آن</span></div>
 </header>
 <main>
@@ -28613,6 +28650,14 @@ renderReview();
 <div class="srcview" hidden><div class="srcpane" data-pane="chatgpt" hidden><div class="cg31-wrap"><div class="scorebar"><span id="cg31-scoreText">پاسخ‌داده‌شده: ۰ از ۳۰ · درست: ۰</span><button id="cg31-resetQuiz" type="button">شروع دوباره</button></div><div id="cg31-quiz"></div></div></div><p class="src-empty" hidden></p></div>
 <p class="totop"><a href="#top">↑ بازگشت به بالا</a></p>
 </section>
+<section class="chapter" id="challenging">
+<h2>سوالات چالشی</h2>
+<p class="count">سؤال‌های نشان‌شده (★)، بی‌پاسخ و اشتباه از هر ۲۶ فصل آزمون — یکجا، با فصل و دلیل چالشی بودن هر سؤال</p>
+<div class="cq-toolbar"><span>مجموع سؤال‌های چالشی: <span class="cnt" id="cqTotal">۰</span></span><button class="cq-btn" id="cqRefresh" type="button">به‌روزرسانی</button></div>
+<div id="cqList"></div>
+<div class="cq-empty" id="cqEmpty">هنوز سؤال چالشی‌ای اینجا نیست.<br>تو هر فصل، سؤال‌ها را با دکمهٔ «نشان مرور» علامت بزن یا آزمون را تصحیح کن تا سؤال‌های اشتباه و بی‌پاسخ اینجا جمع شوند. اگر سؤالی را درست جواب بدهی یا نشانش را برداری، از اینجا می‌رود.</div>
+<p class="totop"><a href="#top">↑ بازگشت به بالا</a></p>
+</section>
 </main>
 <script>
 (function(){
@@ -28971,6 +29016,255 @@ renderReview();
   });
   var initial = (location.hash || '').slice(1);
   if (initial.indexOf('ch') === 0) follow(initial);
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // «سوالات چالشی»: gathers every flagged (★), wrong and — once an exam
+  // has been graded — unanswered question from all 26 chapter exams into
+  // the #challenging section. Exam state lives in each exam iframe's
+  // localStorage record ({answers, marks}); question text, options, the
+  // answer key and explanations are read from the loaded exam DOMs.
+  // Grading state is not part of the exams' saved record, so chapters
+  // observed in the graded state are remembered in a small record of
+  // their own; a chapter drops out of it when its exam is reset.
+  var LETTERS = ["الف", "ب", "ج", "د"];
+  var FA = "۰۱۲۳۴۵۶۷۸۹";
+  function fa(n) { return String(n).split("").map(function (d) { return FA[+d] || d; }).join(""); }
+  var REC_KEY = "guyton-exams-challenging-v1";
+  var listEl = document.getElementById("cqList");
+  var emptyEl = document.getElementById("cqEmpty");
+  var totalEl = document.getElementById("cqTotal");
+  var refreshBtn = document.getElementById("cqRefresh");
+  if (!listEl || !emptyEl || !totalEl) return;
+
+  var chapters = [];
+  Array.prototype.forEach.call(document.querySelectorAll("section.chapter"), function (sec) {
+    var m = /^ch(\d+)$/.exec(sec.id || "");
+    if (!m) return;
+    var frame = sec.querySelector("iframe");
+    if (!frame) return;
+    var h = sec.querySelector("h2");
+    chapters.push({
+      id: sec.id,
+      num: parseInt(m[1], 10),
+      section: sec,
+      frame: frame,
+      title: h ? h.textContent.replace(/\s+/g, " ").trim() : ("فصل " + fa(parseInt(m[1], 10))),
+      meta: null
+    });
+  });
+  chapters.sort(function (a, b) { return a.num - b.num; });
+  if (!chapters.length) return;
+
+  function storeRaw(ch) {
+    var base = "guyton-ch" + (ch.num < 10 ? "0" : "") + ch.num + "-quiz-";
+    try {
+      return localStorage.getItem(base + "v1") || localStorage.getItem(base + "v2");
+    } catch (e) { return null; }
+  }
+  function loadRecord() {
+    try {
+      var raw = localStorage.getItem(REC_KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.submitted)) return d.submitted;
+      }
+    } catch (e) {}
+    return [];
+  }
+  var submittedSeen = loadRecord();
+  function saveRecord() {
+    try { localStorage.setItem(REC_KEY, JSON.stringify({ submitted: submittedSeen })); } catch (e) {}
+  }
+
+  function extractMeta(ch) {
+    if (ch.meta) return ch.meta;
+    try {
+      var doc = ch.frame.contentDocument;
+      if (!doc) return null;
+      var cards = doc.querySelectorAll(".qcard");
+      if (!cards.length) return null;
+      var keys = doc.querySelectorAll("#keyGrid .key span");
+      var ansCards = doc.querySelectorAll(".answer-card");
+      var qs = [];
+      for (var i = 0; i < cards.length; i++) {
+        var topicEl = cards[i].querySelector(".topic");
+        var qEl = cards[i].querySelector(".qtext");
+        var opts = [];
+        Array.prototype.forEach.call(cards[i].querySelectorAll(".option .opt-text"), function (o) { opts.push(o.textContent.trim()); });
+        var ans = -1;
+        if (keys[i]) ans = LETTERS.indexOf(keys[i].textContent.trim());
+        var exp = "";
+        if (ansCards[i]) {
+          var body = ansCards[i].querySelector(".answer-body");
+          exp = body ? body.textContent.replace(/\s+/g, " ").trim() : "";
+        }
+        qs.push({
+          topic: topicEl ? topicEl.textContent.trim() : "",
+          q: qEl ? qEl.textContent.replace(/\s+/g, " ").trim() : "",
+          options: opts,
+          answer: ans,
+          explain: exp
+        });
+      }
+      ch.meta = qs;
+      return qs;
+    } catch (e) { return null; }
+  }
+
+  function liveSubmitted(ch) {
+    try {
+      var doc = ch.frame.contentDocument;
+      if (!doc) return false;
+      if (doc.querySelector("#scorePanel.on")) return true;
+      if (doc.querySelector(".qcard.correct, .qcard.wrong, .qcard.unanswered")) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function collect() {
+    var items = [];
+    var recordChanged = false;
+    chapters.forEach(function (ch) {
+      var raw = storeRaw(ch);
+      if (!raw) {
+        var ix = submittedSeen.indexOf(ch.id);
+        if (ix >= 0) { submittedSeen.splice(ix, 1); recordChanged = true; }
+        return;
+      }
+      var st = null;
+      try { st = JSON.parse(raw); } catch (e) {}
+      if (!st) return;
+      var meta = extractMeta(ch);
+      if (!meta) return;
+      var submitted = !!st.submitted || submittedSeen.indexOf(ch.id) >= 0 || liveSubmitted(ch);
+      if (submitted && submittedSeen.indexOf(ch.id) < 0) { submittedSeen.push(ch.id); recordChanged = true; }
+      var marks = {};
+      (Array.isArray(st.marks) ? st.marks : []).forEach(function (x) { marks[x] = true; });
+      var answers = Array.isArray(st.answers) ? st.answers : [];
+      meta.forEach(function (q, i) {
+        var a = i < answers.length ? answers[i] : null;
+        var answered = a !== null && a !== undefined;
+        var marked = !!marks[i];
+        var wrong = answered && q.answer >= 0 && Number(a) !== q.answer;
+        var unanswered = !answered && submitted;
+        if (!marked && !wrong && !unanswered) return;
+        items.push({ ch: ch, index: i, q: q, ans: answered ? Number(a) : null, marked: marked, wrong: wrong, unanswered: unanswered });
+      });
+    });
+    if (recordChanged) saveRecord();
+    return items;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function jumpTo(ch, idx) {
+    var museBtn = ch.section.querySelector('.srcsel-btn[data-src="muse"]');
+    if (museBtn && ch.frame.style.display === "none") museBtn.click();
+    try { ch.section.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { ch.section.scrollIntoView(); }
+    setTimeout(function () {
+      try {
+        var doc = ch.frame.contentDocument;
+        var target = doc && doc.getElementById("q" + (idx + 1));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {}
+    }, 500);
+  }
+
+  function render() {
+    var items = collect();
+    totalEl.textContent = fa(items.length);
+    emptyEl.style.display = items.length ? "none" : "";
+    listEl.innerHTML = "";
+    var byChapter = {};
+    items.forEach(function (it) { (byChapter[it.ch.id] = byChapter[it.ch.id] || []).push(it); });
+    var n = 0;
+    chapters.forEach(function (ch) {
+      var group = byChapter[ch.id];
+      if (!group || !group.length) return;
+      var g = el("div", "cq-group");
+      var h = el("h3");
+      h.appendChild(document.createTextNode(ch.title + " "));
+      h.appendChild(el("span", "cnt", fa(group.length)));
+      g.appendChild(h);
+      group.forEach(function (it) {
+        n++;
+        var q = it.q;
+        var cls = it.wrong ? "wrong" : (it.unanswered ? "unanswered" : "marked");
+        var card = el("article", "cq-card " + cls);
+        var head = el("div", "cq-head");
+        head.appendChild(el("span", "cq-qnum", fa(n)));
+        head.appendChild(el("span", "cq-chap", "فصل " + fa(ch.num) + " · سؤال " + fa(it.index + 1)));
+        if (q.topic) head.appendChild(el("span", "cq-topic", q.topic));
+        if (it.marked) head.appendChild(el("span", "cq-badge star", "★ نشان‌شده"));
+        if (it.wrong) head.appendChild(el("span", "cq-badge bad", "✗ غلط"));
+        if (it.unanswered) head.appendChild(el("span", "cq-badge skip", "بی‌پاسخ"));
+        card.appendChild(head);
+        var status, scls;
+        if (it.ans !== null && it.wrong) { status = "✗ اشتباه جواب دادی"; scls = "bad"; }
+        else if (it.ans !== null) { status = "✓ درست جواب دادی"; scls = "ok"; }
+        else if (it.unanswered) { status = "بی‌پاسخ گذاشتی"; scls = "skip"; }
+        else { status = "هنوز جواب ندادی"; scls = "na"; }
+        card.appendChild(el("p", "cq-status " + scls, status));
+        card.appendChild(el("p", "cq-qtext", q.q));
+        var opts = el("div", "cq-opts");
+        q.options.forEach(function (opt, j) {
+          var o = el("div", "cq-opt");
+          if (j === q.answer) o.classList.add("is-correct");
+          if (it.ans !== null && j === it.ans && it.wrong) o.classList.add("is-wrong");
+          o.appendChild(el("span", "cq-bullet", LETTERS[j]));
+          o.appendChild(el("span", null, opt));
+          if (j === q.answer) o.appendChild(el("span", "opt-tag", "پاسخ درست"));
+          else if (it.ans !== null && j === it.ans) o.appendChild(el("span", "opt-tag", "پاسخ شما"));
+          opts.appendChild(o);
+        });
+        card.appendChild(opts);
+        if (q.explain) card.appendChild(el("p", "cq-exp", q.explain));
+        var jump = el("button", "cq-jump", "رفتن به سؤال");
+        jump.type = "button";
+        (function (ch2, idx) {
+          jump.addEventListener("click", function () { jumpTo(ch2, idx); });
+        })(ch, it.index);
+        card.appendChild(jump);
+        g.appendChild(card);
+      });
+      listEl.appendChild(g);
+    });
+  }
+
+  var lastSig = null;
+  function signature() {
+    var parts = [];
+    chapters.forEach(function (ch) {
+      parts.push(storeRaw(ch) || "");
+      parts.push(liveSubmitted(ch) ? "1" : "0");
+      parts.push(extractMeta(ch) ? "m" : "-");
+    });
+    return parts.join("|");
+  }
+  function tick() {
+    var sig = null;
+    try { sig = signature(); } catch (e) {}
+    if (sig !== lastSig) { lastSig = sig; render(); }
+  }
+  chapters.forEach(function (ch) {
+    ch.frame.addEventListener("load", function () { lastSig = null; tick(); });
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key && /^guyton-ch\d+-quiz-v\d+$/.test(e.key)) { lastSig = null; tick(); }
+  });
+  window.addEventListener("focus", tick);
+  if (refreshBtn) refreshBtn.addEventListener("click", function () { lastSig = null; tick(); });
+  setInterval(tick, 2000);
+  tick();
 })();
 </script>
 </body>
