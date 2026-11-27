@@ -94,6 +94,17 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .uv-btn.ghost.src31-unk.unkon { background: #b3402a; border-color: #b3402a; color: #fff; }
 .uv-btn.ghost.src31-kn.knon { background: #0e7c7b; border-color: #0e7c7b; color: #fff; }
 .uv-btn.ghost.src31-fl.flagon { background: #d97706; border-color: #d97706; color: #fff; }
+.deck-card.deck-flagged { box-shadow: 0 0 0 2.5px #d97706; }
+.uv-btn.ghost.deck-unk.unkon { background: #b3402a; border-color: #b3402a; color: #fff; }
+.uv-btn.ghost.deck-kn.knon { background: #0e7c7b; border-color: #0e7c7b; color: #fff; }
+.uv-btn.ghost.deck-fl.flagon { background: #d97706; border-color: #d97706; color: #fff; }
+.deck-tools { margin: 0 0 12px; }
+.deck-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.deck-chip { font-family: inherit; font-size: 10.5pt; padding: 4px 14px; border-radius: 20px; border: 1.5px solid #0b3d62; background: #fff; color: #0b3d62; cursor: pointer; }
+.deck-chip:hover { background: #eef5fb; }
+.deck-chip.active { background: #0b3d62; color: #fff; }
+.deck-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.deck-meta .count { margin: 0; }
 </style>
 </head>
 <body id="top">
@@ -16292,7 +16303,7 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     if (entry.src.type === 'iframes' && item.chapter) {
       var cur = !!readSet(item.chapter.ukey)[item.num];
       if (cur === on) { renderAll(); return; }
-      if (clickInChapter(item, '.unknown-btn, .enh-unk')) { setTimeout(renderAll, 80); return; }
+      if (clickInChapter(item, '.unknown-btn, .enh-unk')) { setTimeout(function () { renderAll(); if (window.__syncDeck) window.__syncDeck(item.sectionId); }, 150); return; }
       var s = readSet(item.chapter.ukey);
       if (on) s[item.num] = true; else delete s[item.num];
       writeSet(item.chapter.ukey, s);
@@ -16307,7 +16318,7 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     if (entry.src.type === 'iframes' && item.chapter) {
       var cur = !!readSet(item.chapter.fkey)[item.num];
       if (cur === on) { renderAll(); return; }
-      if (clickInChapter(item, '.enh-flag')) { setTimeout(renderAll, 80); return; }
+      if (clickInChapter(item, '.enh-flag')) { setTimeout(function () { renderAll(); if (window.__syncDeck) window.__syncDeck(item.sectionId); }, 150); return; }
       var s = readSet(item.chapter.fkey);
       if (on) s[item.num] = true; else delete s[item.num];
       writeSet(item.chapter.fkey, s);
@@ -16451,6 +16462,7 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     zeroText: 'هیچ کارت چالشی‌ای نیست'
   });
   function renderAll() { renderChallenging(); }
+  window.__renderViews = renderAll;
   ['cvRefresh'].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', renderAll);
@@ -16664,11 +16676,14 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
   }
   function select(src) {
     btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-src31') === src); });
+    var deck = sec.querySelector('.deck-native');
     if (src === 'self') {
-      frame.style.display = '';
+      if (deck && deck.childNodes.length) { deck.hidden = false; frame.style.display = 'none'; }
+      else frame.style.display = '';
       alt.hidden = true;
       return;
     }
+    if (deck) deck.hidden = true;
     frame.style.display = 'none';
     alt.hidden = false;
     if (src === 'manus') renderManus();
@@ -16706,11 +16721,14 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     }
     function select(src) {
       btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-src') === src); });
+      var deck = sec.querySelector('.deck-native');
       if (src === 'self') {
-        frame.style.display = '';
+        if (deck && deck.childNodes.length) { deck.hidden = false; frame.style.display = 'none'; }
+        else frame.style.display = '';
         alt.hidden = true;
         return;
       }
+      if (deck) deck.hidden = true;
       frame.style.display = 'none';
       alt.hidden = false;
       if (src === 'manus') showEmpty('هنوز فلش‌کارتی از Manus برای این فصل اینجا نیست');
@@ -16720,6 +16738,288 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     btns.forEach(function (b) {
       b.addEventListener('click', function () { select(b.getAttribute('data-src')); });
     });
+  });
+})();
+</script>
+<script>
+// Native «Muse» decks: every chapter's own cards are re-rendered here, in the
+// main document, with the very same card component as the Manus cards
+// (.uv-card: same badges, colours, corners and button row), so dragging a
+// finger over the cards scrolls the page smoothly — inside the old iframes
+// the gesture was swallowed by the frame and only empty areas scrolled.
+// Card data (question / answer / topic) is read from each deck's own
+// snapshot (window.__enhCards — the same data the «کارت‌های چالشی» view
+// uses), and the «بلد نیستم» / «بلدم» / «⚑ نشان‌دار» buttons drive the
+// hidden deck's own buttons, so all marks keep their existing storage keys
+// and behaviour, and the topic filter + «بلدم» progress stay. If a deck's
+// data never becomes ready, its iframe simply stays visible as before.
+(function () {
+  var KEYS = {
+    ch02: ['guyton-ch2-unknown', 'guyton-ch2-flagged'],
+    ch04: ['guyton-ch4-unknown', 'guyton-ch4-flagged'],
+    ch05: ['guyton-ch5-unknown', 'guyton-ch5-flagged'],
+    ch06: ['guyton-ch6-unknown', 'guyton-ch6-flagged'],
+    ch07: ['guyton-ch7-unknown', 'guyton-ch7-flagged'],
+    ch08: ['guyton-ch8-unknown', 'guyton-ch8-flagged'],
+    ch09: ['guyton-ch9-unknown', 'guyton-ch9-flagged'],
+    ch10: ['guyton-ch10-unknown', 'guyton-ch10-flagged'],
+    ch11: ['guyton-ch11-unknown', 'guyton-ch11-flagged'],
+    ch12: ['guyton-ch12-unknown', 'guyton-ch12-flagged'],
+    ch14: ['guyton-ch14-unknown', 'guyton-ch14-flagged'],
+    ch15: ['guyton-ch15-unknown', 'guyton-ch15-flagged'],
+    ch16: ['guyton-ch16-unknown', 'guyton-ch16-flagged'],
+    ch17: ['guyton-ch17-unknown', 'guyton-ch17-flagged'],
+    ch18: ['guyton-ch18-unknown', 'guyton-ch18-flagged'],
+    ch19: ['guyton-ch19-unknown', 'guyton-ch19-flagged'],
+    ch20: ['guyton-ch20-unknown', 'guyton-ch20-flagged'],
+    ch21: ['guyton-ch21-unknown', 'guyton-ch21-flagged'],
+    ch24: ['guyton-ch24-unknown', 'guyton-ch24-flagged'],
+    ch25: ['guyton-ch25-unknown', 'guyton-ch25-flagged'],
+    ch26: ['guyton-ch26-unknown', 'guyton-ch26-flagged'],
+    ch27: ['guyton-ch27-unknown', 'guyton-ch27-flagged'],
+    ch28: ['guyton-ch28-unknown', 'guyton-ch28-flagged'],
+    ch29: ['guyton-ch29-unknown', 'guyton-ch29-flagged'],
+    ch30: ['guyton-ch30-hub-unknown', 'guyton-ch30-flagged'],
+    ch31: ['guyton-ch31-hub-unknown', 'guyton-ch31-flagged']
+  };
+  var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
+  function readSet(k) {
+    var s = {};
+    if (!k) return s;
+    try { (JSON.parse(localStorage.getItem(k) || '[]')).forEach(function (x) { s[String(x)] = 1; }); } catch (e) {}
+    return s;
+  }
+  var decks = {};
+  window.__syncDeck = function (sectionId) { var d = decks[sectionId]; if (d) d.syncAll(); };
+  window.addEventListener('storage', function () {
+    Object.keys(decks).forEach(function (id) { decks[id].syncAll(); });
+  });
+  function frameCard(frame, num) {
+    var doc = null;
+    try { doc = frame.contentDocument; } catch (e) {}
+    if (!doc) return null;
+    return doc.querySelector('[data-enh-num="' + num + '"]');
+  }
+  function clickInFrame(frame, num, selector) {
+    var card = frameCard(frame, num);
+    var btn = card ? card.querySelector(selector) : null;
+    if (btn) { btn.click(); return true; }
+    return false;
+  }
+  function buildDeck(sec, frame, data) {
+    var sectionId = sec.id;
+    if (decks[sectionId]) return;
+    var keys = KEYS[sectionId] || [null, null];
+    var UKEY = keys[0], FKEY = keys[1];
+    var nums = Object.keys(data).filter(function (n) { return data[n] && data[n].q; }).sort(function (a, b) { return Number(a) - Number(b); });
+    if (!nums.length) return;
+    var wrap = sec.querySelector('.deck-native');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'deck-native';
+      frame.parentNode.insertBefore(wrap, frame);
+    }
+    wrap.innerHTML = '';
+    var tools = document.createElement('div');
+    tools.className = 'deck-tools';
+    var chipsRow = document.createElement('div');
+    chipsRow.className = 'deck-chips';
+    tools.appendChild(chipsRow);
+    var meta = document.createElement('div');
+    meta.className = 'deck-meta';
+    var prog = document.createElement('p');
+    prog.className = 'count';
+    meta.appendChild(prog);
+    var resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'uv-refresh';
+    resetBtn.textContent = 'شروع دوبارهٔ «بلدم»‌ها';
+    meta.appendChild(resetBtn);
+    tools.appendChild(meta);
+    wrap.appendChild(tools);
+    var grid = document.createElement('div');
+    grid.className = 'uv-grid';
+    wrap.appendChild(grid);
+    var cardSyncs = {};
+    var cardEls = {};
+    var activeCat = 'همه';
+    function syncProgress() {
+      var known = 0;
+      nums.forEach(function (n) {
+        var c = frameCard(frame, n);
+        if (c && c.classList.contains('known')) known++;
+      });
+      prog.textContent = fa(known) + ' از ' + fa(nums.length) + ' بلدم';
+    }
+    var viewsTimer = null;
+    function refreshViews() {
+      if (!window.__renderViews) return;
+      clearTimeout(viewsTimer);
+      viewsTimer = setTimeout(window.__renderViews, 200);
+    }
+    function buildCard(num) {
+      var c = data[num];
+      var el = document.createElement('article');
+      el.className = 'uv-card deck-card';
+      var badges = document.createElement('div');
+      badges.className = 'uv-badges';
+      function badge(t, cls, ltr) {
+        var b = document.createElement('span');
+        b.className = 'uv-badge' + (cls ? ' ' + cls : '');
+        if (ltr) b.dir = 'ltr';
+        b.textContent = t;
+        badges.appendChild(b);
+      }
+      badge('Muse', 'src', true);
+      badge('کارت ' + fa(num));
+      if (c.cat) badge(c.cat);
+      el.appendChild(badges);
+      var q = document.createElement('p');
+      q.className = 'uv-q';
+      q.innerHTML = c.q;
+      el.appendChild(q);
+      var a = document.createElement('div');
+      a.className = 'uv-a';
+      a.innerHTML = c.a;
+      el.appendChild(a);
+      var row = document.createElement('div');
+      row.className = 'uv-btns';
+      var showBtn = document.createElement('button');
+      showBtn.type = 'button';
+      showBtn.className = 'uv-btn';
+      showBtn.textContent = 'نمایش جواب';
+      function toggleAnswer() {
+        var open = el.classList.toggle('open');
+        showBtn.textContent = open ? 'پنهان‌کردن جواب' : 'نمایش جواب';
+      }
+      showBtn.addEventListener('click', toggleAnswer);
+      // Tapping the card itself shows/hides the answer, like the Manus cards;
+      // taps on the mark buttons do not.
+      el.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('button')) return;
+        toggleAnswer();
+      });
+      el.tabIndex = 0;
+      el.addEventListener('keydown', function (e) {
+        if (e.target !== el) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAnswer(); }
+      });
+      row.appendChild(showBtn);
+      var unkBtn = document.createElement('button');
+      unkBtn.type = 'button';
+      unkBtn.className = 'uv-btn ghost deck-unk';
+      var knBtn = document.createElement('button');
+      knBtn.type = 'button';
+      knBtn.className = 'uv-btn ghost deck-kn';
+      var flBtn = document.createElement('button');
+      flBtn.type = 'button';
+      flBtn.className = 'uv-btn ghost deck-fl';
+      function sync() {
+        var U = readSet(UKEY), F = readSet(FKEY);
+        unkBtn.textContent = U[num] ? '✓ بلد نیستم' : 'بلد نیستم';
+        unkBtn.classList.toggle('unkon', !!U[num]);
+        flBtn.textContent = F[num] ? '⚑ نشان‌دار ✓' : '⚑ نشان‌دار';
+        flBtn.classList.toggle('flagon', !!F[num]);
+        el.classList.toggle('deck-flagged', !!F[num]);
+        var fc = frameCard(frame, num);
+        var known = !!(fc && fc.classList.contains('known'));
+        knBtn.textContent = known ? '✓ بلدم' : 'بلدم';
+        knBtn.classList.toggle('knon', known);
+      }
+      function afterMark() {
+        setTimeout(function () { sync(); syncProgress(); }, 250);
+        setTimeout(function () { sync(); syncProgress(); refreshViews(); }, 850);
+      }
+      unkBtn.addEventListener('click', function () { clickInFrame(frame, num, '.enh-unk'); afterMark(); });
+      knBtn.addEventListener('click', function () { clickInFrame(frame, num, '.known-btn, .btn-known, .knownBtn, .knownbtn'); afterMark(); });
+      flBtn.addEventListener('click', function () { clickInFrame(frame, num, '.enh-flag'); afterMark(); });
+      // Button order matches the Manus cards: «بلد نیستم», then «بلدم», then flag.
+      row.appendChild(unkBtn);
+      row.appendChild(knBtn);
+      row.appendChild(flBtn);
+      el.appendChild(row);
+      cardSyncs[num] = sync;
+      cardEls[num] = el;
+      sync();
+      return el;
+    }
+    nums.forEach(function (n) { grid.appendChild(buildCard(n)); });
+    var cats = [];
+    nums.forEach(function (n) { var ct = data[n].cat || ''; if (ct && cats.indexOf(ct) === -1) cats.push(ct); });
+    function applyFilter() {
+      nums.forEach(function (n) {
+        cardEls[n].style.display = (activeCat === 'همه' || (data[n].cat || '') === activeCat) ? '' : 'none';
+      });
+      chipsRow.querySelectorAll('.deck-chip').forEach(function (ch) {
+        ch.classList.toggle('active', ch.getAttribute('data-cat') === activeCat);
+      });
+    }
+    function chip(label) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'deck-chip';
+      b.setAttribute('data-cat', label);
+      b.textContent = label;
+      b.addEventListener('click', function () { activeCat = label; applyFilter(); });
+      chipsRow.appendChild(b);
+    }
+    if (cats.length > 1) { chip('همه'); cats.forEach(chip); applyFilter(); }
+    else chipsRow.style.display = 'none';
+    resetBtn.addEventListener('click', function () {
+      nums.forEach(function (n) {
+        var c = frameCard(frame, n);
+        if (c && c.classList.contains('known')) {
+          var b = c.querySelector('.known-btn, .btn-known, .knownBtn, .knownbtn');
+          if (b) b.click();
+        }
+      });
+      setTimeout(syncAll, 450);
+      setTimeout(function () { syncAll(); refreshViews(); }, 1100);
+    });
+    function syncAll() {
+      nums.forEach(function (n) { if (cardSyncs[n]) cardSyncs[n](); });
+      syncProgress();
+    }
+    decks[sectionId] = { syncAll: syncAll };
+    syncProgress();
+    // Show the native deck instead of the iframe — unless the reader has
+    // switched this chapter to another source in the meantime.
+    var altShown = false;
+    sec.querySelectorAll('.src-alt, #ch31Alt').forEach(function (al) { if (!al.hidden) altShown = true; });
+    if (!altShown) { wrap.hidden = false; frame.style.display = 'none'; }
+    else wrap.hidden = true;
+  }
+  function watch(sec, frame) {
+    if (sec.__liftWatch) return;
+    sec.__liftWatch = true;
+    var started = Date.now();
+    var lastCount = -1, stable = 0;
+    var timer = setInterval(function () {
+      if (decks[sec.id]) { clearInterval(timer); return; }
+      var win = null;
+      try { win = frame.contentWindow; } catch (e) {}
+      var data = win && win.__enhCards;
+      var good = 0;
+      if (data) Object.keys(data).forEach(function (k) { if (data[k] && data[k].q) good++; });
+      if (good === lastCount) stable++; else { stable = 0; lastCount = good; }
+      var elapsed = Date.now() - started;
+      if (good >= 50 || (good >= 45 && stable >= 4) || (elapsed > 12000 && good >= 30)) {
+        clearInterval(timer);
+        buildDeck(sec, frame, data);
+      } else if (elapsed > 16000) {
+        clearInterval(timer); // keep this chapter's iframe deck as-is
+      }
+    }, 400);
+  }
+  document.querySelectorAll('section.chapter').forEach(function (sec) {
+    var frame = sec.querySelector('iframe');
+    if (!frame) return;
+    var ready = false;
+    try { ready = !!(frame.contentDocument && frame.contentDocument.readyState === 'complete'); } catch (e) {}
+    if (ready) watch(sec, frame);
+    else frame.addEventListener('load', function () { watch(sec, frame); });
+    // Safety net in case the load event was missed.
+    setTimeout(function () { watch(sec, frame); }, 3000);
   });
 })();
 </script>
