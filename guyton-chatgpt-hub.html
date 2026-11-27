@@ -33,7 +33,7 @@ header.top .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
 .map{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0 8px}
 .map h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent)}
 .map p{margin:0;font-size:.95rem;color:var(--ink)}
-nav.toc{position:sticky;top:57px;z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+nav.toc{position:sticky;top:104px;z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
 nav.toc .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 nav.toc .row::-webkit-scrollbar{display:none}
 nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;min-height:2.25rem;display:inline-flex;align-items:center}
@@ -58,7 +58,13 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-al
 th{background:var(--surface2);font-weight:700}
 .num{font-weight:700}
 footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
-.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.sticky-head{position:sticky;top:0;z-index:30;background:var(--bg);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;background:var(--bg);padding:10px 0 6px}
+.chapter-bar{display:flex;align-items:center;gap:8px;margin:2px 0 0;padding:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:.86rem;line-height:1.6;min-height:2rem}
+.chapter-bar .cb-label{color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap}
+.chapter-bar .cb-text{font-weight:800;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section.page{scroll-margin-top:172px}
+.q{scroll-margin-top:118px}
 .tabbtn{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 10px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 .tabbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme: dark){ .tabbtn.active{color:#0e241b} }
@@ -102,8 +108,11 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
   section.page{padding:18px 14px}
   header.top h1{font-size:1.4rem}
   table{min-width:0}
+  .chapter-bar{font-size:.82rem;padding:3px 10px;gap:6px}
+  .chapter-bar .cb-label{font-size:.76rem}
+  nav.toc{top:100px}
 }
-@media print{ nav.toc,.tabs{display:none} section.page{break-inside:avoid;border:none} body{background:#fff} }
+@media print{ nav.toc,.tabs,.sticky-head{display:none} section.page{break-inside:avoid;border:none} body{background:#fff} }
 </style>
 </head>
 <body>
@@ -115,12 +124,15 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
   <p class="meta">بر مبنای متن فصل ۳۱ گایتون و هال · خلاصه‌ی جامع و آزمون فصل</p>
 </header>
 
+<div class="sticky-head">
 <nav class="tabs" aria-label="بخش‌های اسپیس">
   <button class="tabbtn active" type="button" data-tab="summaries">خلاصه‌ها</button>
   <button class="tabbtn" type="button" data-tab="flashcards">فلش‌کارت‌ها</button>
   <button class="tabbtn" type="button" data-tab="exams">آزمون‌ها</button>
   <button class="tabbtn" type="button" data-tab="challenging">سوالات چالشی</button>
 </nav>
+<div class="chapter-bar" id="chapterBar" aria-live="polite"><span class="cb-label">فصل در حال نمایش:</span><span class="cb-text" id="chapterBarText">فصل ۳۱ — تنظیم اسید–باز</span></div>
+</div>
 
 <div id="panel-summaries" class="tabpanel">
 
@@ -817,6 +829,50 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
     document.getElementById('sum-ch31').hidden = (name!=='ch31');
   }
   cbtns.forEach(function(b){ b.addEventListener('click', function(){ showCh(b.getAttribute('data-ch')); }); });
+})();
+</script>
+<script>
+(function(){
+  var barText=document.getElementById('chapterBarText');
+  if(!barText) return;
+  var TITLES={
+    'summaries:ch29':'فصل ۲۹ — تنظیم اسمولاریته و غلظت ادرار',
+    'summaries:ch31':'فصل ۳۱ — تنظیم اسید–باز',
+    'flashcards':'فصل ۳۱ — فلش‌کارت‌ها',
+    'exams':'فصل ۳۱ — آزمون',
+    'challenging':'فصل ۳۱ — سوالات چالشی'
+  };
+  var currentTab='summaries';
+  var currentCh='ch31';
+  var activeChBtn=document.querySelector('.chbtn.active');
+  if(activeChBtn) currentCh=activeChBtn.getAttribute('data-ch')||'ch31';
+  function updateBar(){
+    var key = currentTab==='summaries' ? ('summaries:'+currentCh) : currentTab;
+    var t=TITLES[key]||TITLES['summaries:ch31'];
+    if(barText.textContent!==t) barText.textContent=t;
+  }
+  document.querySelectorAll('.tabbtn').forEach(function(b){
+    b.addEventListener('click', function(){ currentTab=b.getAttribute('data-tab'); updateBar(); });
+  });
+  document.querySelectorAll('.chbtn').forEach(function(b){
+    b.addEventListener('click', function(){ currentCh=b.getAttribute('data-ch'); updateBar(); });
+  });
+  var ticking=false;
+  function spyOnScroll(){
+    ticking=false;
+    if(currentTab!=='summaries') return;
+    var probe=130;
+    ['ch29','ch31'].forEach(function(name){
+      var el=document.getElementById('sum-'+name);
+      if(!el || el.hidden) return;
+      var r=el.getBoundingClientRect();
+      if(r.top<=probe && r.bottom>probe && currentCh!==name){ currentCh=name; updateBar(); }
+    });
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking=true; window.requestAnimationFrame(spyOnScroll); }
+  }, {passive:true});
+  updateBar();
 })();
 </script>
 </body>
