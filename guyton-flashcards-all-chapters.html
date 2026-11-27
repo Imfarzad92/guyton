@@ -13,14 +13,18 @@ body { font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; direction: rt
 .topbar nav { margin-top: 6px; display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .topbar nav a { color: #fff; text-decoration: none; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); padding: 3px 10px; border-radius: 20px; font-size: 10pt; white-space: nowrap; flex: 0 0 auto; }
 .topbar nav a:hover { background: rgba(255,255,255,.28); }
+.topbar nav a.active { background: #fff; color: #0b3d62; font-weight: 700; }
+.chapter-bar { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.28); font-size: 10.5pt; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapter-bar .cb-prefix { color: #cfe3f2; font-weight: 400; }
+@media (max-width: 600px) { .chapter-bar { font-size: 9.5pt; } }
 main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
-.chapter { scroll-margin-top: 96px; background: #fff; border: 1px solid #e2d9cb; border-radius: 14px; padding: 22px 24px; margin: 22px 0; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
+.chapter { scroll-margin-top: 130px; background: #fff; border: 1px solid #e2d9cb; border-radius: 14px; padding: 22px 24px; margin: 22px 0; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
 .chapter h2 { color: #0b3b5e; font-size: 16pt; margin: 0 0 4px 0; }
 .count { color: #555; font-size: 10.5pt; margin: 0 0 12px 0; }
 .totop { text-align: left; font-size: 10pt; }
 .totop a { color: #0b3d62; text-decoration: none; }
 .note { background: #eef5fb; border-right: 4px solid #0b3d62; padding: 10px 14px; margin: 18px 0; font-size: 11pt; font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; }
-.uv { scroll-margin-top: 96px; background: #fff; border: 1.5px solid #b3402a; border-radius: 14px; padding: 22px 24px; margin: 22px 0; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
+.uv { scroll-margin-top: 130px; background: #fff; border: 1.5px solid #b3402a; border-radius: 14px; padding: 22px 24px; margin: 22px 0; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
 .uv h2 { color: #b3402a; font-size: 16pt; margin: 0 0 4px 0; }
 .uv .uv-count { color: #555; font-size: 10.5pt; margin: 0 0 10px 0; }
 .uv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
@@ -32,7 +36,8 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .uv-src { margin: 20px 0 6px; color: #0b3b5e; font-size: 13.5pt; border-bottom: 2px solid #e2d9cb; padding-bottom: 4px; }
 .uv-chap { margin: 14px 0 8px; color: #555; font-size: 11pt; font-weight: 700; }
 .uv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.uv-card { border: 1.5px solid #e5c4bc; border-radius: 12px; padding: 14px 16px; background: #fffdfc; display: flex; flex-direction: column; }
+.uv-card { border: 1.5px solid #e5c4bc; border-radius: 12px; padding: 14px 16px; background: #fffdfc; display: flex; flex-direction: column; cursor: pointer; }
+.uv-card:focus-visible { outline: 3px solid #0e7c7b; outline-offset: 2px; }
 .uv-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .uv-badge { font-size: 9pt; background: #f7e8e4; color: #b3402a; border-radius: 12px; padding: 1px 9px; font-weight: 700; }
 .uv-badge.src { background: #0b3d62; color: #fff; }
@@ -71,6 +76,22 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .uv-badge.whyf { background: #d97706; color: #fff; }
 .uv-btn.flagon { background: #d97706; border-color: #d97706; color: #fff; }
 .uv-btn.flagon:hover { background: #b45309; }
+.srcsel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 12px; }
+.srcsel .srcsel-label { font-size: 10.5pt; color: #555; font-weight: 700; }
+.srcsel-btn { font-family: inherit; font-size: 10.5pt; padding: 3px 13px; border-radius: 20px; border: 1.5px solid #0b3d62; background: #fff; color: #0b3d62; cursor: pointer; }
+.srcsel-btn:hover { background: #eef5fb; }
+.srcsel-btn.active { background: #0b3d62; color: #fff; }
+.srcsel-btn { display: inline-flex; align-items: center; gap: 7px; }
+.srcsel-btn .src-logo { height: 17px; width: 17px; object-fit: contain; border-radius: 4px; flex: 0 0 auto; }
+.srcsel-btn .logo-manus-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .srcsel-btn .logo-manus-light { display: none; }
+  .srcsel-btn .logo-manus-dark { display: block; }
+}
+.src31-card.src31-flagged { box-shadow: 0 0 0 2.5px #d97706; }
+.uv-btn.ghost.src31-unk.unkon { background: #b3402a; border-color: #b3402a; color: #fff; }
+.uv-btn.ghost.src31-kn.knon { background: #0e7c7b; border-color: #0e7c7b; color: #fff; }
+.uv-btn.ghost.src31-fl.flagon { background: #d97706; border-color: #d97706; color: #fff; }
 </style>
 </head>
 <body id="top">
@@ -78,6 +99,7 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 <h1>فلش‌کارت‌های جامع گایتون</h1>
 <div class="sub">۲۶ فصل · هر فصل ۵۰ کارت · ۱۳۰۰ کارت</div>
 <nav><a href="#unknown-view">بلد نیستم‌ها<span id="uvNavCount"></span></a> <a href="#flagged-view">کارت‌های نشان‌دار<span id="fvNavCount"></span></a> <a href="#challenging-view">فلش‌کارت‌های چالشی<span id="cvNavCount"></span></a> <a href="#ch02">فصل ۲</a> <a href="#ch04">فصل ۴</a> <a href="#ch05">فصل ۵</a> <a href="#ch06">فصل ۶</a> <a href="#ch07">فصل ۷</a> <a href="#ch08">فصل ۸</a> <a href="#ch09">فصل ۹</a> <a href="#ch10">فصل ۱۰</a> <a href="#ch11">فصل ۱۱</a> <a href="#ch12">فصل ۱۲</a> <a href="#ch14">فصل ۱۴</a> <a href="#ch15">فصل ۱۵</a> <a href="#ch16">فصل ۱۶</a> <a href="#ch17">فصل ۱۷</a> <a href="#ch18">فصل ۱۸</a> <a href="#ch19">فصل ۱۹</a> <a href="#ch20">فصل ۲۰</a> <a href="#ch21">فصل ۲۱</a> <a href="#ch24">فصل ۲۴</a> <a href="#ch25">فصل ۲۵</a> <a href="#ch26">فصل ۲۶</a> <a href="#ch27">فصل ۲۷</a> <a href="#ch28">فصل ۲۸</a> <a href="#ch29">فصل ۲۹</a> <a href="#ch30">فصل ۳۰</a> <a href="#ch31">فصل ۳۱</a></nav>
+<div class="chapter-bar" aria-live="polite"><span class="cb-prefix">در حال مشاهده:</span> <span id="chapterBarText">فلش‌کارت‌های جامع گایتون</span></div>
 </header>
 <main>
 <div class="note">روی هر کارت بزنید (یا Enter / Space) تا جوابش دیده شود. با دکمهٔ «بلدم» کارت‌های یادگرفته‌شده را علامت بزنید و با فیلترها بر اساس موضوع مرور کنید. با دکمهٔ «بلد نیستم» کارت‌های سخت و با دکمهٔ «⚑ نشان‌دار» کارت‌های مهم را علامت بزنید؛ این کارت‌ها در بخش‌های «بلد نیستم‌ها»، «کارت‌های نشان‌دار» و «فلش‌کارت‌های چالشی» یکجا جمع می‌شوند و در همین مرورگر ذخیره می‌مانند. هر فصل ۵۰ کارت دارد و همهٔ کارت‌ها از خلاصهٔ جامع همان فصل ساخته شده‌اند.</div>
@@ -14926,6 +14948,8 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
 </section><section class="chapter" id="ch31">
 <h2>فصل ۳۱ — تنظیم اسید–باز</h2>
 <p class="count">۵۰ کارت · روی کارت بزنید تا جواب دیده شود</p>
+<div class="srcsel" role="group" aria-label="انتخاب منبع فلش‌کارت فصل ۳۱"><span class="srcsel-label">منبع کارت‌ها:</span><button type="button" class="srcsel-btn active" data-src31="self"><svg class="src-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0e7c7b"/><path d="M6.5 17.5v-11l5.5 6.2 5.5-6.2v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span dir="ltr" lang="en">Muse</span></button><button type="button" class="srcsel-btn" data-src31="manus"><img class="src-logo logo-manus-light" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABvBAMAAACEDSqhAAAAD1BMVEX///80Mi3Pzs5bWVWRkI4wyDyYAAAACXBIWXMAABYlAAAWJQFJUiTwAAADVElEQVRYw5VX68GrIAxFdIBSHMCqA2j7DSBt95/pqkBegOXmTykek5MnqBSV+a1qZTJmq8WuxvRxPQ6XUG12CWuHb5WxXl1nftA5AAHx2Fe3S8UHdgkUjLn/8s1rO9lcY0FbhxZKcrDs48JkgwahbHaEjVibg07GBnAbA7yW6O4PLEb1MK1LdM8H/QDLDX/zGTBPCPAWuAxFrFezettNyTXtsTYGeCGxy2Yr+OK8gUcxaxMqbj3Pi8qZQLFeT33NRYY9+EDpMbgQ05OKM9ybyZabtDNFz1Mpe54P8laJ3d1LKehxzIOTbf0xV+FgUJ/OKrDzCaqhFnKZ1uZJzfyR3cAgbX14gOgWoLyQiQ4bmTjEMhIT2TdvSA3IllULjedf/xtn0dCt4fIcSN3BhEupBQ812ObzUptE+gmSkMP+jeOH8/Y0ObYFh3xGeKg434aEcCaqezCKcWBzQ6OjT8BuDEvYfxiFjhhVyTzSZLKQgYxYVh44LJIh2IiUB/CQM5oZDRNsiFGg0WuQOcZJjo2Vgfdm2s3PQ9Zxf5aFE2M+Q/Z602fU8Vg8+7iDqo/NlDieFKXhhxgl3GWw9BDLRF+2B9pk0c+x8NloJQlaXih3IMEzJcqcKHa8ekKqjGymBUgMAtxiqIIV7IxNYB+0XXxkziXvIiwLy/55dc4kZ6jowpPRLWLFCSU6Cy9dsSzJLG9FMp0hV6r78R9LvBExb6JzZwkPHbUqscDpjI911BuJ1QxLWlulVxzIAWJBVZLLFGsZP0piDdguxWojwBGLxS2y2qccsLgR+wBX5+/A6ouPQyB884v9SGQ5H3MEl2jgtbK4lLCu0vFFwZWRJqrjf/HIQb1QAK3ExqLGRAFdv3XjWEsT1bNHrOvOij0KOo6sjecpPe8PgJ8V2Adavht2zpuJ/rxe5PLZCfoYrCfdIxYZNl46kvtsiAzdwsuMfQ/pPv8wIDPbEiatDCFXzJisIuMZcETHnN84ll02DvT3+4WdRWDVyMFUNonNnwZJeEH1KwvNfkvt6Jzu4hdFBn3xRZEwWdSFiPht6lJmqntQP8QB1P6C+r765VqQ7j+wuta1Q9Zq13Cw1HwHRsLPCqyqpxBJ1H2Kdr+LAcVVJc3L0a9bJVbpb3TsH18epRUeyiFUAAAAAElFTkSuQmCC" alt=""><img class="src-logo logo-manus-dark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABvBAMAAACEDSqhAAAAD1BMVEU0Mi3///9cWleQj43FxcPez4xvAAAACXBIWXMAABYlAAAWJQFJUiTwAAADS0lEQVRYw42X24GrIBCGES0gqAWgbgGanAJkN/3XdBQY5gIq80TIJ/PPBUSlqC1vVWs/xqy1rDNmgPHb3qLaHBbHGz5VtPZkbRquj2wgpmP0etSwg3LT34owsJp/6p7dgOjMkwavcoBBObYZUtkcxAgOTAnFanWAOGPK+eVZPYf6Sq4HRpvCX+PUfsVGj5Hp0BU3/0eUHNnmKjQd2BFi2kPKxmJWXYD7mKud1KSUM1i4CTpvOifCu9fTx0f2MhvK5Cn9hhCsuoMH6ul6k7aCvbXpsV95ktdK9lg4l6CXuQxn0/oMeKxypmM5bQUbcl7Kjp6FhljLPOTg74+40wkVqWxhGukO2TFfNcxDaTdkWXQTmTe/UgITzOYPHfj4MP+IDd1w1gw2bpUzW46zm2CP/d8m33w3aZPZOKUicDas8TfP/8QT3rVjbJfyrTltVaa3ISlcaIhJ4M6ym0pDytIndmUs9hLCaxJoL9jQ4clVOpALGjDffQqG/NlkPfoPZ4TTwtHwkyakQFOCX8jSXncMPjbTEfdii+tC+/o3xuIf/L7Zf4RNO+hXpSKP9iLwrCkRbo0Q3JpLOASucsXcevTJsl9SEYhGiqDtVWpKnvwibJNLxQ3Or7/PBzK3l9sF2i/Mxr4cUpJ2wU50csNcnYOXYB1rVZecuJwV1wu8HG0me0O1PAa8dAFLznKxszwyQhz9+RsXFzsLrxu+hf0JZ+l/tD5pt/v8jBvNnGSTfuyV/kpDOnGwCUfmk9byhs22PpSxy1nNfyKLgkVVh1wD9iuyUwp1OV+J5DSFMxzZFjqg9a9EdpouUiA0lHfwNZRVRgh0MRh3Ffgtm/7seN1QA7Iv1kiS7VmhUhkn/iju7i6TEMuxI9uAn00uG2URFjd9OCt+ec+V7hFvX6nvl1w+40FqcQYSQK9INA2MbaAE8j4bA6BTeJMY2dr08p8MM8uUdDKFfgFHYFTixNZkAXMa0v3iLLtseN0fvKvs6h6mtkpWXnqIZWlX8J7NTRVt+RbQ8rfUYXNO33xRZEpeSlXTu7o1ptuqB9uQfULJ3fj5w6qtSUM0XRvaaa46NGz/mu/Atlquiqdp5XfgVC0BRFRk4bTtrh8LC1epPU1/bBz9B24uoOJPWIuFAAAAAElFTkSuQmCC" alt=""><span dir="ltr" lang="en">Manus</span></button><button type="button" class="srcsel-btn" data-src31="claude"><img class="src-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjI0OCIgdmlld0JveD0iMCAwIDI0OCAyNDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01Mi40Mjg1IDE2Mi44NzNMOTguNzg0NCAxMzYuODc5TDk5LjU0ODUgMTM0LjYwMkw5OC43ODQ0IDEzMy4zMzRIOTYuNDkyMUw4OC43MjM3IDEzMi44NjJMNjIuMjM0NiAxMzIuMTUzTDM5LjMxMTMgMTMxLjIwN0wxNy4wMjQ5IDEzMC4wMjZMMTEuNDIxNCAxMjguODQ0TDYuMiAxMjEuODczTDYuNzA5NCAxMTguNDQ3TDExLjQyMTQgMTE1LjI1N0wxOC4xNzEgMTE1Ljg0N0wzMy4wNzExIDExNi45MTFMNTUuNDg1IDExOC40NDdMNzEuNjU4NiAxMTkuMzkyTDk1LjcyOCAxMjEuODczSDk5LjU0ODVMMTAwLjA1OCAxMjAuMzM3TDk4Ljc4NDQgMTE5LjM5Mkw5Ny43NjU2IDExOC40NDdMNzQuNTg3NyAxMDIuNzMyTDQ5LjQ5OTUgODYuMTkwNUwzNi4zODIzIDc2LjYyTDI5LjM3NzkgNzEuNzc1N0wyNS44MTIxIDY3LjI4NThMMjQuMjgzOSA1Ny4zNjA4TDMwLjY1MTUgNTAuMjcxNkwzOS4zMTEzIDUwLjg2MjNMNDEuNDc2MyA1MS40NTMxTDUwLjI2MzYgNTguMTg3OUw2OC45ODQyIDcyLjcyMDlMOTMuNDM1NyA5MC42ODA0TDk3LjAwMTUgOTMuNjM0M0w5OC40Mzc0IDkyLjY2NTJMOTguNjU3MSA5MS45ODAxTDk3LjAwMTUgODkuMjYyNUw4My43NTcgNjUuMjc3Mkw2OS42MjEgNDAuODE5Mkw2My4yNTM0IDMwLjY1NzlMNjEuNTk3OCAyNC42MzJDNjAuOTU2NSAyMi4xMDMyIDYwLjU3OSAyMC4wMTExIDYwLjU3OSAxNy40MjQ2TDY3LjgzODEgNy40OTk2NUw3MS45MTMzIDYuMTk5OTVMODEuNzE5MyA3LjQ5OTY1TDg1Ljc5NDYgMTEuMDQ0M0w5MS45MDc0IDI0Ljk4NjVMMTAxLjcxNCA0Ni44NDUxTDExNi45OTYgNzYuNjJMMTIxLjQ1MyA4NS40ODE2TDEyMy44NzMgOTMuNjM0M0wxMjQuNzY0IDk2LjExNTVIMTI2LjI5MlY5NC42OTc2TDEyNy41NjYgNzcuOTE5N0wxMjkuODU4IDU3LjM2MDhMMTMyLjE1IDMwLjg5NDJMMTMyLjkxNSAyMy40NTA1TDEzNi42MDggMTQuNDcwOEwxNDMuOTk0IDkuNjI2NDNMMTQ5LjcyNSAxMi4zNDRMMTU0LjQzNyAxOS4wNzg4TDE1My44IDIzLjQ1MDVMMTUwLjk5OCA0MS42NDYzTDE0NS41MjIgNzAuMTIxNUwxNDEuOTU3IDg5LjI2MjVIMTQzLjk5NEwxNDYuNDE0IDg2Ljc4MTNMMTU2LjA5MyA3NC4wMjA2TDE3Mi4yNjYgNTMuNjk4TDE3OS4zOTggNDUuNjYzNUwxODcuODAzIDM2LjgwMkwxOTMuMTUyIDMyLjU0ODRIMjAzLjM0TDIxMC43MjYgNDMuNjU0OUwyMDcuNDE1IDU1LjExNTlMMTk2Ljk3MiA2OC4zNDkyTDE4OC4zMTIgNzkuNTczOUwxNzUuODk2IDk2LjIwOTVMMTY4LjE5MSAxMDkuNTg1TDE2OC44ODIgMTEwLjY4OUwxNzAuNzM4IDExMC41M0wxOTguNzU1IDEwNC41MDRMMjEzLjkxIDEwMS43ODdMMjMxLjk5NCA5OC43MTQ5TDI0MC4xNDQgMTAyLjQ5NkwyNDEuMDM2IDEwNi4zOTVMMjM3Ljg1MiAxMTQuMzExTDIxOC40OTUgMTE5LjAzN0wxOTUuODI2IDEyMy42NDVMMTYyLjA3IDEzMS41OTJMMTYxLjY5NiAxMzEuODkzTDE2Mi4xMzcgMTMyLjU0N0wxNzcuMzYgMTMzLjkyNUwxODMuODU1IDEzNC4yNzlIMTk5Ljc3NEwyMjkuNDQ3IDEzNi41MjRMMjM3LjIxNSAxNDEuNjA1TDI0MS44IDE0Ny44NjdMMjQxLjAzNiAxNTIuNzExTDIyOS4wNjUgMTU4LjczN0wyMTMuMDE5IDE1NC45NTZMMTc1LjQ1IDE0NS45NzdMMTYyLjU4NyAxNDIuNzg3SDE2MC44MDVWMTQzLjg1TDE3MS41MDIgMTU0LjM2NkwxOTEuMjQyIDE3Mi4wODlMMjE1LjgyIDE5NS4wMTFMMjE3LjA5NCAyMDAuNjgyTDIxMy45MSAyMDUuMTcyTDIxMC41OTkgMjA0LjY5OUwxODguOTQ5IDE4OC4zOTRMMTgwLjU0NCAxODEuMDY5TDE2MS42OTYgMTY1LjExOEgxNjAuNDIyVjE2Ni43NzJMMTY0Ljc1MiAxNzMuMTUyTDE4Ny44MDMgMjA3Ljc3MUwxODguOTQ5IDIxOC40MDVMMTg3LjI5NCAyMjEuODMyTDE4MS4zMDggMjIzLjk1OUwxNzQuODEzIDIyMi43NzdMMTYxLjE4NyAyMDMuNzU0TDE0Ny4zMDUgMTgyLjQ4NkwxMzYuMDk4IDE2My4zNDVMMTM0Ljc0NSAxNjQuMkwxMjguMDc1IDIzNS40MkwxMjUuMDE5IDIzOS4wODJMMTE3Ljg4NyAyNDEuOEwxMTEuOTAyIDIzNy4zMUwxMDguNzE4IDIyOS45ODRMMTExLjkwMiAyMTUuNDUyTDExNS43MjIgMTk2LjU0N0wxMTguNzc5IDE4MS41NDFMMTIxLjU4IDE2Mi44NzNMMTIzLjI5MSAxNTYuNjM2TDEyMy4xNCAxNTYuMjE5TDEyMS43NzMgMTU2LjQ0OUwxMDcuNjk5IDE3NS43NTJMODYuMzA0IDIwNC42OTlMNjkuMzY2MyAyMjIuNzc3TDY1LjI5MSAyMjQuNDMxTDU4LjI4NjcgMjIwLjc2OEw1OC45MjM1IDIxNC4yN0w2Mi44NzEzIDIwOC40OEw4Ni4zMDQgMTc4LjcwNUwxMDAuNDQgMTYwLjE1NUwxMDkuNTUxIDE0OS41MDdMMTA5LjQ2MiAxNDcuOTY3TDEwOC45NTkgMTQ3LjkyNEw0Ni42OTc3IDE4OC41MTJMMzUuNjE4MiAxODkuOTNMMzAuNzc4OCAxODUuNDRMMzEuNDE1NiAxNzguMTE1TDMzLjcwNzkgMTc1Ljc1Mkw1Mi40Mjg1IDE2Mi44NzNaIiBmaWxsPSIjRDk3NzU3Ii8+Cjwvc3ZnPgo=" alt=""><span dir="ltr" lang="en">Claude</span></button><button type="button" class="srcsel-btn" data-src31="chatgpt"><img class="src-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIj4KICA8c3R5bGU+CiAgICA6cm9vdCB7CiAgICAgIC0tcHJpbWFyeS1maWxsOiAjZmZmOwogICAgICAtLXNlY29uZGFyeS1maWxsOiAjMDAwOwogICAgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICA6cm9vdCB7CiAgICAgICAgLS1wcmltYXJ5LWZpbGw6ICMwMDA7CiAgICAgICAgLS1zZWNvbmRhcnktZmlsbDogI2ZmZjsKICAgICAgfQogICAgfQogIDwvc3R5bGU+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj4KICAgIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJ2YXIoLS1wcmltYXJ5LWZpbGwpIiByeD0iOTAiIC8+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjYikiPgogICAgICA8cGF0aAogICAgICAgIGZpbGw9InZhcigtLXNlY29uZGFyeS1maWxsKSIKICAgICAgICBkPSJNNzUuOTEgNzMuNjI4VjYyLjIzMmMwLS45Ni4zNi0xLjY4IDEuMTk5LTIuMTZsMjIuOTEyLTEzLjE5NGMzLjExOS0xLjggNi44MzgtMi42MzkgMTAuNjc2LTIuNjM5IDE0LjM5NCAwIDIzLjUxMSAxMS4xNTcgMjMuNTExIDIzLjAzMiAwIC44MzkgMCAxLjc5OS0uMTIgMi43NThsLTIzLjc1Mi0xMy45MTRjLTEuNDM5LS44NC0yLjg3OS0uODQtNC4zMTggMEw3NS45MSA3My42MjdabTUzLjQ5OSA0NC4zODN2LTI3LjIzYzAtMS42OC0uNzItMi44OC0yLjE1OS0zLjcxOUw5Ny4xNDIgNjkuNTVsOS44MzYtNS42MzhjLjgzOS0uNDggMS41NTktLjQ4IDIuMzk5IDBsMjIuOTEyIDEzLjE5NWM2LjU5OCAzLjgzOSAxMS4wMzUgMTEuOTk1IDExLjAzNSAxOS45MTIgMCA5LjExNi01LjM5NyAxNy41MTMtMTMuOTE1IDIwLjk5MnYuMDAxWm0tNjAuNTc3LTIzLjk5LTkuODM2LTUuNzU4Yy0uODQtLjQ4LTEuMi0xLjItMS4yLTIuMTZ2LTI2LjM5YzAtMTIuODM0IDkuODM3LTIyLjU1IDIzLjE1Mi0yMi41NSA1LjAzOSAwIDkuNzE2IDEuNjc5IDEzLjY3NiA0LjY3OEw3MC45OTMgNTUuNTE2Yy0xLjQ0Ljg0LTIuMTYgMi4wMzktMi4xNiAzLjcxOXYzNC43ODctLjAwMlptMjEuMTczIDEyLjIzNEw3NS45MSA5OC4zMzlWODEuNTQ2bDE0LjA5NS03LjkxNyAxNC4wOTQgNy45MTd2MTYuNzkzbC0xNC4wOTQgNy45MTZabTkuMDU2IDM2LjQ2N2MtNS4wMzggMC05LjcxNi0xLjY4LTEzLjY3NS00LjY3OGwyMy42MzEtMTMuNjc2YzEuNDM5LS44MzkgMi4xNTktMi4wMzggMi4xNTktMy43MThWODUuODYzbDkuOTU2IDUuNzU3Yy44NC40OCAxLjIgMS4yIDEuMiAyLjE2djI2LjM4OWMwIDEyLjgzNS05Ljk1NyAyMi41NTItMjMuMjcgMjIuNTUydi4wMDFabS0yOC40My0yNi43NUw0Ny43MiAxMDIuNzc4Yy02LjU5OS0zLjg0LTExLjAzNi0xMS45OTYtMTEuMDM2LTE5LjkxMyAwLTkuMjM2IDUuNTE4LTE3LjUxMyAxNC4wMzQtMjAuOTkydjI3LjM1YzAgMS42OC43MiAyLjg3OSAyLjE2IDMuNzE4bDI5Ljk4OSAxNy4zOTMtOS44MzcgNS42MzhjLS44NC40OC0xLjU2LjQ4LTIuMzk5IDBabS0xLjMxOCAxOS42NzNjLTEzLjU1NSAwLTIzLjUxMi0xMC4xOTYtMjMuNTEyLTIyLjc5MiAwLS45NTkuMTItMS45MTkuMjQtMi44NzlsMjMuNjMgMTMuNjc1YzEuNDQuODQgMi44OC44NCA0LjMyIDBsMzAuMTA4LTE3LjM5MnYxMS4zOTVjMCAuOTYtLjM2MSAxLjY4LTEuMiAyLjE2bC0yMi45MTIgMTMuMTk0Yy0zLjExOSAxLjgtNi44MzcgMi42MzktMTAuNjc1IDIuNjM5Wm0yOS43NDggMTQuMjc0YzE0LjUxNSAwIDI2LjYzLTEwLjMxNiAyOS4zOS0yMy45OTEgMTMuNDM0LTMuNDc5IDIyLjA3MS0xNi4wNzQgMjIuMDcxLTI4LjkxIDAtOC4zOTYtMy41OTgtMTYuNTUzLTEwLjA3Ni0yMi40My42LTIuNTIuOTYtNS4wMzkuOTYtNy41NTcgMC0xNy4xNTMtMTMuOTE1LTI5Ljk5LTI5Ljk4OS0yOS45OS0zLjIzOSAwLTYuMzU4LjQ4LTkuNDc3IDEuNTYtNS4zOTgtNS4yNzgtMTIuODM1LTguNjM3LTIwLjk5Mi04LjYzNy0xNC41MTUgMC0yNi42MyAxMC4zMTYtMjkuMzkgMjMuOTkxLTEzLjQzNCAzLjQ4LTIyLjA3IDE2LjA3NC0yMi4wNyAyOC45MSAwIDguMzk2IDMuNTk4IDE2LjU1MyAxMC4wNzUgMjIuNDMxLS42IDIuNTE5LS45NiA1LjAzOC0uOTYgNy41NTYgMCAxNy4xNTQgMTMuOTE1IDI5Ljk4OSAyOS45OSAyOS45ODkgMy4yMzggMCA2LjM1Ny0uNDc5IDkuNDc2LTEuNTU5IDUuMzk3IDUuMjc4IDEyLjgzNSA4LjYzNyAyMC45OTIgOC42MzdaIgogICAgICAvPgogICAgPC9nPgogIDwvZz4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYSI+CiAgICAgIDxwYXRoIGQ9Ik0wIDBoMTgwdjE4MEgweiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImIiPgogICAgICA8cGF0aCBkPSJNMjkuNDg3IDI5Ljk2NGgxMjEuMDM1djExOS45NTRIMjkuNDg3eiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgo8L3N2Zz4K" alt=""><span dir="ltr" lang="en">ChatGPT</span></button></div>
+<div id="ch31Alt" hidden></div>
 <iframe title="فلش‌کارت‌های فصل ۳۱" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
 &lt;head&gt;
@@ -16126,6 +16150,7 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     { sectionId: 'ch30', ukey: 'guyton-ch30-hub-unknown', fkey: 'guyton-ch30-flagged' },
     { sectionId: 'ch31', ukey: 'guyton-ch31-hub-unknown', fkey: 'guyton-ch31-flagged' }
   ];
+  window.__MANUS_CARDS = MANUS_CARDS;
   var SOURCES = [
     { id: 'hub', label: 'جامع', type: 'iframes', chapters: HUB_CHAPTERS },
     { id: 'manus', label: 'مانوس', type: 'data', ukey: 'manusCh31Unknown', fkey: 'manusCh31Flagged', chapterLabel: 'فصل ۳۱ — تنظیم اسید–باز', cards: MANUS_CARDS },
@@ -16302,9 +16327,21 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
       btns.appendChild(b);
       return b;
     }
-    var showBtn = btn('نمایش جواب', '', function () {
+    function toggleAnswer() {
       var open = el.classList.toggle('open');
       showBtn.textContent = open ? 'پنهان‌کردن جواب' : 'نمایش جواب';
+    }
+    var showBtn = btn('نمایش جواب', '', toggleAnswer);
+    // Tapping the card itself (like the flip cards in the chapter decks)
+    // shows/hides the answer too; taps on the mark buttons do not.
+    el.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('button')) return;
+      toggleAnswer();
+    });
+    el.tabIndex = 0;
+    el.addEventListener('keydown', function (e) {
+      if (e.target !== el) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAnswer(); }
     });
     if (item.isUnknown) btn('بلدم شد', 'ghost', function () { setUnknown(entry, item, false); });
     else btn('بلد نیستم', 'ghost', function () { setUnknown(entry, item, true); });
@@ -16413,6 +16450,222 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
   setTimeout(renderAll, 3500);
 })();
 
+</script>
+<script>
+// Sticky current-chapter indicator: the bar lives inside the sticky topbar,
+// so it stays pinned while scrolling; this script only swaps its label (and
+// highlights the matching nav chip) to the section currently in view.
+(function () {
+  var barText = document.getElementById('chapterBarText');
+  var topbar = document.querySelector('.topbar');
+  if (!barText || !topbar) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if (!sections.length) return;
+  var navLinks = {};
+  document.querySelectorAll('.topbar nav a').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#') navLinks[href.slice(1)] = a;
+  });
+  var currentId = null;
+  function update() {
+    var line = topbar.getBoundingClientRect().bottom + 6;
+    var current = null;
+    for (var i = 0; i < sections.length; i++) {
+      var r = sections[i].getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { current = sections[i]; break; }
+      if (r.top <= line) current = sections[i];
+    }
+    var id = current ? current.id : '';
+    var label = 'فلش‌کارت‌های جامع گایتون';
+    if (current) {
+      var h = current.querySelector('h2');
+      if (h) label = h.textContent.trim();
+    }
+    if (barText.textContent !== label) barText.textContent = label;
+    if (id !== currentId) {
+      currentId = id;
+      Object.keys(navLinks).forEach(function (k) {
+        navLinks[k].classList.toggle('active', k === id);
+      });
+    }
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.querySelectorAll('section.chapter iframe').forEach(function (f) {
+    f.addEventListener('load', onScroll);
+  });
+  update();
+  setTimeout(update, 600);
+  setTimeout(update, 2000);
+})();
+</script>
+<script>
+// Chapter 31 source selector: «خودم» shows the chapter's own iframe deck;
+// «مانوس» renders the 50 Manus Ch.31 cards (data: window.__MANUS_CARDS, embedded
+// from the Manus flashcards file) with their own mark keys — manusCh31Unknown /
+// manusCh31Flagged — the same keys the «بلد نیستم‌ها» / «نشان‌دار» / «چالشی»
+// views already read, so marks made here show up there. Claude / ChatGPT have
+// no flashcards yet and show an empty state.
+(function () {
+  var sec = document.getElementById('ch31');
+  if (!sec) return;
+  var frame = sec.querySelector('iframe');
+  var alt = document.getElementById('ch31Alt');
+  if (!frame || !alt) return;
+  var btns = sec.querySelectorAll('.srcsel-btn');
+  var UKEY = 'manusCh31Unknown', KKEY = 'manusCh31Known', FKEY = 'manusCh31Flagged';
+  var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
+  function readSet(k) {
+    var s = {};
+    try { (JSON.parse(localStorage.getItem(k) || '[]')).forEach(function (x) { s[String(x)] = 1; }); } catch (e) {}
+    return s;
+  }
+  function writeSet(k, s) { try { localStorage.setItem(k, JSON.stringify(Object.keys(s))); } catch (e) {} }
+  function buildCard(c) {
+    var num = String(c.n);
+    var el = document.createElement('article');
+    el.className = 'uv-card src31-card';
+    var badges = document.createElement('div');
+    badges.className = 'uv-badges';
+    function badge(t, cls) {
+      var b = document.createElement('span');
+      b.className = 'uv-badge' + (cls ? ' ' + cls : '');
+      b.textContent = t;
+      badges.appendChild(b);
+    }
+    badge('مانوس', 'src');
+    badge('کارت ' + fa(c.n));
+    if (c.t) badge(c.t);
+    el.appendChild(badges);
+    var q = document.createElement('p');
+    q.className = 'uv-q';
+    q.textContent = c.q;
+    el.appendChild(q);
+    var a = document.createElement('div');
+    a.className = 'uv-a';
+    a.textContent = c.a;
+    if (c.e) {
+      var eq = document.createElement('span');
+      eq.className = 'uv-eq';
+      eq.textContent = c.e;
+      a.appendChild(eq);
+    }
+    el.appendChild(a);
+    var row = document.createElement('div');
+    row.className = 'uv-btns';
+    var showBtn = document.createElement('button');
+    showBtn.type = 'button';
+    showBtn.className = 'uv-btn';
+    showBtn.textContent = 'نمایش جواب';
+    function toggleAnswer() {
+      var open = el.classList.toggle('open');
+      showBtn.textContent = open ? 'پنهان‌کردن جواب' : 'نمایش جواب';
+    }
+    showBtn.addEventListener('click', toggleAnswer);
+    // Tapping the card itself (like the flip cards in the chapter decks)
+    // shows/hides the answer too; taps on the mark buttons do not.
+    el.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('button')) return;
+      toggleAnswer();
+    });
+    el.tabIndex = 0;
+    el.addEventListener('keydown', function (e) {
+      if (e.target !== el) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAnswer(); }
+    });
+    row.appendChild(showBtn);
+    var unkBtn = document.createElement('button');
+    unkBtn.type = 'button';
+    unkBtn.className = 'uv-btn ghost src31-unk';
+    var knBtn = document.createElement('button');
+    knBtn.type = 'button';
+    knBtn.className = 'uv-btn ghost src31-kn';
+    var flBtn = document.createElement('button');
+    flBtn.type = 'button';
+    flBtn.className = 'uv-btn ghost src31-fl';
+    function sync() {
+      var U = readSet(UKEY), K = readSet(KKEY), F = readSet(FKEY);
+      unkBtn.textContent = U[num] ? '✓ بلد نیستم' : 'بلد نیستم';
+      unkBtn.classList.toggle('unkon', !!U[num]);
+      knBtn.textContent = K[num] ? '✓ بلدم' : 'بلدم';
+      knBtn.classList.toggle('knon', !!K[num]);
+      flBtn.textContent = F[num] ? '⚑ نشان‌دار ✓' : '⚑ نشان‌دار';
+      flBtn.classList.toggle('flagon', !!F[num]);
+      el.classList.toggle('src31-flagged', !!F[num]);
+    }
+    unkBtn.addEventListener('click', function () {
+      var U = readSet(UKEY), K = readSet(KKEY);
+      if (U[num]) { delete U[num]; }
+      else { U[num] = 1; if (K[num]) { delete K[num]; writeSet(KKEY, K); } }
+      writeSet(UKEY, U);
+      sync();
+    });
+    knBtn.addEventListener('click', function () {
+      var U = readSet(UKEY), K = readSet(KKEY);
+      if (K[num]) { delete K[num]; }
+      else { K[num] = 1; if (U[num]) { delete U[num]; writeSet(UKEY, U); } }
+      writeSet(KKEY, K);
+      sync();
+    });
+    flBtn.addEventListener('click', function () {
+      var F = readSet(FKEY);
+      if (F[num]) { delete F[num]; } else { F[num] = 1; }
+      writeSet(FKEY, F);
+      sync();
+    });
+    // Button order matches the Manus hub: «بلد نیستم» first, then «بلدم».
+    row.appendChild(unkBtn);
+    row.appendChild(knBtn);
+    row.appendChild(flBtn);
+    el.appendChild(row);
+    sync();
+    return el;
+  }
+  function renderManus() {
+    var cards = window.__MANUS_CARDS || [];
+    alt.innerHTML = '';
+    var count = document.createElement('p');
+    count.className = 'count';
+    count.textContent = '۵۰ کارت مانوس · فصل ۳۱ — تنظیم اسید–باز · روی کارت بزنید تا جواب دیده شود';
+    alt.appendChild(count);
+    var grid = document.createElement('div');
+    grid.className = 'uv-grid';
+    cards.forEach(function (c) { grid.appendChild(buildCard(c)); });
+    alt.appendChild(grid);
+  }
+  function showEmpty(name) {
+    alt.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'uv-empty';
+    p.textContent = 'هنوز فلش‌کارتی از ' + name + ' اینجا نیست.';
+    alt.appendChild(p);
+  }
+  function select(src) {
+    btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-src31') === src); });
+    if (src === 'self') {
+      frame.style.display = '';
+      alt.hidden = true;
+      return;
+    }
+    frame.style.display = 'none';
+    alt.hidden = false;
+    if (src === 'manus') renderManus();
+    else if (src === 'claude') showEmpty('Claude');
+    else if (src === 'chatgpt') showEmpty('ChatGPT');
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { select(b.getAttribute('data-src31')); });
+  });
+  window.addEventListener('storage', function (e) {
+    if ((e.key === UKEY || e.key === FKEY || e.key === KKEY) && !alt.hidden && alt.querySelector('.src31-card')) renderManus();
+  });
+})();
 </script>
 </body>
 </html>
