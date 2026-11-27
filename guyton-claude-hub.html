@@ -11,6 +11,7 @@
   :root{
     --bg:#f2f5f5; --bar:#ffffff; --ink:#17323a; --muted:#5c7378;
     --line:#d3dede; --accent:#0d5e5a; --accent-ink:#ffffff; --chip:#e7efee;
+    --hub-h:45px;
     color-scheme:light dark;
   }
   @media (prefers-color-scheme: dark){
@@ -33,8 +34,9 @@
   .hub-tab{flex:1 1 0;min-width:0;padding:4px 6px;border-radius:999px;min-height:2rem;
     border:1px solid var(--line);background:transparent;color:var(--ink);font-size:.9rem;white-space:nowrap}
   .hub-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-  .chapter-bar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;
-    max-width:1080px;margin:0 auto;padding:5px 10px 1px}
+  .chapter-bar{position:sticky;top:var(--hub-h,45px);z-index:19;background:var(--bar);
+    border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:nowrap;
+    max-width:1080px;margin:0 auto;padding:4px 10px}
   .chapter-bar .lbl{color:var(--muted);font-size:.85rem;white-space:nowrap}
   .chip{padding:2px 12px;border-radius:999px;border:1px solid var(--accent);
     background:var(--chip);color:var(--ink);font-size:.88rem;min-height:1.8rem;white-space:nowrap}
@@ -43,7 +45,7 @@
     .hub-title{font-size:.82rem}
     .hub-title img{width:16px;height:16px}
     .hub-tab{font-size:.78rem;padding:3px 3px;min-height:1.8rem}
-    .chapter-bar{padding:4px 6px 0;gap:4px}
+    .chapter-bar{padding:3px 6px;gap:4px;flex-wrap:wrap}
     .chapter-bar .lbl{font-size:.78rem}
     .chip{font-size:.8rem;padding:1px 9px;min-height:1.65rem}
   }
@@ -1470,6 +1472,14 @@ render();
 
 <script>
 (function(){
+  /* Keep the sticky chapter bar tucked exactly under the sticky hub header:
+     measure the header height and expose it as --hub-h. */
+  var hubHead=document.querySelector(".hub-head");
+  function setHubH(){if(hubHead)document.documentElement.style.setProperty("--hub-h",hubHead.offsetHeight+"px");}
+  setHubH();
+  window.addEventListener("resize",setHubH);
+  window.addEventListener("load",setHubH);
+  if(window.ResizeObserver&&hubHead)new ResizeObserver(setHubH).observe(hubHead);
   var tabs=[].slice.call(document.querySelectorAll(".hub-tab"));
   var panels={
     "tab-summaries":document.getElementById("panel-summaries"),
