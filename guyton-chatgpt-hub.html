@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ChatGPT — فصل ۳۱ گایتون: تنظیم اسید–باز</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1c2420; --muted:#5b6660;
+  --line:#ddd8cc; --accent:#0f6b4f; --accent-soft:#e3efe9; --gold:#8a6d1f; --gold-bg:#faf3da;
+  --formula-bg:#eef3f6; --danger:#9c2b2b;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141816; --surface:#1e2421; --surface2:#262d29; --ink:#e8ece9; --muted:#a7b3ac;
+  --line:#39423d; --accent:#4cc79a; --accent-soft:#1d332b; --gold:#e3c766; --gold-bg:#2e2a18;
+  --formula-bg:#1b2830; --danger:#f09292; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95;font-size:16px}
+button,[role="button"],summary{min-height:2.5rem}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+header.top{padding:26px 4px 8px}
+header.top h1{font-size:1.65rem;line-height:1.5;margin:0 0 6px;font-weight:800}
+header.top .sub{color:var(--muted);font-size:.98rem;margin:0}
+header.top .sub .logo{display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-inline-end:5px}
+header.top .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0 8px}
+.map h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent)}
+.map p{margin:0;font-size:.95rem;color:var(--ink)}
+nav.toc{position:sticky;top:57px;z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+nav.toc .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+nav.toc .row::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;min-height:2.25rem;display:inline-flex;align-items:center}
+nav.toc a:active,nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section.page{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:18px 0}
+section.page>h2{font-size:1.22rem;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);font-weight:800}
+section.page h3{font-size:1.05rem;margin:20px 0 6px;color:var(--accent);font-weight:700}
+section.page h3:first-of-type{margin-top:4px}
+section.page p{margin:6px 0}
+ul,ol{margin:6px 0;padding-inline-start:22px}
+li{margin:3px 0}
+.formula{background:var(--formula-bg);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:center;font-weight:700;direction:ltr;unicode-bidi:isolate;font-size:1.02rem;overflow-x:auto}
+.formula.rtl{direction:rtl;text-align:center}
+.chain{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600;text-align:center}
+.gold{background:var(--gold-bg);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:12px 0}
+.gold .t{font-weight:800;color:var(--gold);display:block;margin-bottom:2px}
+.note{background:var(--surface2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.note .t{font-weight:800;display:block;margin-bottom:2px}
+.tblwrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:420px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+.num{font-weight:700}
+footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabbtn{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 10px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.tabbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .tabbtn.active{color:#0e241b} }
+.empty{color:var(--muted);text-align:center;padding:18px 0 8px}
+.scorebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:10px;padding:10px 14px;margin:12px 0;font-weight:700}
+.scorebar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;min-height:2.25rem}
+.q{border-top:1px solid var(--line);padding:16px 0 6px}
+.q:first-of-type{border-top:none}
+.qstem{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:right;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-family:inherit;font-size:.97rem;line-height:1.9;cursor:pointer}
+.opt .lab{font-weight:800;color:var(--accent);margin-left:6px}
+.opt.correct{background:var(--accent-soft);border-color:var(--accent)}
+.opt.wrong{background:var(--gold-bg);border-color:var(--danger);color:var(--danger)}
+.opt:disabled{cursor:default;opacity:1}
+.qnote{display:none;background:var(--surface2);border-radius:10px;padding:10px 14px;margin:10px 0 8px;font-size:.94rem}
+.qnote.show{display:block}
+.qnote .ok{font-weight:800;color:var(--accent)}
+.qnote .bad{font-weight:800;color:var(--danger)}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.markbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:2.25rem}
+.markbtn.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+.cq-status{margin:0 0 8px;padding:7px 12px;border-radius:10px;font-size:.92rem;font-weight:800}
+.cq-status.ok{background:var(--accent-soft);color:var(--accent)}
+.cq-status.bad{background:var(--gold-bg);color:var(--danger)}
+.cq-status.na{background:var(--surface2);color:var(--muted)}
+.cq-opts{display:grid;gap:8px;margin:8px 0}
+.cq-opt{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem;background:var(--surface)}
+.cq-opt .lab{font-weight:800;color:var(--accent);margin-left:6px}
+.cq-opt.is-correct{background:var(--accent-soft);border-color:var(--accent)}
+.cq-opt.is-wrong{background:var(--gold-bg);border-color:var(--danger);color:var(--danger)}
+.opt-tag{font-size:.82rem;font-weight:800;margin-inline-start:8px;white-space:nowrap}
+.cq-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.cq-actions button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:2.25rem}
+.chall-count{font-weight:800;color:var(--danger)}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  section.page{padding:18px 14px}
+  header.top h1{font-size:1.4rem}
+  table{min-width:0}
+}
+@media print{ nav.toc,.tabs{display:none} section.page{break-inside:avoid;border:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>فصل ۳۱ گایتون — تنظیم اسید–باز</h1>
+  <p class="sub">Acid–Base Regulation · <span dir="ltr"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIj4KICA8c3R5bGU+CiAgICA6cm9vdCB7CiAgICAgIC0tcHJpbWFyeS1maWxsOiAjZmZmOwogICAgICAtLXNlY29uZGFyeS1maWxsOiAjMDAwOwogICAgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICA6cm9vdCB7CiAgICAgICAgLS1wcmltYXJ5LWZpbGw6ICMwMDA7CiAgICAgICAgLS1zZWNvbmRhcnktZmlsbDogI2ZmZjsKICAgICAgfQogICAgfQogIDwvc3R5bGU+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj4KICAgIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJ2YXIoLS1wcmltYXJ5LWZpbGwpIiByeD0iOTAiIC8+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjYikiPgogICAgICA8cGF0aAogICAgICAgIGZpbGw9InZhcigtLXNlY29uZGFyeS1maWxsKSIKICAgICAgICBkPSJNNzUuOTEgNzMuNjI4VjYyLjIzMmMwLS45Ni4zNi0xLjY4IDEuMTk5LTIuMTZsMjIuOTEyLTEzLjE5NGMzLjExOS0xLjggNi44MzgtMi42MzkgMTAuNjc2LTIuNjM5IDE0LjM5NCAwIDIzLjUxMSAxMS4xNTcgMjMuNTExIDIzLjAzMiAwIC44MzkgMCAxLjc5OS0uMTIgMi43NThsLTIzLjc1Mi0xMy45MTRjLTEuNDM5LS44NC0yLjg3OS0uODQtNC4zMTggMEw3NS45MSA3My42MjdabTUzLjQ5OSA0NC4zODN2LTI3LjIzYzAtMS42OC0uNzItMi44OC0yLjE1OS0zLjcxOUw5Ny4xNDIgNjkuNTVsOS44MzYtNS42MzhjLjgzOS0uNDggMS41NTktLjQ4IDIuMzk5IDBsMjIuOTEyIDEzLjE5NWM2LjU5OCAzLjgzOSAxMS4wMzUgMTEuOTk1IDExLjAzNSAxOS45MTIgMCA5LjExNi01LjM5NyAxNy41MTMtMTMuOTE1IDIwLjk5MnYuMDAxWm0tNjAuNTc3LTIzLjk5LTkuODM2LTUuNzU4Yy0uODQtLjQ4LTEuMi0xLjItMS4yLTIuMTZ2LTI2LjM5YzAtMTIuODM0IDkuODM3LTIyLjU1IDIzLjE1Mi0yMi41NSA1LjAzOSAwIDkuNzE2IDEuNjc5IDEzLjY3NiA0LjY3OEw3MC45OTMgNTUuNTE2Yy0xLjQ0Ljg0LTIuMTYgMi4wMzktMi4xNiAzLjcxOXYzNC43ODctLjAwMlptMjEuMTczIDEyLjIzNEw3NS45MSA5OC4zMzlWODEuNTQ2bDE0LjA5NS03LjkxNyAxNC4wOTQgNy45MTd2MTYuNzkzbC0xNC4wOTQgNy45MTZabTkuMDU2IDM2LjQ2N2MtNS4wMzggMC05LjcxNi0xLjY4LTEzLjY3NS00LjY3OGwyMy42MzEtMTMuNjc2YzEuNDM5LS44MzkgMi4xNTktMi4wMzggMi4xNTktMy43MThWODUuODYzbDkuOTU2IDUuNzU3Yy44NC40OCAxLjIgMS4yIDEuMiAyLjE2djI2LjM4OWMwIDEyLjgzNS05Ljk1NyAyMi41NTItMjMuMjcgMjIuNTUydi4wMDFabS0yOC40My0yNi43NUw0Ny43MiAxMDIuNzc4Yy02LjU5OS0zLjg0LTExLjAzNi0xMS45OTYtMTEuMDM2LTE5LjkxMyAwLTkuMjM2IDUuNTE4LTE3LjUxMyAxNC4wMzQtMjAuOTkydjI3LjM1YzAgMS42OC43MiAyLjg3OSAyLjE2IDMuNzE4bDI5Ljk4OSAxNy4zOTMtOS44MzcgNS42MzhjLS44NC40OC0xLjU2LjQ4LTIuMzk5IDBabS0xLjMxOCAxOS42NzNjLTEzLjU1NSAwLTIzLjUxMi0xMC4xOTYtMjMuNTEyLTIyLjc5MiAwLS45NTkuMTItMS45MTkuMjQtMi44NzlsMjMuNjMgMTMuNjc1YzEuNDQuODQgMi44OC44NCA0LjMyIDBsMzAuMTA4LTE3LjM5MnYxMS4zOTVjMCAuOTYtLjM2MSAxLjY4LTEuMiAyLjE2bC0yMi45MTIgMTMuMTk0Yy0zLjExOSAxLjgtNi44MzcgMi42MzktMTAuNjc1IDIuNjM5Wm0yOS43NDggMTQuMjc0YzE0LjUxNSAwIDI2LjYzLTEwLjMxNiAyOS4zOS0yMy45OTEgMTMuNDM0LTMuNDc5IDIyLjA3MS0xNi4wNzQgMjIuMDcxLTI4LjkxIDAtOC4zOTYtMy41OTgtMTYuNTUzLTEwLjA3Ni0yMi40My42LTIuNTIuOTYtNS4wMzkuOTYtNy41NTcgMC0xNy4xNTMtMTMuOTE1LTI5Ljk5LTI5Ljk4OS0yOS45OS0zLjIzOSAwLTYuMzU4LjQ4LTkuNDc3IDEuNTYtNS4zOTgtNS4yNzgtMTIuODM1LTguNjM3LTIwLjk5Mi04LjYzNy0xNC41MTUgMC0yNi42MyAxMC4zMTYtMjkuMzkgMjMuOTkxLTEzLjQzNCAzLjQ4LTIyLjA3IDE2LjA3NC0yMi4wNyAyOC45MSAwIDguMzk2IDMuNTk4IDE2LjU1MyAxMC4wNzUgMjIuNDMxLS42IDIuNTE5LS45NiA1LjAzOC0uOTYgNy41NTYgMCAxNy4xNTQgMTMuOTE1IDI5Ljk4OSAyOS45OSAyOS45ODkgMy4yMzggMCA2LjM1Ny0uNDc5IDkuNDc2LTEuNTU5IDUuMzk3IDUuMjc4IDEyLjgzNSA4LjYzNyAyMC45OTIgOC42MzdaIgogICAgICAvPgogICAgPC9nPgogIDwvZz4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYSI+CiAgICAgIDxwYXRoIGQ9Ik0wIDBoMTgwdjE4MEgweiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImIiPgogICAgICA8cGF0aCBkPSJNMjkuNDg3IDI5Ljk2NGgxMjEuMDM1djExOS45NTRIMjkuNDg3eiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgo8L3N2Zz4K" alt="OpenAI" width="22" height="22">ChatGPT</span></p>
+  <p class="meta">بر مبنای متن فصل ۳۱ گایتون و هال · خلاصه‌ی جامع و آزمون فصل</p>
+</header>
+
+<nav class="tabs" aria-label="بخش‌های اسپیس">
+  <button class="tabbtn active" type="button" data-tab="summaries">خلاصه‌ها</button>
+  <button class="tabbtn" type="button" data-tab="flashcards">فلش‌کارت‌ها</button>
+  <button class="tabbtn" type="button" data-tab="exams">آزمون‌ها</button>
+  <button class="tabbtn" type="button" data-tab="challenging">سوالات چالشی</button>
+</nav>
+
+<div id="panel-summaries" class="tabpanel">
+
+<div class="map">
+  <h2>نقشه‌ی کلی فصل</h2>
+  <p>بافرها ← سیستم بی‌کربنات ← معادله هندرسون–هاسلبالخ ← ریه‌ها ← کلیه‌ها ← ترشح H⁺ و بازجذب HCO₃⁻ ← اسید قابل تیتراسیون و NH₄⁺ ← تولید HCO₃⁻ جدید ← تنظیم ترشح H⁺ ← اختلالات اسید–باز ← آنیون‌گپ ← نمودار اسید–باز</p>
+</div>
+
+<nav class="toc" aria-label="فهرست صفحات">
+  <div class="row">
+    <a href="#p1">۱ · پایه‌ها</a><a href="#p2">۲ · بافر بی‌کربنات</a><a href="#p3">۳ · هندرسون–هاسلبالخ</a><a href="#p4">۴ · نقشه کلیه</a><a href="#p5">۵ · پروگزیمال</a><a href="#p6">۶ · چرخه HCO₃⁻</a><a href="#p7">۷ · اسید قابل تیتراسیون</a><a href="#p8">۸ · آمونیاک</a><a href="#p9">۹ · تنظیم ترشح H⁺</a><a href="#p10">۱۰ · اختلالات</a><a href="#p11">۱۱ · آنیون‌گپ</a><a href="#p12">۱۲ · جمع‌بندی</a>
+  </div>
+</nav>
+
+<section class="page" id="p1">
+<h2>صفحه ۱ — پایه‌های اسید–باز و اهمیت تنظیم H⁺</h2>
+<h3>۱) چرا H⁺ این‌قدر مهم است؟</h3>
+<p>فعالیت تقریباً تمام آنزیم‌ها و بسیاری از واکنش‌های سلولی به غلظت H⁺ حساس است. غلظت طبیعی H⁺ در مایعات بدن بسیار کم است، حدود <span class="num">0.00004 mEq/L</span>، اما بدن روزانه حدود <span class="num">80 mEq</span> اسید تولید یا دریافت می‌کند. بنابراین بدون سیستم‌های بافری و تنظیمی، تغییر H⁺ می‌توانست بسیار شدید و مرگبار باشد.</p>
+<h3>۲) اسید و باز</h3>
+<ul>
+<li><b>اسید:</b> ماده‌ای که H⁺ می‌دهد.</li>
+<li><b>باز:</b> ماده‌ای که H⁺ را می‌پذیرد.</li>
+<li><b>اسیدوز:</b> فرایندی که H⁺ مایع خارج سلولی را افزایش می‌دهد.</li>
+<li><b>آلکالوز:</b> فرایندی که H⁺ مایع خارج سلولی را کاهش می‌دهد.</li>
+<li><b>اسیدمی/آلکالمی:</b> وضعیت نهایی pH خون؛ بنابراین «اسیدوز» و «اسیدمی» دقیقاً مترادف نیستند.</li>
+</ul>
+<h3>۳) pH</h3>
+<div class="formula">pH = −log [H⁺]</div>
+<p>پس H⁺ و pH رابطه‌ی معکوس دارند: H⁺↑ → pH↓ و H⁺↓ → pH↑. pH شریانی طبیعی حدود <b>7.4</b> است؛ pH خون و مایع بینابینی وریدی به علت اضافه شدن CO₂ از بافت‌ها کمی پایین‌تر، حدود <b>7.35</b> است.</p>
+<h3>۴) سه خط دفاعی در برابر تغییر H⁺</h3>
+<ol>
+<li><b>بافرهای شیمیایی:</b> در چند ثانیه عمل می‌کنند.</li>
+<li><b>ریه‌ها:</b> طی چند دقیقه با تنظیم دفع CO₂ عمل می‌کنند.</li>
+<li><b>کلیه‌ها:</b> طی ساعت‌ها تا روزها؛ کندتر ولی از نظر تنظیم طولانی‌مدت قدرتمندترین هستند.</li>
+</ol>
+<div class="gold"><span class="t">مقایسه طلایی</span>سرعت = بافر &gt; ریه &gt; کلیه؛ قدرت و ماندگاری در تنظیم طولانی‌مدت = کلیه &gt; ریه &gt; بافر.</div>
+</section>
+
+<section class="page" id="p2">
+<h2>صفحه ۲ — سیستم بافری بی‌کربنات</h2>
+<h3>۱) اجزای سیستم</h3>
+<p>سیستم بی‌کربنات شامل یک اسید ضعیف یعنی H₂CO₃ و یک نمک بی‌کربنات، عمدتاً NaHCO₃ در مایع خارج سلولی است.</p>
+<div class="formula">CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻</div>
+<p>واکنش CO₂ و آب بدون آنزیم آهسته است؛ <b>کربنیک انهیدراز</b> آن را بسیار سریع می‌کند. این آنزیم در سلول‌های توبولی کلیه و نیز در بافت ریه فراوان است.</p>
+<h3>۲) وقتی اسید قوی وارد شود</h3>
+<p>مثلاً HCl:</p>
+<div class="formula">HCl → H⁺ + Cl⁻</div>
+<p>H⁺ با HCO₃⁻ ترکیب می‌شود:</p>
+<div class="formula">H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O</div>
+<p>CO₂ اضافی ریه‌ها را تحریک می‌کند تا CO₂ بیشتری دفع شود.</p>
+<h3>۳) وقتی باز قوی وارد شود</h3>
+<p>مثلاً NaOH، یون OH⁻ با H₂CO₃ واکنش می‌دهد و HCO₃⁻ بیشتری ایجاد می‌شود. در نتیجه CO₂ خون تمایل به کاهش پیدا می‌کند و تهویه کاهش می‌یابد. افزایش HCO₃⁻ نیز در نهایت با افزایش دفع کلیوی آن جبران می‌شود.</p>
+<h3>۴) معادله کمی</h3>
+<p>از رابطه تفکیک اسید کربنیک:</p>
+<div class="formula">[H⁺] = K × [CO₂] / [HCO₃⁻]</div>
+<p>از آنجا که CO₂ محلول با PCO₂ متناسب است:</p>
+<div class="formula">[CO₂ dissolved] = 0.03 × PCO₂</div>
+<p>بنابراین از نظر مفهومی:</p>
+<div class="formula">H⁺ ∝ PCO₂ / HCO₃⁻</div>
+<div class="chain">PCO₂↑ → H⁺↑ → pH↓ &nbsp;·&nbsp; HCO₃⁻↑ → H⁺↓ → pH↑</div>
+</section>
+
+<section class="page" id="p3">
+<h2>صفحه ۳ — معادله هندرسون–هاسلبالخ و نقش ریه و کلیه</h2>
+<h3>۱) نسبت، نه صرفاً مقدار مطلق</h3>
+<p>در سیستم بی‌کربنات، pH به <b>نسبت</b> جزء باز یعنی HCO₃⁻ به جزء اسیدی یعنی CO₂ وابسته است. معادله هندرسون–هاسلبالخ این رابطه را به شکل بالینی قابل استفاده درمی‌آورد.</p>
+<div class="formula">pH = 6.1 + log ( HCO₃⁻ / (0.03 × PCO₂) )</div>
+<p>در حالت معمول، HCO₃⁻ حدود <b>24 mEq/L</b> و PCO₂ حدود <b>40 mmHg</b> است و pH نزدیک <b>7.4</b> می‌شود.</p>
+<h3>۲) تقسیم کار فیزیولوژیک</h3>
+<div class="tblwrap"><table>
+<tr><th>عامل</th><th>تنظیم‌کننده اصلی</th><th>اثر افزایش</th></tr>
+<tr><td>PCO₂</td><td>ریه</td><td>H⁺↑ و pH↓</td></tr>
+<tr><td>HCO₃⁻</td><td>کلیه</td><td>H⁺↓ و pH↑</td></tr>
+</table></div>
+<p>بنابراین می‌توان سیستم را مثل یک نسبت دید:</p>
+<div class="chain">pH ← HCO₃⁻ / PCO₂</div>
+<h3>۳) چرا بافر بی‌کربنات با وجود pK پایین، بافر مهم خارج سلولی است؟</h3>
+<p>pK سیستم حدود <b>6.1</b> است، در حالی که pH بدن حدود 7.4 است؛ بنابراین از نظر تئوری در نقطه ایده‌آل بافر نیست. با وجود این، مهم‌ترین بافر خارج سلولی است چون دو جزء آن توسط دو اندام جداگانه تنظیم می‌شوند:</p>
+<ul>
+<li>ریه CO₂ را سریع دفع می‌کند.</li>
+<li>کلیه HCO₃⁻ را حفظ، دفع یا تولید می‌کند.</li>
+</ul>
+<h3>۴) نکته شکل 31-1</h3>
+<p>در منحنی تیتراسیون، نقطه‌ای که مقدار دو جزء تقریباً برابر است نزدیک pK قرار دارد و قدرت بافری بیشینه است. برای سیستم بی‌کربنات، محدوده مؤثر تقریباً یک واحد pH در دو طرف pK است، یعنی حدود <b>5.1 تا 7.1</b>. با این حال سیستم بدن به علت کنترل ریه و کلیه بسیار مؤثر عمل می‌کند.</p>
+<div class="note"><span class="t">یادآوری</span>ریه «جزء اسیدی فرّار» را تنظیم می‌کند؛ کلیه «جزء بازی و اسیدهای غیرفرّار» را.</div>
+</section>
+
+<section class="page" id="p4">
+<h2>صفحه ۴ — کنترل کلیوی اسید–باز: نقشه کلی</h2>
+<h3>۱) کلیه چگونه اسید یا باز را دفع می‌کند؟</h3>
+<p>ادرار اسیدی یعنی H⁺ بیشتری از بدن خارج شده و بنابراین اسید مایع خارج سلولی کاهش یافته است. ادرار قلیایی یعنی HCO₃⁻ بیشتری از بدن خارج شده و بنابراین باز از مایع خارج سلولی کم شده است.</p>
+<h3>۲) سه مکانیسم بنیادی کلیه</h3>
+<ol>
+<li>ترشح H⁺ به داخل توبول</li>
+<li>بازجذب HCO₃⁻ فیلترشده</li>
+<li>تولید HCO₃⁻ جدید</li>
+</ol>
+<h3>۳) اعداد مهم</h3>
+<p>GFR حدود <b>180 لیتر در روز</b> است و غلظت HCO₃⁻ حدود <b>24 mEq/L</b>. بنابراین:</p>
+<div class="formula">180 × 24 = 4320 mEq HCO₃⁻/day</div>
+<p>این مقدار تقریباً به طور کامل در شرایط طبیعی بازجذب می‌شود.</p>
+<p>بدن روزانه حدود <b>80 mEq</b> اسید غیرفرّار تولید می‌کند. بنابراین کلیه ابتدا باید حدود 4320 mEq H⁺ برای بازجذب HCO₃⁻ فیلترشده ترشح کند و سپس حدود 80 mEq H⁺ اضافی برای دفع اسید غیرفرّار داشته باشد:</p>
+<div class="formula">4320 + 80 ≈ 4400 mEq H⁺/day</div>
+<div class="note"><span class="t">نکته امتحانی بسیار مهم</span>ترشح حدود 4400 mEq H⁺ به معنی دفع خالص 4400 mEq اسید نیست. بخش عمده H⁺ برای بازجذب HCO₃⁻ فیلترشده مصرف می‌شود.</div>
+<h3>۴) در اسیدوز و آلکالوز</h3>
+<div class="tblwrap"><table>
+<tr><th></th><th>اسیدوز</th><th>آلکالوز</th></tr>
+<tr><td>ترشح H⁺</td><td>↑</td><td>↓</td></tr>
+<tr><td>دفع HCO₃⁻</td><td>↓، تقریباً صفر</td><td>↑</td></tr>
+<tr><td>بازجذب HCO₃⁻</td><td>تقریباً کامل</td><td>ناقص</td></tr>
+<tr><td>تولید HCO₃⁻ جدید</td><td>↑</td><td>کاهش/وجود ندارد</td></tr>
+</table></div>
+</section>
+
+<section class="page" id="p5">
+<h2>صفحه ۵ — بازجذب HCO₃⁻ و ترشح H⁺ در توبول پروگزیمال</h2>
+<h3>۱) محل انجام</h3>
+<p>ترشح H⁺ و بازجذب HCO₃⁻ تقریباً در همه بخش‌های توبول وجود دارد، به‌جز بخش‌های نازک نزولی و صعودی حلقه هنله.</p>
+<p>حدود <b>80–90٪</b> بازجذب HCO₃⁻ در توبول پروگزیمال، حدود <b>10٪</b> دیگر در قسمت ضخیم صعودی حلقه هنله و باقی‌مانده در دیستال و مجاری جمع‌کننده انجام می‌شود.</p>
+<h3>۲) مبدل Na⁺/H⁺</h3>
+<p>در پروگزیمال، بخش ضخیم صعودی هنله و ابتدای دیستال، H⁺ به وسیله انتقال‌دهنده Na⁺/H⁺ به داخل لومن ترشح می‌شود. این فرایند <b>انتقال فعال ثانویه</b> است.</p>
+<h3>۳) منبع انرژی</h3>
+<p>در غشای قاعده‌ای–جانبی، Na⁺/K⁺-ATPase با مصرف ATP، Na⁺ را از سلول خارج می‌کند. در نتیجه غلظت داخل سلول Na⁺ پایین می‌ماند. این شیب Na⁺ باعث ورود Na⁺ از لومن می‌شود.</p>
+<div class="chain">Na⁺/K⁺-ATPase → Na⁺ داخل سلول↓ → ورود Na⁺ از لومن↑</div>
+<p>همین حرکت Na⁺ انرژی لازم برای حرکت H⁺ در جهت مخالف را فراهم می‌کند:</p>
+<div class="chain">Na⁺ لومن → سلول &nbsp;·&nbsp; H⁺ سلول → لومن</div>
+<h3>۴) تشکیل H⁺ و HCO₃⁻ در سلول</h3>
+<p>CO₂ وارد سلول می‌شود یا از متابولیسم سلولی ایجاد می‌شود. کربنیک انهیدراز آن را با آب ترکیب می‌کند:</p>
+<div class="formula">CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻</div>
+<p>H⁺ به لومن ترشح می‌شود و HCO₃⁻ از غشای قاعده‌ای–جانبی وارد مایع بینابینی و سپس خون می‌شود.</p>
+<div class="note"><span class="t">نتیجه خالص</span>برای هر H⁺ ترشح‌شده در این مکانیسم، یک HCO₃⁻ وارد خون می‌شود؛ اما H⁺ ترشح‌شده الزاماً H⁺ خالص دفع‌شده نیست.</div>
+</section>
+
+<section class="page" id="p6">
+<h2>صفحه ۶ — چرخه HCO₃⁻ در لومن و تفاوت «ترشح H⁺» با «دفع اسید خالص»</h2>
+<h3>۱) HCO₃⁻ فیلترشده در لومن چه می‌شود؟</h3>
+<p>HCO₃⁻ فیلترشده در لومن مستقیماً از غشا عبور نمی‌کند. H⁺ ترشح‌شده با آن واکنش می‌دهد:</p>
+<div class="formula">H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O</div>
+<p>CO₂ وارد سلول توبولی می‌شود. داخل سلول دوباره:</p>
+<div class="formula">CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻</div>
+<p>H⁺ دوباره به لومن ترشح می‌شود و HCO₃⁻ به خون می‌رود.</p>
+<h3>۲) چرا این چرخه مهم است؟</h3>
+<p>در نتیجه، H⁺ در این مکانیسم مثل یک <b>واسطه</b> عمل می‌کند. هدف اصلی این مرحله بازیابی HCO₃⁻ فیلترشده است، نه دفع خالص همان مقدار H⁺.</p>
+<div class="chain">HCO₃⁻ در لومن ← H⁺ می‌گیرد ← H₂CO₃ ← CO₂ وارد سلول ← تشکیل دوباره H⁺ و HCO₃⁻ ← HCO₃⁻ به خون</div>
+<h3>۳) چرا این مکانیسم به‌تنهایی ادرار را خیلی اسیدی نمی‌کند؟</h3>
+<p>گایتون می‌گوید این مکانیسم می‌تواند pH مایع توبولی را فقط تا حدود <b>6.7</b> پایین بیاورد. برای رسیدن به pH ادرار تا حدود <b>4.5</b>، بخش‌های انتهایی نفرون و مکانیسم‌های ترشح H⁺ قوی‌تر اهمیت پیدا می‌کنند.</p>
+<h3>۴) اتصال به سلول‌های اینترکاله</h3>
+<p>در بخش‌های انتهایی، سلول‌های اینترکاله نوع A در تنظیم نهایی اسید–باز مهم هستند. نوع A ‏H⁺ را به لومن ترشح و HCO₃⁻ را به خون اضافه می‌کند؛ بنابراین در اسیدوز فعال‌تر می‌شود.</p>
+<div class="gold"><span class="t">مقایسه طلایی</span>ترشح H⁺ برای بازجذب HCO₃⁻ ≠ دفع خالص H⁺. برای دفع خالص اسید، H⁺ باید در لومن با یک بافر غیر از HCO₃⁻، مثل فسفات، یا با آمونیاک همراه شود.</div>
+</section>
+
+<section class="page" id="p7">
+<h2>صفحه ۷ — دفع H⁺ به صورت اسید قابل تیتراسیون و HCO₃⁻ جدید</h2>
+<h3>۱) بعد از بازجذب HCO₃⁻ چه اتفاقی برای H⁺ اضافی می‌افتد؟</h3>
+<p>در اسیدوز، کلیه باید H⁺ بیشتری ترشح کند. بعد از اینکه H⁺ کافی برای بازجذب تقریباً تمام HCO₃⁻ فیلترشده مصرف شد، H⁺ اضافی باید واقعاً از بدن خارج شود.</p>
+<p>اگر H⁺ آزاد به‌تنهایی در ادرار جمع شود، pH ادرار سریعاً به حد پایین خود می‌رسد. بنابراین کلیه از بافرهای ادراری استفاده می‌کند.</p>
+<h3>۲) اسید قابل تیتراسیون</h3>
+<p>مهم‌ترین بافر تیتراسیون‌شونده در مایع توبولی <b>فسفات</b> است. واکنش کلی:</p>
+<div class="formula">HPO₄²⁻ + H⁺ → H₂PO₄⁻</div>
+<p>در نتیجه H⁺ در قالب H₂PO₄⁻ در ادرار دفع می‌شود و دیگر به صورت H⁺ آزاد باقی نمی‌ماند.</p>
+<h3>۳) چرا این کار به تولید HCO₃⁻ جدید منجر می‌شود؟</h3>
+<p>داخل سلول توبولی از CO₂ و H₂O، ‏H⁺ و HCO₃⁻ ساخته می‌شوند. اگر H⁺ با HCO₃⁻ فیلترشده واکنش دهد، HCO₃⁻ موجود فقط حفظ می‌شود. اما اگر H⁺ با فسفات یا یک بافر غیر بی‌کربناتی دفع شود، HCO₃⁻ تولیدشده در همان سلول می‌تواند به خون اضافه شود.</p>
+<div class="chain">H⁺ دفع‌شده با بافر غیر HCO₃⁻ → HCO₃⁻ جدید به خون</div>
+<p><b>فرمول مفهومی:</b> دفع خالص اسید = ایجاد HCO₃⁻ جدید برای بدن.</p>
+<h3>۴) تفاوت دو وضعیت</h3>
+<div class="tblwrap"><table>
+<tr><th>H⁺ با چه چیزی واکنش می‌دهد؟</th><th>نتیجه</th></tr>
+<tr><td>HCO₃⁻ فیلترشده</td><td>بازجذب HCO₃⁻ موجود؛ HCO₃⁻ جدید ایجاد نمی‌شود</td></tr>
+<tr><td>فسفات/بافر غیر بی‌کربناتی</td><td>دفع خالص H⁺ + اضافه شدن HCO₃⁻ جدید به خون</td></tr>
+</table></div>
+</section>
+
+<section class="page" id="p8">
+<h2>صفحه ۸ — آمونیاک و آمونیوم: راه قدرتمند دفع اسید</h2>
+<h3>۱) چرا سیستم آمونیاک مهم است؟</h3>
+<p>با افزایش اسیدوز، کلیه می‌تواند دفع H⁺ را بسیار افزایش دهد، بدون اینکه pH ادرار مجبور شود به تنهایی بار اسیدی را تحمل کند. این کار عمدتاً با سیستم NH₃/NH₄⁺ انجام می‌شود.</p>
+<h3>۲) تولید آمونیاک</h3>
+<p>سلول‌های توبولی، به‌ویژه در پروگزیمال، از متابولیسم <b>گلوتامین</b> آمونیاک تولید می‌کنند. NH₃ می‌تواند وارد مایع توبولی شود.</p>
+<div class="formula">NH₃ + H⁺ ⇌ NH₄⁺</div>
+<p>NH₄⁺ نسبت به NH₃ عبورپذیری بسیار کمتری از غشا دارد؛ بنابراین پس از تشکیل، در لومن «گیر می‌افتد» و دفع می‌شود.</p>
+<h3>۳) چرا NH₄⁺ دفع‌شده یعنی H⁺ خالص دفع شده؟</h3>
+<p>چون H⁺ به NH₃ متصل شده و به صورت NH₄⁺ همراه ادرار خارج می‌شود. هم‌زمان در سلول توبولی از متابولیسم گلوتامین، HCO₃⁻ جدید ایجاد می‌شود که وارد خون می‌شود.</p>
+<div class="chain">NH₄⁺ دفع ↑ → دفع خالص اسید ↑ → HCO₃⁻ جدید خون ↑</div>
+<h3>۴) در اسیدوز</h3>
+<p>اسیدوز مزمن تولید و دفع NH₄⁺ را افزایش می‌دهد. بنابراین کلیه در طول زمان توان بسیار بیشتری برای دفع اسید پیدا می‌کند.</p>
+<h3>۵) در آلکالوز</h3>
+<p>در آلکالوز، H⁺ کافی برای اتصال به بافرهای غیر بی‌کربناتی وجود ندارد؛ بنابراین دفع اسید قابل تیتراسیون و آمونیاک کاهش می‌یابد و تولید HCO₃⁻ جدید نیز متوقف می‌شود.</p>
+<div class="gold"><span class="t">مقایسه مهم</span>فسفات بیشتر برای «اسید قابل تیتراسیون» اهمیت دارد؛ آمونیاک/آمونیوم در اسیدوز می‌تواند ظرفیت دفع اسید را به‌طور قابل توجهی افزایش دهد.</div>
+</section>
+
+<section class="page" id="p9">
+<h2>صفحه ۹ — تنظیم ترشح H⁺ و پاسخ کلیه به اسیدوز/آلکالوز</h2>
+<h3>۱) اصل تنظیمی</h3>
+<p>کلیه باید دست‌کم آن‌قدر H⁺ ترشح کند که تقریباً تمام HCO₃⁻ فیلترشده بازجذب شود و در اسیدوز، H⁺ اضافی برای دفع به صورت اسید قابل تیتراسیون و NH₄⁺ باقی بماند.</p>
+<h3>۲) مهم‌ترین محرک‌ها در اسیدوز</h3>
+<ul>
+<li>افزایش PCO₂ در اسیدوز تنفسی</li>
+<li>افزایش غلظت H⁺ خارج سلولی یا کاهش pH در اسیدوز تنفسی یا متابولیک</li>
+</ul>
+<h3>۳) اسیدوز تنفسی</h3>
+<p>PCO₂ خون افزایش می‌یابد → PCO₂ سلول توبولی نیز افزایش می‌یابد → تشکیل H⁺ داخل سلول بیشتر می‌شود → ترشح H⁺ افزایش می‌یابد → بازجذب HCO₃⁻ و دفع اسید افزایش پیدا می‌کند.</p>
+<div class="chain">PCO₂↑ → H⁺ سلول توبولی↑ → ترشح H⁺↑ → HCO₃⁻ حفظ/تولید↑</div>
+<h3>۴) اسیدوز متابولیک</h3>
+<p>در این حالت H⁺ خارج سلولی بالا رفته و pH پایین آمده است. کلیه پاسخ می‌دهد:</p>
+<div class="chain">H⁺ خون↑ → ترشح H⁺↑ → HCO₃⁻ بازجذب↑ → دفع NH₄⁺ و اسید قابل تیتراسیون↑ → HCO₃⁻ جدید↑</div>
+<h3>۵) آلکالوز</h3>
+<p>ترشح H⁺ کاهش می‌یابد. بنابراین دیگر H⁺ کافی برای بازجذب کامل HCO₃⁻ وجود ندارد و HCO₃⁻ بیشتری وارد ادرار می‌شود. همچنین دفع اسید قابل تیتراسیون و آمونیاک کاهش می‌یابد.</p>
+<div class="tblwrap"><table>
+<tr><th>متغیر</th><th>اسیدوز</th><th>آلکالوز</th></tr>
+<tr><td>ترشح H⁺</td><td>↑</td><td>↓</td></tr>
+<tr><td>HCO₃⁻ ادرار</td><td>↓</td><td>↑</td></tr>
+<tr><td>اسید قابل تیتراسیون</td><td>↑</td><td>↓</td></tr>
+<tr><td>NH₄⁺ ادرار</td><td>↑</td><td>↓</td></tr>
+<tr><td>HCO₃⁻ جدید</td><td>↑</td><td>↓/تقریباً صفر</td></tr>
+</table></div>
+</section>
+
+<section class="page" id="p10">
+<h2>صفحه ۱۰ — اختلالات اسید–باز: تنفسی و متابولیک</h2>
+<h3>۱) اسیدوز تنفسی</h3>
+<p>مشکل اولیه افزایش PCO₂ است، معمولاً به علت کاهش تهویه. چون PCO₂ بالا می‌رود:</p>
+<div class="chain">PCO₂↑ → H⁺↑ → pH↓</div>
+<p>کلیه در ادامه H⁺ را بیشتر دفع و HCO₃⁻ بیشتری حفظ/تولید می‌کند. در اسیدوز تنفسی مزمن، جبران کلیوی فرصت بیشتری برای ایجاد می‌یابد.</p>
+<h3>۲) آلکالوز تنفسی</h3>
+<p>کاهش PCO₂ ناشی از افزایش تهویه باعث کاهش H⁺ و افزایش pH می‌شود:</p>
+<div class="chain">PCO₂↓ → H⁺↓ → pH↑</div>
+<p>کلیه برای جبران، HCO₃⁻ بیشتری دفع می‌کند و ترشح H⁺ را کاهش می‌دهد.</p>
+<h3>۳) اسیدوز متابولیک</h3>
+<p>مشکل اولیه کاهش HCO₃⁻ است یا افزایش اسید غیرفرّار. از دید معادله:</p>
+<div class="chain">HCO₃⁻↓ → H⁺↑ → pH↓</div>
+<p>ریه با افزایش تهویه PCO₂ را کاهش می‌دهد و کلیه با افزایش دفع H⁺ و تولید HCO₃⁻ جدید جبران می‌کند.</p>
+<h3>۴) آلکالوز متابولیک</h3>
+<p>مشکل اولیه افزایش HCO₃⁻ است:</p>
+<div class="chain">HCO₃⁻↑ → H⁺↓ → pH↑</div>
+<p>تنفس می‌تواند کاهش یابد تا PCO₂ بالا برود و کلیه HCO₃⁻ اضافی را دفع می‌کند.</p>
+<div class="gold"><span class="t">قاعده‌ی ساده</span>مشکل تنفسی → تغییر اولیه PCO₂. مشکل متابولیک → تغییر اولیه HCO₃⁻. هر دو سیستم برای جبران، در جهت کاهش تغییر pH حرکت می‌کنند؛ جبران معمولاً اختلال اولیه را کاملاً طبیعی نمی‌کند.</div>
+<h3>۵) ارتباط با مطالب قبلی</h3>
+<p>این بخش مستقیماً به رابطه هندرسون–هاسلبالخ وصل است: ریه = PCO₂ و کلیه = HCO₃⁻ و H⁺. بنابراین تشخیص اختلال با نگاه به pH، ‏PCO₂ و HCO₃⁻ انجام می‌شود.</p>
+</section>
+
+<section class="page" id="p11">
+<h2>صفحه ۱۱ — آنیون گپ و ناموگرام اسید–باز</h2>
+<h3>۱) اصل الکتروخنثی بودن</h3>
+<p>در پلاسما مجموع بار مثبت و منفی باید برابر باشد؛ بنابراین از نظر فیزیکی «شکاف واقعی» وجود ندارد. اما آزمایشگاه همه یون‌ها را اندازه نمی‌گیرد. بنابراین آنیون گپ یک مفهوم تشخیصی است که اختلاف بین یون‌های اندازه‌گیری‌شده را به شکل غیرمستقیم نشان می‌دهد.</p>
+<div class="formula">Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻)</div>
+<p>محدوده معمولی که گایتون ذکر می‌کند حدود <b>8 تا 16 mEq/L</b> است.</p>
+<h3>۲) یون‌های اندازه‌گیری‌نشده</h3>
+<p>کاتیون‌های اندازه‌گیری‌نشده شامل Ca²⁺، ‏Mg²⁺ و K⁺ هستند. آنیون‌های مهم اندازه‌گیری‌نشده شامل آلبومین، فسفات، سولفات و سایر آنیون‌های آلی هستند. معمولاً آنیون‌های اندازه‌گیری‌نشده بیشتر از کاتیون‌های اندازه‌گیری‌نشده‌اند.</p>
+<h3>۳) اسیدوز با آنیون گپ بالا</h3>
+<p>اگر یک اسید جدید وارد بدن شود و آنیون همراه آن اندازه‌گیری نشود، HCO₃⁻ مصرف می‌شود ولی آنیون جدید در قسمت اندازه‌گیری‌نشده باقی می‌ماند؛ بنابراین آنیون گپ بالا می‌رود.</p>
+<p>نمونه‌های ذکرشده توسط گایتون:</p>
+<ul>
+<li>کتواسیدوز دیابتی</li>
+<li>اسیدوز لاکتیک</li>
+<li>نارسایی مزمن کلیه</li>
+<li>مسمومیت با آسپرین</li>
+<li>مسمومیت با متانول</li>
+<li>مسمومیت با اتیلن گلیکول</li>
+<li>گرسنگی</li>
+</ul>
+<h3>۴) اسیدوز با آنیون گپ طبیعی</h3>
+<p>در اسیدوز ناشی از از دست رفتن مستقیم HCO₃⁻، مانند اسهال، کاهش HCO₃⁻ با افزایش Cl⁻ همراه می‌شود و آنیون گپ معمولاً طبیعی باقی می‌ماند. گایتون همچنین اسیدوز توبولی کلیه، مهارکننده‌های کربنیک انهیدراز و بیماری آدیسون را در این گروه ذکر می‌کند.</p>
+<h3>۵) ناموگرام</h3>
+<p>شکل 31-11 رابطه سه متغیر pH، ‏HCO₃⁻ و PCO₂ را نشان می‌دهد. دایره مرکزی محدوده تقریبی طبیعی و نواحی سایه‌دار محدوده جبران طبیعی اختلالات ساده را نشان می‌دهند. خروج از این محدوده‌ها می‌تواند به نفع اختلال مختلط باشد.</p>
+</section>
+
+<section class="page" id="p12">
+<h2>صفحه ۱۲ — جمع‌بندی نهایی و مقایسه‌های طلایی</h2>
+<h3>۱) نقشه کامل فصل</h3>
+<div class="chain">اسید یا باز وارد بدن می‌شود ↓ بافرهای شیمیایی در چند ثانیه تغییر را مهار می‌کنند ↓ ریه طی چند دقیقه PCO₂ را تنظیم می‌کند ↓ کلیه طی ساعت‌ها تا روزها H⁺ و HCO₃⁻ را تنظیم می‌کند ↓ ترشح H⁺ + بازجذب HCO₃⁻ + تولید HCO₃⁻ جدید ↓ تنظیم پایدار pH</div>
+<h3>۲) مقایسه طلایی نهایی</h3>
+<div class="tblwrap"><table>
+<tr><th>وضعیت</th><th>تغییر اولیه</th><th>پاسخ کلیه</th><th>پاسخ تنفسی</th></tr>
+<tr><td>اسیدوز تنفسی</td><td>PCO₂↑</td><td>H⁺ دفع↑، HCO₃⁻ حفظ/تولید↑</td><td>علت اولیه است</td></tr>
+<tr><td>آلکالوز تنفسی</td><td>PCO₂↓</td><td>HCO₃⁻ دفع↑</td><td>علت اولیه است</td></tr>
+<tr><td>اسیدوز متابولیک</td><td>HCO₃⁻↓ / اسید↑</td><td>H⁺ دفع↑، HCO₃⁻ جدید↑</td><td>PCO₂↓ با افزایش تهویه</td></tr>
+<tr><td>آلکالوز متابولیک</td><td>HCO₃⁻↑</td><td>HCO₃⁻ دفع↑، H⁺ ترشح↓</td><td>PCO₂↑ با کاهش تهویه</td></tr>
+</table></div>
+<h3>۳) عددهای مهم فصل</h3>
+<ul>
+<li>pH شریانی ≈ 7.4</li>
+<li>H⁺ خون ≈ 0.00004 mEq/L</li>
+<li>PCO₂ ≈ 40 mmHg</li>
+<li>HCO₃⁻ ≈ 24 mEq/L</li>
+<li>pK بی‌کربنات ≈ 6.1</li>
+<li>اسید غیرفرّار تولیدشده ≈ 80 mEq/day</li>
+<li>HCO₃⁻ فیلترشده ≈ 4320 mEq/day</li>
+<li>H⁺ ترشح‌شده برای بازجذب HCO₃⁻ ≈ 4000–4320 mEq/day</li>
+<li>کل H⁺ ترشح‌شده در شرایط معمول ≈ 4400 mEq/day</li>
+<li>حداقل pH ادرار ≈ 4.5</li>
+<li>آنیون گپ معمولی ≈ 8–16 mEq/L</li>
+</ul>
+<h3>۴) جمله‌هایی که باید بلد باشی</h3>
+<ol>
+<li>ریه PCO₂ را کنترل می‌کند؛ کلیه HCO₃⁻ و H⁺ را.</li>
+<li>برای هر HCO₃⁻ بازجذب‌شده، H⁺ باید ترشح شود.</li>
+<li>ترشح H⁺ برای بازجذب HCO₃⁻ با دفع خالص H⁺ یکسان نیست.</li>
+<li>دفع H⁺ با فسفات یا NH₄⁺ باعث اضافه شدن HCO₃⁻ جدید به خون می‌شود.</li>
+<li>اسیدوز → H⁺ دفع↑ و HCO₃⁻ حفظ/تولید↑.</li>
+<li>آلکالوز → HCO₃⁻ دفع↑.</li>
+<li>پروگزیمال محل اصلی بازجذب HCO₃⁻ است؛ مجاری جمع‌کننده در اسیدی‌کردن نهایی ادرار اهمیت ویژه دارند.</li>
+</ol>
+</section>
+
+</div><!-- /panel-summaries -->
+
+<div id="panel-flashcards" class="tabpanel" hidden>
+<section class="page">
+<h2>فلش‌کارت‌ها</h2>
+<p class="empty">فلش‌کارت‌های فصل ۳۱ هنوز ارسال نشده است.</p>
+</section>
+</div>
+
+<div id="panel-exams" class="tabpanel" hidden>
+<section class="page">
+<h2>آزمون فصل ۳۱ گایتون — تنظیم اسید–باز</h2>
+<p>۳۰ سؤال چهارگزینه‌ای · سطح: مفهومی ـ ترکیبی ـ سبک آزمون پذیرش پزشکی از مقطع کارشناسی · پیشنهاد زمان: ۳۵ دقیقه · منبع: فصل ۳۱ گایتون و هال</p>
+<p>برای هر سؤال یک گزینه را انتخاب کن؛ پاسخ درست و نکته‌ی آن بلافاصله نمایش داده می‌شود. پاسخ‌ها و نمره‌ات در همین دستگاه ذخیره می‌شود تا با بستن صفحه از بین نرود.</p>
+<p>با دکمه‌ی «افزودن به سوالات چالشی» زیر هر سؤال می‌توانی آن سؤال را نشان کنی تا در بخش «سوالات چالشی» جمع شود؛ سؤال‌هایی که اشتباه جواب بدهی هم خودکار به همان بخش می‌روند.</p>
+<div class="scorebar"><span id="scoreText">پاسخ‌داده‌شده: ۰ از ۳۰ · درست: ۰</span><button id="resetQuiz" type="button">شروع دوباره</button></div>
+<div id="quiz"></div>
+<div class="note"><span class="t">یادآوری</span>سؤال‌ها عمداً ترکیبی از مفاهیم بافر بی‌کربنات، نقش ریه، نقش کلیه، بازجذب HCO₃⁻، ترشح H⁺، اسید قابل تیتراسیون، آمونیوم، جبران اختلالات و آنیون‌گپ طراحی شده‌اند.</div>
+</section>
+</div>
+
+<div id="panel-challenging" class="tabpanel" hidden>
+<section class="page">
+<h2>سوالات چالشی — آزمون فصل ۳۱</h2>
+<p>اینجا سؤال‌هایی جمع می‌شوند که خودت با دکمه‌ی «افزودن به سوالات چالشی» نشان کرده‌ای یا اشتباه جواب داده‌ای. مجموع: <span class="chall-count" id="challCount">۰</span></p>
+<div id="challList"></div>
+<p class="empty" id="challEmpty">هنوز سؤال چالشی‌ای نداری؛ از بخش آزمون‌ها یک سؤال را نشان کن یا اشتباه جواب بده تا اینجا بیاید.</p>
+</section>
+</div>
+
+<footer>فصل ۳۱ گایتون — تنظیم اسید–باز · گایتون و هال</footer>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.tabbtn');
+  function show(name){
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab')===name); });
+    ['summaries','flashcards','exams','challenging'].forEach(function(n){
+      document.getElementById('panel-'+n).hidden = (n!==name);
+    });
+    if(name==='challenging' && typeof renderChallenging==='function') renderChallenging();
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-tab')); }); });
+
+  var LAB=['الف','ب','ج','د'];
+  var QUIZ=[
+   {q:"کدام گزینه درباره سه خط دفاعی اصلی بدن در برابر تغییر غلظت H⁺ صحیح‌تر است؟",o:["بافرها سریع‌ترین پاسخ را دارند، ریه‌ها طی چند دقیقه و کلیه‌ها طی ساعت‌ها تا روزها عمل می‌کنند.","کلیه سریع‌ترین و بافر کندترین است.","ریه‌ها فقط در اسیدوز متابولیک فعال‌اند.","کلیه‌ها فقط در تنظیم pH ادرار نقش دارند."],a:0,n:"بافر سریع‌ترین، کلیه کندتر ولی قوی‌تر در بلندمدت"},
+   {q:"اگر غلظت H⁺ مایع خارج سلولی افزایش یابد، کدام تغییر مستقیماً pH را کاهش می‌دهد؟",o:["کاهش H⁺","افزایش H⁺","افزایش HCO₃⁻","کاهش PCO₂"],a:1,n:"H⁺↑ → pH↓"},
+   {q:"در سیستم بی‌کربنات، کدام رابطه صحیح است؟",o:["CO₂ + HCO₃⁻ → H₂O + O₂","HCO₃⁻ → H₂CO₃ + Na⁺","CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻","H⁺ + CO₂ → HCO₃⁻"],a:2,n:"چرخه اصلی سیستم بی‌کربنات"},
+   {q:"چرا سیستم بی‌کربنات با وجود اینکه pH طبیعی بدن از pK آن فاصله دارد، بافر بسیار مهمی است؟",o:["چون HCO₃⁻ فقط داخل سلول وجود دارد.","چون H₂CO₃ اسید بسیار قوی است.","چون کلیه CO₂ را مستقیماً دفع می‌کند.","چون CO₂ و HCO₃⁻ توسط ریه و کلیه به‌طور جداگانه تنظیم می‌شوند."],a:3,n:"کنترل جداگانه CO₂ و HCO₃⁻"},
+   {q:"در شرایط طبیعی، کدام ترکیب تقریباً صحیح است؟",o:["PCO₂≈40 mmHg و HCO₃⁻≈24 mEq/L","PCO₂≈24 mmHg و HCO₃⁻≈40 mEq/L","PCO₂≈7.4 mmHg و HCO₃⁻≈0.03 mEq/L","PCO₂≈80 mmHg و HCO₃⁻≈10 mEq/L"],a:0,n:"مقادیر طبیعی تقریبی"},
+   {q:"بر اساس رابطه کمی سیستم بی‌کربنات، افزایش PCO₂ در صورت ثابت ماندن HCO₃⁻ چه اثری دارد؟",o:["H⁺↓ و pH↑","H⁺↓ و pH↓","H⁺↑ و pH↓","اثری ندارد"],a:2,n:"H⁺ ∝ PCO₂/HCO₃⁻"},
+   {q:"کلیه برای تنظیم H⁺ مایع خارج سلولی از کدام سه مکانیسم اصلی استفاده می‌کند؟",o:["ترشح HCO₃⁻، بازجذب H⁺، تولید CO₂","ترشح H⁺، بازجذب HCO₃⁻، تولید HCO₃⁻ جدید","دفع Na⁺، بازجذب Cl⁻، تولید H₂O","کاهش GFR، افزایش RBF، دفع K⁺"],a:1,n:"سه مکانیسم اصلی کلیه"},
+   {q:"اگر GFR برابر ۱۸۰ لیتر در روز و غلظت HCO₃⁻ برابر ۲۴ mEq/L باشد، مقدار HCO₃⁻ فیلترشده تقریباً چقدر است؟",o:["۴۳۲ mEq/day","۷۲۰ mEq/day","۸۰ mEq/day","۴۳۲۰ mEq/day"],a:3,n:"180×24=4320"},
+   {q:"چرا کلیه باید تقریباً تمام HCO₃⁻ فیلترشده را بازجذب کند؟",o:["چون HCO₃⁻ مهم‌ترین جزء بافری مایع خارج سلولی است.","چون HCO₃⁻ باعث تولید مستقیم Na⁺ می‌شود.","چون دفع آن همیشه باعث اسیدوز تنفسی می‌شود.","چون HCO₃⁻ فقط در ادرار وجود دارد."],a:0,n:"حفظ بافر اصلی ECF"},
+   {q:"در آلکالوز، پاسخ کلیوی مناسب کدام است؟",o:["افزایش شدید ترشح H⁺ و افزایش بازجذب HCO₃⁻","کاهش ترشح H⁺ و افزایش دفع HCO₃⁻","افزایش تولید NH₄⁺ و HCO₃⁻ جدید","عدم تغییر در دفع HCO₃⁻"],a:1,n:"آلکالوز → H⁺↓ و دفع HCO₃⁻↑"},
+   {q:"حدود چه درصدی از HCO₃⁻ فیلترشده در توبول پروگزیمال بازجذب می‌شود؟",o:["۱۰٪","۲۰–۳۰٪","۱۰۰٪ فقط در مجاری جمع‌کننده","۸۰–۹۰٪"],a:3,n:"80–90٪ در پروگزیمال"},
+   {q:"در کدام بخش‌های نفرون، H⁺ به‌طور عمده از طریق مبدل Na⁺/H⁺ ترشح می‌شود؟",o:["فقط مجرای جمع‌کننده","فقط شاخه نازک نزولی","پروگزیمال، ضخیم صعودی هنله و ابتدای دیستال","فقط شاخه نازک صعودی"],a:2,n:"Na⁺/H⁺ exchanger"},
+   {q:"انرژی مورد نیاز برای ترشح H⁺ توسط مبدل Na⁺/H⁺ در توبول پروگزیمال عمدتاً از کجا می‌آید؟",o:["از شیب Na⁺ ایجادشده توسط Na⁺/K⁺-ATPase","مستقیماً از هیدرولیز ATP توسط مبدل","از شیب Ca²⁺","از انتشار HCO₃⁻"],a:0,n:"انرژی غیرمستقیم از شیب Na⁺"},
+   {q:"Na⁺/K⁺-ATPase چگونه به ترشح H⁺ کمک می‌کند؟",o:["H⁺ را مستقیماً به لومن پمپ می‌کند.","HCO₃⁻ را در لومن تولید می‌کند.","CO₂ را از خون دفع می‌کند.","Na⁺ داخل سلول را کاهش می‌دهد و شیب ورود Na⁺ را ایجاد می‌کند."],a:3,n:"Na⁺ داخل سلول را پایین نگه می‌دارد"},
+   {q:"پس از تشکیل H₂CO₃ در سلول توبولی، کدام مسیر درست است؟",o:["H₂CO₃ → Na⁺ + Cl⁻","H₂CO₃ → H⁺ + HCO₃⁻؛ H⁺ به لومن و HCO₃⁻ به خون می‌رود.","H₂CO₃ مستقیماً وارد ادرار می‌شود.","H₂CO₃ فقط به H₂O تبدیل می‌شود."],a:1,n:"H⁺ به لومن، HCO₃⁻ به خون"},
+   {q:"در لومن توبول، H⁺ ترشح‌شده چگونه به بازجذب HCO₃⁻ فیلترشده کمک می‌کند؟",o:["H⁺ ‏HCO₃⁻ را مستقیماً از غشا عبور می‌دهد.","H⁺ ‏HCO₃⁻ را به NH₄⁺ تبدیل می‌کند.","H⁺ با HCO₃⁻ واکنش می‌دهد و H₂CO₃ سپس به CO₂ و H₂O تبدیل می‌شود.","H⁺ باعث دفع NaHCO₃ می‌شود."],a:2,n:"H⁺ + HCO₃⁻ → H₂CO₃ → CO₂+H₂O"},
+   {q:"مهم‌ترین نکته درباره H⁺ ترشح‌شده در بازجذب HCO₃⁻ چیست؟",o:["بخش زیادی از آن برای بازجذب HCO₃⁻ فیلترشده مصرف می‌شود و الزاماً دفع خالص اسید نیست.","تمام آن به صورت H⁺ آزاد دفع می‌شود.","هیچ‌گاه به HCO₃⁻ مربوط نیست.","فقط در خون باقی می‌ماند."],a:0,n:"ترشح H⁺ لزوماً دفع خالص نیست"},
+   {q:"مکانیسم Na⁺/H⁺ در قسمت‌های ابتدایی نفرون می‌تواند pH مایع توبولی را تقریباً تا چه حد پایین بیاورد؟",o:["۷٫۴","۵٫۰","۲٫۰","۶٫۷"],a:3,n:"حدود 6.7"},
+   {q:"حداقل pH ادرار در انسان تقریباً چقدر است؟",o:["7.4","4.5","6.7","2.0"],a:1,n:"حدود 4.5"},
+   {q:"اگر H⁺ به جای HCO₃⁻ فیلترشده با یک بافر غیر بی‌کربناتی مثل فسفات واکنش دهد، نتیجه چیست؟",o:["فقط بازجذب HCO₃⁻ موجود","کاهش دفع اسید","دفع خالص H⁺ و ایجاد HCO₃⁻ جدید برای خون","تولید CO₂ بدون دفع اسید"],a:2,n:"دفع اسید + HCO₃⁻ جدید"},
+   {q:"واکنش اصلی فسفات در دفع اسید قابل تیتراسیون کدام است؟",o:["HPO₄²⁻ + H⁺ → H₂PO₄⁻","H₂PO₄⁻ + Na⁺ → HPO₄²⁻","PO₄³⁻ + CO₂ → H₂CO₃","HCO₃⁻ + HPO₄²⁻ → NH₄⁺"],a:0,n:"اسید قابل تیتراسیون"},
+   {q:"چرا دفع H⁺ به صورت H₂PO₄⁻ باعث افزایش HCO₃⁻ خون می‌شود؟",o:["چون فسفات مستقیماً HCO₃⁻ می‌سازد.","چون H₂PO₄⁻ به CO₂ تبدیل می‌شود.","چون HCO₃⁻ در ادرار حل نمی‌شود.","چون H⁺ داخل سلول توبولی همراه با تولید HCO₃⁻ است و اگر H⁺ با بافر غیر بی‌کربناتی دفع شود، HCO₃⁻ جدید وارد خون می‌شود."],a:3,n:"دفع H⁺ غیرHCO₃⁻ = تولید HCO₃⁻ جدید"},
+   {q:"آمونیاک در کلیه عمدتاً از متابولیسم کدام ماده تولید می‌شود؟",o:["گلوکز","گلوتامین","کلسترول","لاکتات"],a:1,n:"گلوتامین"},
+   {q:"کدام واکنش اساس «به دام افتادن» آمونیوم در لومن توبول است؟",o:["NH₄⁺ → NH₃ + OH⁻","NH₃ + HCO₃⁻ → CO₂","NH₃ + H⁺ ⇌ NH₄⁺","NH₄⁺ + Na⁺ → H₂CO₃"],a:2,n:"NH₃ + H⁺ → NH₄⁺"},
+   {q:"در اسیدوز مزمن، کدام تغییر در کلیه انتظار می‌رود؟",o:["افزایش دفع NH₄⁺ و افزایش تولید HCO₃⁻ جدید","کاهش دفع NH₄⁺","افزایش دفع HCO₃⁻","کاهش ترشح H⁺"],a:0,n:"اسیدوز مزمن → NH₄⁺↑"},
+   {q:"بیماری با کاهش تهویه آلوئولی و افزایش PCO₂ دچار اسیدوز شده است. پاسخ کلیوی مناسب کدام است؟",o:["کاهش ترشح H⁺ و افزایش دفع HCO₃⁻","افزایش ترشح H⁺، حفظ HCO₃⁻ و افزایش تولید HCO₃⁻ جدید","کاهش دفع NH₄⁺","افزایش دفع HCO₃⁻ بدون تغییر H⁺"],a:1,n:"جبران کلیوی اسیدوز تنفسی"},
+   {q:"در آلکالوز، کدام تغییر کلیوی بیشترین تطابق را با فیزیولوژی دارد؟",o:["H⁺ ترشح ↑ و HCO₃⁻ ادرار ↓","NH₄⁺ ادرار ↑ شدید","HCO₃⁻ جدید ↑ شدید","H⁺ ترشح ↓ و HCO₃⁻ ادرار ↑"],a:3,n:"دفع HCO₃⁻ در آلکالوز"},
+   {q:"بیماری با اسهال شدید و از دست دادن HCO₃⁻ دچار اسیدوز متابولیک شده است. انتظار می‌رود کدام تغییر اولیه در سیستم بی‌کربنات رخ دهد؟",o:["HCO₃⁻↑ و H⁺↓","PCO₂↑ به عنوان علت اولیه","HCO₃⁻↓ و H⁺↑","PCO₂ و HCO₃⁻ هر دو ↑ به عنوان علت اولیه"],a:2,n:"اسیدوز متابولیک"},
+   {q:"در اسیدوز متابولیک، کدام پاسخ تنفسی به عنوان جبران مناسب انتظار می‌رود؟",o:["افزایش تهویه و کاهش PCO₂","کاهش تهویه و افزایش PCO₂","عدم تغییر تهویه","افزایش PCO₂ بدون تغییر تهویه"],a:0,n:"جبران تنفسی با کاهش PCO₂"},
+   {q:"بیماری دارای Na⁺=140، ‏Cl⁻=104 و HCO₃⁻=12 mEq/L است. آنیون گپ او تقریباً چقدر است و این الگو بیشتر با کدام وضعیت سازگار است؟",o:["12؛ آنیون گپ طبیعی","24؛ اسیدوز متابولیک با آنیون گپ بالا","36؛ آلکالوز متابولیک","4؛ اسیدوز تنفسی"],a:1,n:"140−(104+12)=24"}
+  ];
+  function fa(n){ return String(n).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
+  var STORE='chatgpt-ch31-quiz-v1';
+  var saved={answers:{},marks:[],dismissed:[]};
+  try{
+    var raw=localStorage.getItem(STORE);
+    if(raw){ var parsed=JSON.parse(raw); if(parsed && parsed.answers) saved={answers:parsed.answers,marks:parsed.marks||[],dismissed:parsed.dismissed||[]}; }
+  }catch(e){}
+  function isMarked(qi){ return saved.marks.indexOf(qi)>=0; }
+  function isDismissed(qi){ return saved.dismissed.indexOf(qi)>=0; }
+  function persist(){ try{ localStorage.setItem(STORE, JSON.stringify(saved)); }catch(e){} }
+  var quizEl=document.getElementById('quiz');
+  var scoreEl=document.getElementById('scoreText');
+  var answered=0, correct=0;
+  function updateScore(){ scoreEl.textContent='پاسخ‌داده‌شده: '+fa(answered)+' از '+fa(QUIZ.length)+' · درست: '+fa(correct); }
+  function render(){
+    quizEl.innerHTML=''; answered=0; correct=0; updateScore();
+    QUIZ.forEach(function(item, qi){
+      var box=document.createElement('div'); box.className='q'; box.id='qq'+qi;
+      var stem=document.createElement('p'); stem.className='qstem';
+      stem.textContent=fa(qi+1)+') '+item.q; box.appendChild(stem);
+      var opts=document.createElement('div'); opts.className='opts';
+      var note=document.createElement('div'); note.className='qnote';
+      var done=false;
+      var btns=[];
+      function applyAnswer(oi, record){
+        if(done) return; done=true; answered++;
+        var isOk = (oi===item.a); if(isOk) correct++;
+        btns.forEach(function(x, xi){
+          x.disabled=true;
+          if(xi===item.a) x.classList.add('correct');
+        });
+        if(!isOk) btns[oi].classList.add('wrong');
+        note.innerHTML='';
+        var head=document.createElement('span'); head.className=isOk?'ok':'bad';
+        head.textContent=isOk?'درست است. ':'نادرست — پاسخ درست: '+LAB[item.a]+'. ';
+        note.appendChild(head);
+        note.appendChild(document.createTextNode('نکته: '+item.n));
+        note.classList.add('show');
+        if(record){ saved.answers[qi]=oi; persist(); }
+        updateScore();
+        renderChallenging();
+      }
+      item.o.forEach(function(txt, oi){
+        var b=document.createElement('button'); b.type='button'; b.className='opt';
+        var lab=document.createElement('span'); lab.className='lab'; lab.textContent=LAB[oi]+')';
+        b.appendChild(lab); b.appendChild(document.createTextNode(txt));
+        b.addEventListener('click', function(){ applyAnswer(oi, true); });
+        btns.push(b);
+        opts.appendChild(b);
+      });
+      box.appendChild(opts); box.appendChild(note);
+      var tools=document.createElement('div'); tools.className='qtools';
+      var markBtn=document.createElement('button'); markBtn.type='button'; markBtn.className='markbtn';
+      function syncMark(){
+        var on=isMarked(qi);
+        markBtn.classList.toggle('on', on);
+        markBtn.textContent=on?'★ در سوالات چالشی است — حذف':'☆ افزودن به سوالات چالشی';
+      }
+      markBtn.addEventListener('click', function(){
+        var i=saved.marks.indexOf(qi);
+        if(i>=0) saved.marks.splice(i,1); else saved.marks.push(qi);
+        var d=saved.dismissed.indexOf(qi); if(d>=0) saved.dismissed.splice(d,1);
+        persist(); syncMark(); renderChallenging();
+      });
+      syncMark();
+      tools.appendChild(markBtn);
+      box.appendChild(tools);
+      quizEl.appendChild(box);
+      if(Object.prototype.hasOwnProperty.call(saved.answers, qi)){
+        var prev=saved.answers[qi];
+        if(typeof prev==='number' && prev>=0 && prev<item.o.length) applyAnswer(prev, false);
+      }
+    });
+  }
+  function renderChallenging(){
+    var listEl=document.getElementById('challList');
+    var emptyEl=document.getElementById('challEmpty');
+    var countEl=document.getElementById('challCount');
+    if(!listEl) return;
+    listEl.innerHTML='';
+    var n=0;
+    QUIZ.forEach(function(item, qi){
+      var has=Object.prototype.hasOwnProperty.call(saved.answers, qi);
+      var ans=has?saved.answers[qi]:null;
+      var wrong=has && ans!==item.a;
+      var marked=isMarked(qi);
+      if(!marked && !wrong) return;
+      if(!marked && isDismissed(qi)) return;
+      n++;
+      var box=document.createElement('div'); box.className='q';
+      var status=document.createElement('p');
+      if(has && wrong){ status.className='cq-status bad'; status.textContent='✗ اشتباه جواب دادی'; }
+      else if(has){ status.className='cq-status ok'; status.textContent='✓ درست جواب دادی'+(marked?' — نشان‌شده':''); }
+      else { status.className='cq-status na'; status.textContent='نشان‌شده — هنوز جواب ندادی'; }
+      box.appendChild(status);
+      var stem=document.createElement('p'); stem.className='qstem';
+      stem.textContent=fa(n)+') '+item.q; box.appendChild(stem);
+      var opts=document.createElement('div'); opts.className='cq-opts';
+      item.o.forEach(function(txt, oi){
+        var o=document.createElement('div'); o.className='cq-opt';
+        if(oi===item.a) o.classList.add('is-correct');
+        if(has && oi===ans && ans!==item.a) o.classList.add('is-wrong');
+        var lab=document.createElement('span'); lab.className='lab'; lab.textContent=LAB[oi]+')';
+        o.appendChild(lab); o.appendChild(document.createTextNode(txt));
+        if(oi===item.a){ var t=document.createElement('span'); t.className='opt-tag'; t.textContent='پاسخ درست'; o.appendChild(t); }
+        else if(has && oi===ans){ var t2=document.createElement('span'); t2.className='opt-tag'; t2.textContent='پاسخ شما'; o.appendChild(t2); }
+        opts.appendChild(o);
+      });
+      box.appendChild(opts);
+      var note=document.createElement('div'); note.className='qnote show';
+      note.textContent='نکته: '+item.n; box.appendChild(note);
+      var actions=document.createElement('div'); actions.className='cq-actions';
+      var jump=document.createElement('button'); jump.type='button'; jump.textContent='رفتن به سؤال';
+      jump.addEventListener('click', function(){
+        show('exams');
+        var el=document.getElementById('qq'+qi);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+      var remove=document.createElement('button'); remove.type='button'; remove.textContent='حذف از سوالات چالشی';
+      remove.addEventListener('click', function(){
+        var i=saved.marks.indexOf(qi); if(i>=0) saved.marks.splice(i,1);
+        if(saved.dismissed.indexOf(qi)<0) saved.dismissed.push(qi);
+        persist(); render(); renderChallenging();
+      });
+      actions.appendChild(jump); actions.appendChild(remove);
+      box.appendChild(actions);
+      listEl.appendChild(box);
+    });
+    countEl.textContent=fa(n);
+    emptyEl.style.display = n===0 ? '' : 'none';
+  }
+  document.getElementById('resetQuiz').addEventListener('click', function(){
+    saved={answers:{},marks:[],dismissed:[]}; persist(); render(); renderChallenging();
+  });
+  render();
+  renderChallenging();
+})();
+</script>
+</body>
+</html>

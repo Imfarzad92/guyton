@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Manus — فصل ۳۱ گایتون: تنظیم اسید–باز</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1c2420; --muted:#5b6660;
+  --line:#ddd8cc; --accent:#0f6b4f; --accent-soft:#e3efe9; --gold:#8a6d1f; --gold-bg:#faf3da;
+  --formula-bg:#eef3f6; --danger:#9c2b2b;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141816; --surface:#1e2421; --surface2:#262d29; --ink:#e8ece9; --muted:#a7b3ac;
+  --line:#39423d; --accent:#4cc79a; --accent-soft:#1d332b; --gold:#e3c766; --gold-bg:#2e2a18;
+  --formula-bg:#1b2830; --danger:#f09292; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95;font-size:16px}
+button,[role="button"],summary{min-height:2.5rem}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+header.top{padding:26px 4px 8px}
+header.top h1{font-size:1.65rem;line-height:1.5;margin:0 0 6px;font-weight:800}
+header.top .sub{color:var(--muted);font-size:.98rem;margin:0}
+header.top .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+header.top .meta a{color:var(--accent)}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0 8px}
+.map h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent)}
+.map p{margin:0;font-size:.95rem;color:var(--ink)}
+.verify{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:16px 18px;margin:18px 0 8px}
+.verify h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent)}
+.verify p{margin:0 0 6px;font-size:.95rem}
+.verify p:last-child{margin-bottom:0}
+nav.toc{position:sticky;top:57px;z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+nav.toc .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+nav.toc .row::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;min-height:2.25rem;display:inline-flex;align-items:center}
+nav.toc a:active,nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section.page{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:18px 0}
+section.page>h2{font-size:1.22rem;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);font-weight:800}
+section.page h3{font-size:1.05rem;margin:20px 0 6px;color:var(--accent);font-weight:700}
+section.page h3:first-of-type{margin-top:4px}
+section.page p{margin:6px 0}
+ul,ol{margin:6px 0;padding-inline-start:22px}
+li{margin:3px 0}
+.formula{background:var(--formula-bg);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:center;font-weight:700;direction:ltr;unicode-bidi:isolate;font-size:1.02rem;overflow-x:auto}
+.formula.rtl{direction:rtl;text-align:center}
+.chain{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600;text-align:center}
+.gold{background:var(--gold-bg);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:12px 0}
+.gold .t{font-weight:800;color:var(--gold);display:block;margin-bottom:2px}
+.note{background:var(--surface2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.note .t{font-weight:800;display:block;margin-bottom:2px}
+.tblwrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:420px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+.num{font-weight:700}
+footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 0 0}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabbtn{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 10px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.tabbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .tabbtn.active{color:#0e241b} }
+.empty{color:var(--muted);text-align:center;padding:18px 0 8px}
+.ok{color:var(--accent);font-weight:800}
+.brand-logo{width:26px;height:26px;border-radius:7px;object-fit:cover;vertical-align:-7px;margin:0 2px;border:1px solid var(--line)}
+.brand-logo.logo-dark{display:none}
+@media (prefers-color-scheme: dark){ .brand-logo.logo-light{display:none} .brand-logo.logo-dark{display:inline-block} }
+.fc-intro{color:var(--muted);font-size:.95rem;margin:0 0 6px}
+.fc-topics{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.fc-topics::-webkit-scrollbar{display:none}
+.fc-topics button{flex:0 0 auto;font-family:inherit;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;cursor:pointer;min-height:2.25rem}
+.fc-topics button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+@media (prefers-color-scheme: dark){ .fc-topics button.active{color:#0e241b} }
+.fc-progress{height:7px;background:var(--surface2);border-radius:99px;margin:12px 0 16px;overflow:hidden}
+.fc-progress span{display:block;height:100%;width:2%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.fc-card{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:52px 22px 26px;cursor:pointer;text-align:center;box-shadow:0 10px 28px rgba(20,30,25,.07)}
+.fc-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fc-topic{position:absolute;top:16px;right:18px;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:3px 12px;font-weight:800;font-size:.78rem}
+.fc-count{position:absolute;top:16px;left:18px;color:var(--muted);font-size:.85rem;font-weight:700}
+.fc-status{position:absolute;bottom:14px;left:18px;border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:800}
+.fc-status.known{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.fc-status.unknown{background:#f7e8e8;color:var(--danger);border:1px solid var(--danger)}
+@media (prefers-color-scheme: dark){ .fc-status.unknown{background:#332022} }
+.fc-qlabel{font-size:.82rem;color:var(--accent);font-weight:800;margin-bottom:6px}
+.fc-question{font-size:1.3rem;font-weight:800;line-height:1.8;max-width:640px;margin:0 auto}
+.fc-hint{font-size:.85rem;color:var(--muted);margin-top:16px}
+.fc-answer{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px;text-align:right}
+.fc-alabel{display:inline-block;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 12px;font-size:.78rem;font-weight:800;margin-bottom:10px}
+.fc-atext{font-size:1.02rem;line-height:2}
+.fc-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+.fc-btn{font-family:inherit;min-width:105px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.95rem}
+.fc-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.fc-btn:disabled{opacity:.4;cursor:default}
+.fc-pos{color:var(--muted);font-weight:700;font-size:.92rem;min-width:74px;text-align:center}
+.fc-marks{display:flex;justify-content:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.fc-mark{font-family:inherit;border-radius:10px;padding:9px 22px;font-weight:800;cursor:pointer;font-size:.95rem;background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.fc-mark.known.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.fc-mark.unknown.on{background:var(--danger);border-color:var(--danger);color:#fff}
+@media (prefers-color-scheme: dark){ .fc-mark.known.on,.fc-mark.unknown.on{color:#141816} }
+.fc-stats{color:var(--muted);font-size:.88rem;text-align:center;margin:12px 0 0}
+.fc-stats button{font-family:inherit;background:none;border:none;color:var(--danger);cursor:pointer;font-size:.88rem;text-decoration:underline;padding:2px 4px;min-height:0}
+@media (max-width:560px){ .fc-card{padding:50px 16px 24px} .fc-question{font-size:1.14rem} .fc-btn{min-width:88px} }
+@media (max-width:560px){
+  body{font-size:15.5px}
+  section.page{padding:18px 14px}
+  header.top h1{font-size:1.4rem}
+  table{min-width:0}
+}
+@media print{ nav.toc,.tabs{display:none} section.page{break-inside:avoid;border:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>فصل ۳۱ گایتون — تنظیم اسید–باز</h1>
+  <p class="sub">Acid–Base Regulation · <img class="brand-logo logo-light" src="data:image/png;base64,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" alt="لوگوی Manus" width="800" height="600"><img class="brand-logo logo-dark" src="data:image/png;base64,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" alt="لوگوی Manus" width="800" height="600"> Manus</p>
+  <p class="meta">خلاصه‌ی جامع فصل ۳۱ از فایل اشتراکی Manus · <a href="https://manus.im/share/file/fa1f3aaf-f487-475b-96a1-092c5b2b3b49" target="_blank" rel="noopener">فایل اصلی در Manus</a></p>
+</header>
+
+<nav class="tabs" aria-label="بخش‌های اسپیس">
+  <button class="tabbtn active" type="button" data-tab="summaries">خلاصه‌ها</button>
+  <button class="tabbtn" type="button" data-tab="flashcards">فلش‌کارت‌ها</button>
+  <button class="tabbtn" type="button" data-tab="exams">آزمون‌ها</button>
+  <button class="tabbtn" type="button" data-tab="challenging">سوالات چالشی</button>
+</nav>
+
+<div id="panel-summaries" class="tabpanel">
+
+<div class="verify">
+  <h2>نتیجه‌ی صحت‌سنجی با گایتون</h2>
+  <p>متن خلاصه‌ی Manus با متن فصل ۳۱ گایتون و هال (ویرایش ۱۴) — اعداد، فرمول‌ها، مکانیسم‌ها و جدول‌های فصل — مقایسه شد: صفحه‌های ۱ تا ۱۱ به‌طور کامل، و صفحه‌ی ۱۲ تا حد متنی که از فایل خوانا بود. <b>در بخش‌های بررسی‌شده خطای مهم یا مغایرت اساسی پیدا نشد</b>؛ همه‌ی اعداد کلیدی فصل (از pH و H⁺ تا بار فیلترشده‌ی HCO₃⁻ و سقف دفع NH₄⁺) درست آمده‌اند.</p>
+  <p>دو نکته‌ی جزئی: شکل‌های فایل، بازطراحی شماتیک‌اند و عین شکل‌های کتاب نیستند؛ و پایان چند جمله‌ی صفحه‌ی ۱۲ در نمایشگر اشتراکی ناقص دیده می‌شد — آن قسمت‌ها در صفحه‌ی ۱۲ همین هاب با برچسب مشخص شده‌اند و متن تکمیل‌شده از خود فایل نیست. جزئیات کامل در <a href="#verify">صفحه‌ی گزارش صحت‌سنجی</a> آمده است.</p>
+</div>
+
+<div class="map">
+  <h2>نقشه‌ی یک‌خطی فصل</h2>
+  <p>غلظت H⁺ باید در محدوده‌ای بسیار باریک بماند؛ بافرها تغییر را فوراً مهار می‌کنند، ریه‌ها CO₂ را طی چند دقیقه تنظیم می‌کنند و کلیه‌ها طی ساعت‌ها تا روزها اسید را دفع و بی‌کربنات را حفظ یا تولید می‌کنند.</p>
+</div>
+
+<nav class="toc" aria-label="فهرست صفحات">
+  <div class="row">
+    <a href="#p1">۱ · نقشه فصل</a><a href="#p2">۲ · پایه‌ها</a><a href="#p3">۳ · بافرها</a><a href="#p4">۴ · بی‌کربنات</a><a href="#p5">۵ · فسفات و پروتئین</a><a href="#p6">۶ · ریه</a><a href="#p7">۷ · کلیه</a><a href="#p8">۸ · دفع اسید</a><a href="#p9">۹ · تراز کلیوی</a><a href="#p10">۱۰ · چهار اختلال</a><a href="#p11">۱۱ · علل و آنیون‌گپ</a><a href="#p12">۱۲ · الگوریتم تحلیل</a><a href="#verify">صحت‌سنجی</a>
+  </div>
+</nav>
+
+<section class="page" id="p1">
+<h2>صفحه ۱ — تنظیم اسید–باز: نقشه‌ی فصل</h2>
+<p>خلاصه‌ی جامع و مفهومی فصل ۳۱ گایتون؛ از منطق pH و بافرها تا تنظیم تنفسی و کلیوی، اختلالات بالینی و روش تحلیل آزمایش‌ها.</p>
+<h3>سه لایه‌ی دفاع بدن</h3>
+<ol>
+<li><b>بافرهای شیمیایی:</b> اتصال برگشت‌پذیر H⁺، در چند ثانیه.</li>
+<li><b>ریه‌ها:</b> تغییر دفع CO₂ و جابه‌جایی تعادل H₂CO₃، طی چند دقیقه.</li>
+<li><b>کلیه‌ها:</b> دفع خالص اسید یا بازتنظیم HCO₃⁻، طی ساعت‌ها تا چند روز.</li>
+</ol>
+<p>این لایه‌ها جای هم را نمی‌گیرند. بافر H⁺ را موقتاً می‌بندد، اما آن را از بدن خارج نمی‌کند؛ ریه CO₂ فرّار را دفع می‌کند؛ کلیه اسیدهای غیرفرّار را دفع و ذخیره‌ی بی‌کربنات را تنظیم می‌کند. پاسخ‌ها هم‌زمان آغاز می‌شوند، اما سرعت و توان پایدارشان متفاوت است.</p>
+<div class="gold"><span class="t">دو پرسش محوری فصل</span>
+۱) چه چیزی pH را تعیین می‌کند؟ نسبت بازِ بی‌کربنات به جزء اسیدیِ وابسته به CO₂.<br>
+۲) اختلال اولیه کجاست؟ در HCO₃⁻ یعنی متابولیک، یا در PCO₂ یعنی تنفسی؟</div>
+<div class="note"><span class="t">راهنمای فصل</span>صفحه‌های ۲–۳: پایه‌ها و بافرها | صفحه‌های ۴–۵: بی‌کربنات، فسفات و پروتئین‌ها | صفحه‌های ۶–۷: ریه و کلیه | صفحه‌های ۸–۹: دفع اسید کلیوی و جبران | صفحه‌های ۱۰–۱۲: چهار اختلال، آنیون‌گپ و الگوریتم تحلیل. این نوشته بازنویسی مفهومی برای مطالعه است، نه ترجمه‌ی صفحه‌به‌صفحه.</div>
+</section>
+
+<section class="page" id="p2">
+<h2>صفحه ۲ — H⁺، اسید و pH؛ چرا تغییر کوچک مهم است؟</h2>
+<p>اسید ماده‌ای است که می‌تواند H⁺ آزاد کند؛ باز می‌تواند H⁺ را بپذیرد. بی‌کربنات HCO₃⁻، فسفات و گروه‌هایی از پروتئین‌ها بازهای مهم بدن‌اند. اسیدوز و آلکالوز نام فرایندهایی هستند که pH را به سمت اسیدی یا قلیایی می‌رانند؛ اسیدمی و آلکالمی توصیف وضعیت pH خون هستند. پس «فرایند ایجادکننده» را از «وضعیت اندازه‌گیری‌شده» جدا نگه دارید.</p>
+<div class="formula">pH = −log₁₀[H⁺]</div>
+<p>pH رابطه‌ای لگاریتمی و وارونه با H⁺ دارد: افزایش H⁺ یعنی افت pH؛ کاهش H⁺ یعنی افزایش pH. تغییر یک واحد pH تقریباً معادل تغییر ده‌برابری غلظت H⁺ است، نه یک تغییر خطی ساده. به همین علت، تغییر نسبتاً کوچک عدد pH می‌تواند بازتاب تغییر بزرگی در بار اسیدی باشد.</p>
+<div class="tblwrap"><table>
+<tr><th>شاخص</th><th>مقدار معمول تقریبی</th><th>تعبیر فیزیولوژیک</th></tr>
+<tr><td>pH خون شریانی</td><td>7.40</td><td>مبنای مقایسه‌ی اسیدمی و آلکالمی</td></tr>
+<tr><td>pH خون وریدی / مایع بینابینی</td><td>7.35</td><td>CO₂ بافتی بیشتر، pH را کمی پایین‌تر می‌آورد</td></tr>
+<tr><td>H⁺ پلاسما</td><td>≈40 nEq/L</td><td>مقداری بسیار کم، اما با اثر گسترده بر آنزیم‌ها</td></tr>
+<tr><td>pH درون‌سلولی</td><td>≈6.0–7.4</td><td>وابسته به نوع سلول و سوخت‌وساز آن</td></tr>
+<tr><td>pH ادرار</td><td>≈4.5–8.0</td><td>دامنه‌ی تنظیم کلیوی برای دفع اسید یا باز</td></tr>
+</table></div>
+<p>آنزیم‌ها و پروتئین‌ها به بار الکتریکی و شکل سه‌بعدی حساس‌اند؛ تغییر pH می‌تواند فعالیت آن‌ها را عوض کند و بر عملکرد سلولی اثر بگذارد. در بافت کم‌اکسیژن یا کم‌خون‌رسانی، تولید و تجمع اسید می‌تواند pH داخل سلول را پایین بیاورد.</p>
+<div class="note"><span class="t">رابطه‌ی ضروری</span>pH پایین = H⁺ بیشتر؛ pH بالا = H⁺ کمتر. pH طبیعی، وجود اسیدوز یا آلکالوز اولیه را به‌تنهایی رد نمی‌کند؛ ممکن است جبران یا اختلال مختلط مقدار pH را به محدوده‌ی طبیعی نزدیک کرده باشد.</div>
+</section>
+
+<section class="page" id="p3">
+<h2>صفحه ۳ — بافرها؛ مهار فوری، نه دفع نهایی</h2>
+<p>بافر ماده‌ای است که H⁺ را به‌طور برگشت‌پذیر می‌گیرد یا آزاد می‌کند. اگر H⁺ ناگهان زیاد شود، بافر بخشی از آن را می‌بندد؛ اگر H⁺ کم شود، بافر می‌تواند آن را پس بدهد. این واکنش، نوسان pH را کوچک می‌کند اما به‌تنهایی اسید را از بدن خارج نمی‌سازد.</p>
+<div class="formula">Buffer + H⁺ ⇌ H–Buffer</div>
+<div class="chain">افزودن اسید → H⁺ آزاد بیشتر ↓ بافر H⁺ را موقتاً می‌بندد ↓ افت pH کمتر از حالتی می‌شود که بافری وجود نداشت ↓ ریه و کلیه فرصت پیدا می‌کنند اسید را دفع یا ترکیب بافر را اصلاح کنند</div>
+<h3>توان بافری به چه بستگی دارد؟</h3>
+<ul>
+<li><b>غلظت بافر:</b> هرچه مقدار بافر بیشتر باشد، ظرفیت بیشتری برای گرفتن یا آزادکردن H⁺ وجود دارد.</li>
+<li><b>نسبت اجزا و pK:</b> بافر نزدیک pK خود بهتر در برابر افزودن اسید یا باز مقاومت می‌کند؛ بیرون از محدوده‌ی مؤثر، ظرفیتش افت می‌کند.</li>
+</ul>
+<p>بافرهای بدن مستقل از هم کار نمی‌کنند. چون H⁺ میان واکنش‌های شیمیایی مشترک است، تغییر در یک سامانه تعادل بقیه را نیز جابه‌جا می‌کند؛ به این پدیده «اصل ایزوهیدریک» می‌گویند. مثلاً H⁺ که از یک بافر آزاد می‌شود می‌تواند به بافر دیگری منتقل شود.</p>
+<h3>سه سامانه‌ی مهم بافری</h3>
+<ul>
+<li><b>بی‌کربنات:</b> مهم‌ترین بافر مایع خارج‌سلولی و دارای پیوند مستقیم با ریه و کلیه.</li>
+<li><b>فسفات:</b> در مایع لوله‌های کلیوی و داخل سلول اهمیت ویژه دارد.</li>
+<li><b>پروتئین‌ها و هموگلوبین:</b> به‌سبب فراوانی، به‌خصوص درون سلول‌ها و گلبول قرمز، سهم بزرگی دارند.</li>
+</ul>
+<div class="note"><span class="t">نکته‌ی ظریف</span>بافرکردن با خنثی‌شدن نهایی یکی نیست. بافر فقط H⁺ آزاد را کم می‌کند؛ برای تعادل پایدار، H⁺ یا CO₂ باید از راه کلیه یا ریه دفع شود، یا مقدار آن تنظیم گردد.</div>
+<p>در مجموع، بخش بزرگی از ظرفیت بافری شیمیایی بدن درون سلول‌ها قرار دارد؛ بااین‌حال ورود و خروج یون‌ها از غشای بیشتر سلول‌ها کند است، بنابراین بیشینه‌ی مشارکت داخل‌سلولی ممکن است چند ساعت زمان ببرد. گلبول قرمز به‌دلایل تبادل سریع CO₂ پاسخ سریع‌تری دارد.</p>
+</section>
+
+<section class="page" id="p4">
+<h2>صفحه ۴ — سامانه‌ی بی‌کربنات و معادله‌ی هندرسون–هاسلبالخ</h2>
+<p>سامانه‌ی بی‌کربنات از یک جفت تشکیل شده است: اسید ضعیفِ وابسته به CO₂ و بازِ بی‌کربنات. آنزیم کربنیک‌انهیدراز تبدیل CO₂ و آب به اسیدکربنیک و برعکس را سرعت می‌دهد؛ این آنزیم در گلبول قرمز، ریه و سلول‌های توبولی کلیه اهمیت دارد.</p>
+<div class="formula">CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻</div>
+<p>افزودن اسید قوی، H⁺ را بالا می‌برد؛ بی‌کربنات آن را می‌گیرد و به H₂CO₃ تبدیل می‌شود که می‌تواند به CO₂ و آب بدل شود. افزودن باز، H₂CO₃ را مصرف می‌کند و ترکیب سامانه به سمت تولید بی‌کربنات جابه‌جا می‌شود. در هر دو حالت، «خنثی‌شدن» اسید یا باز تغییر ناگهانی pH را محدود می‌کند.</p>
+<div class="formula">pH = 6.1 + log₁₀ [ HCO₃⁻ / (0.03 × PCO₂) ]</div>
+<p>در این رابطه، HCO₃⁻ با واحد mEq/L و PCO₂ با mmHg وارد می‌شود؛ ضریب حلالیت CO₂ در دمای بدن حدود 0.03 mmol/L/mmHg است. پس pH نه با بی‌کربنات به‌تنهایی و نه با CO₂ به‌تنهایی، بلکه با نسبت باز به جزء اسیدی تعیین می‌شود.</p>
+<div class="formula">pH = 6.1 + log [ 24 / (0.03 × 40) ] ≈ 7.4</div>
+<p>در وضعیت معمول، مقدار بی‌کربنات حدود <span class="num">24 mEq/L</span> و PCO₂ حدود <span class="num">40 mmHg</span> است؛ نسبت عددی اجزای این رابطه تقریباً ۲۰ به ۱ می‌شود. نسبت بالا pH را بالا می‌برد؛ نسبت پایین آن را پایین می‌آورد.</p>
+<h3>کلیه و ریه روی کدام جزء اثر غالب دارند؟</h3>
+<ul>
+<li><b>کلیه:</b> روی مقدار HCO₃⁻ — بازجذب، ساخت تازه یا دفع بی‌کربنات.</li>
+<li><b>ریه:</b> روی PCO₂ — تغییر تهویه، دفع CO₂ را بالا یا پایین می‌برد.</li>
+</ul>
+<div class="gold"><span class="t">بصیرت فیزیولوژیک</span>سامانه‌ی بی‌کربنات با وجود اینکه pK آن از pH طبیعی دور است، بافر خارج‌سلولی بسیار مؤثری است؛ چون دو جزء آن در دو اندام قابل‌کنترل‌اند: ریه CO₂ و کلیه HCO₃⁻ را تنظیم می‌کند.</div>
+</section>
+
+<section class="page" id="p5">
+<h2>صفحه ۵ — فسفات، پروتئین و فهم منحنی بافری</h2>
+<h3>بافر فسفات</h3>
+<p>جفت اصلی فسفات، HPO₄²⁻ / H₂PO₄⁻ است. چون pK آن حدود <span class="num">6.8</span> است، به pH ادرار و بسیاری از محیط‌های درون‌سلولی نزدیک‌تر عمل می‌کند. در مایع خارج‌سلولی غلظتش بسیار کمتر از بی‌کربنات (حدود ۸٪ آن) است، پس سهم بافری خارج‌سلولی‌اش کوچک‌تر است؛ اما در لوله‌ی کلیه، تغلیظ فسفات در اثر بازجذب آب، آن را برای حمل H⁺ مهم می‌کند.</p>
+<h3>پروتئین و هموگلوبین</h3>
+<p>برخی گروه‌های شیمیایی پروتئین‌ها می‌توانند H⁺ بگیرند یا آزاد کنند. پروتئین‌های داخل سلولی فراوان‌اند؛ هموگلوبین نیز در گلبول قرمز، H⁺ را بافر می‌کند. برآورد کلی فصل این است که حدود <span class="num">۶۰–۷۰٪</span> بافری شیمیایی بدن درون سلول‌هاست و بخش عمده‌ی آن به پروتئین‌ها مربوط می‌شود.</p>
+<h3>منحنی تیتراسیون</h3>
+<p>منحنی تیتر نشان می‌دهد با تغییر نسبت دو جزء، pH عوض می‌شود. نزدیک pK، هر دو شکلِ اسیدی و بازی به مقدار قابل‌توجهی حاضرند و سامانه در برابر تغییر مقاوم‌تر است؛ هر مقدار اسید یا باز افزوده‌شده تغییر pH کمتری ایجاد می‌کند. اگر یکی از اجزا تقریباً تمام شود، ظرفیت بافری کاهش می‌یابد.</p>
+<div class="note"><span class="t">تفسیر محورها</span>در نمودار تیتر، محور افقی تغییر نسبت/درصد شکل‌های اسیدی و بازی را نشان می‌دهد و محور عمودی pH است. نقطه‌ی طبیعی بدن را نباید با pK اشتباه گرفت: pK بافر بی‌کربنات حدود ۶٫۱ است، اما به کمک کنترل ریه و کلیه pH بدن نزدیک ۷٫۴ می‌ماند. شکل فایل در این بخش شماتیک است، نه بازسازی عددی شکل کتاب.</div>
+</section>
+
+<section class="page" id="p6">
+<h2>صفحه ۶ — تنظیم تنفسی: کنترل CO₂ برای کنترل H⁺</h2>
+<p>CO₂ پیوسته در سوخت‌وساز سلولی ساخته می‌شود، به خون می‌رسد، به آلوئول انتشار می‌یابد و با تهویه‌ی بازدمی دفع می‌شود. اگر تولید بافتی ثابت باشد، افزایش تهویه‌ی آلوئولی معمولاً PCO₂ را پایین می‌آورد؛ کاهش تهویه CO₂ را نگه می‌دارد.</p>
+<div class="chain">تهویه‌ی آلوئولی ↑ ↓ دفع CO₂ ↑ → PCO₂ ↓ ↓ تعادل به‌سمت مصرف H⁺ جابه‌جا می‌شود ↓ H⁺ ↓ و pH ↑</div>
+<p>در جهت عکس، هیپوونتیلاسیون باعث بالا رفتن CO₂ و H⁺ و افت pH می‌شود. ازاین‌رو، ریه می‌تواند هم جبران‌کننده‌ی اختلال متابولیک باشد و هم منشأ اختلال تنفسی، اگر دفع CO₂ ناکافی یا بیش‌ازحد باشد.</p>
+<h3>عددهای شکل تهویه–pH</h3>
+<p>دو برابرشدن تهویه‌ی آلوئولی طبیعی می‌تواند pH را حدود <span class="num">0.23</span> بالا ببرد؛ کاهش تهویه به یک‌چهارم طبیعی می‌تواند حدود <span class="num">0.45</span> آن را پایین بیاورد.</p>
+<h3>بازخورد H⁺ به تنفس</h3>
+<p>افت pH از 7.4 به 7.0 می‌تواند تهویه را به حدود <span class="num">۴–۵ برابر</span> طبیعی برساند. پس پاسخ به اسیدمی پرقدرت‌تر از پاسخ به آلکالمی است. در آلکالمی، کاهش تهویه برای نگه‌داشتن CO₂ محدود می‌شود، چون افت اکسیژن خون گیرنده‌های حساس به اکسیژن را تحریک می‌کند و تنفس را دوباره بالا می‌برد.</p>
+<h3>زمان و دامنه‌ی جبران</h3>
+<p>تغییر تهویه طی چند دقیقه رخ می‌دهد. در مثال فصل، در اسیدوزی که pH از 7.4 به 7.0 افت کرده، پاسخ تنفسی ممکن است آن را به حدود <span class="num">7.2–7.3</span> برگرداند، ولی نه لزوماً تا 7.4؛ این پاسخ طی <span class="num">۳ تا ۱۲ دقیقه</span> شکل می‌گیرد.</p>
+<p>نتیجه: ریه‌ها «بافر فیزیولوژیک» سریع‌اند: مقدار CO₂ را تنظیم می‌کنند و نوسان H⁺ را محدود می‌سازند تا کلیه فرصت اصلاح پایدارتر داشته باشد. کتاب ظرفیت این سازوکار را در مجموع حدود <span class="num">۱–۲ برابر</span> بافرهای شیمیایی خارج‌سلولی برآورد می‌کند.</p>
+<div class="note"><span class="t">وقتی ریه بیمار است</span>آمفیزم شدید، انسداد راه هوایی، پنومونی یا اختلال مرکز تنفس می‌تواند دفع CO₂ را کم کند ← PCO₂ بالا ← تمایل به اسیدوز تنفسی؛ هم‌زمان توان جبران تنفسی اسیدوز متابولیک نیز محدود می‌شود.</div>
+</section>
+
+<section class="page" id="p7">
+<h2>صفحه ۷ — کلیه؛ بازجذب بی‌کربنات و ترشح H⁺</h2>
+<p>کلیه با دفع ادرار اسیدی، اسید از بدن می‌کاهد؛ با دفع ادرار قلیایی، بی‌کربنات را از مایع خارج‌سلولی خارج می‌کند. اما مفهوم کلیدی این است که بیشتر H⁺ ترشح‌شده صرف بازجذب بی‌کربنات فیلترشده می‌شود و فقط بخش دیگری به دفع خالص اسید اختصاص می‌یابد.</p>
+<h3>چرا حفظ بی‌کربنات مهم است؟</h3>
+<p>روزانه تقریباً <span class="num">180 L</span> مایع فیلتر می‌شود. با غلظت تقریبی 24 mEq/L بی‌کربنات، بار فیلترشده حدود <span class="num">4320 mEq/day</span> است. از دست‌دادن این ذخیره‌ی بافری در ادرار بسیار پرهزینه می‌بود؛ بنابراین کلیه در حالت طبیعی تقریباً همه‌ی آن را بازجذب می‌کند.</p>
+<div class="formula">H⁺ (secreted) + HCO₃⁻ (filtered) → H₂CO₃ → CO₂ + H₂O</div>
+<p>در توبول پروگزیمال و بخش‌هایی از نفرون، CO₂ وارد سلول می‌شود و با آنزیم کربنیک‌انهیدراز دوباره H₂CO₃ می‌سازد؛ این ماده به HCO₃⁻ و H⁺ تفکیک می‌شود. بی‌کربنات از سمت خون‌رو سلول به خون می‌رود و H⁺ دوباره به لومن ترشح می‌شود. بنابراین بی‌کربنات بازگشته به خون از نظر اتمی «تازه‌ساخته‌شده» در سلول است، ولی از نظر توان بدن جایگزین بی‌کربنات فیلترشده است.</p>
+<div class="gold"><span class="t">تفاوت طلایی</span>«بازجذب HCO₃⁻ فیلترشده» از اتلاف باز جلوگیری می‌کند. «تولید HCO₃⁻ تازه» ذخیره‌ی باز را واقعاً افزایش می‌دهد و با دفع H⁺ متصل به بافرهای غیربی‌کربناتی همراه است. نمودار این بخش در فایل شماتیک است: ترشح H⁺ در لومن امکان بازیابی بی‌کربنات را فراهم می‌کند؛ این مرحله به‌تنهایی دفع خالص H⁺ نیست.</div>
+</section>
+
+<section class="page" id="p8">
+<h2>صفحه ۸ — ترشح H⁺ در بخش‌های نفرون؛ فسفات و آمونیاک</h2>
+<p>حدود <span class="num">۸۰–۹۰٪</span> بازجذب بی‌کربنات و ترشح H⁺ در توبول پروگزیمال انجام می‌شود؛ حدود <span class="num">۱۰٪</span> دیگر در شاخه‌ی ضخیم صعودی هنله و باقی‌مانده در بخش‌های دیستال و مجاری جمع‌کننده. در بخش‌های ابتدایی، ترشح H⁺ عمدتاً با مبدل سدیم–هیدروژن و به‌طور غیرمستقیم با شیب سدیم ایجادشده توسط پمپ سدیم–پتاسیم پیش می‌رود.</p>
+<p>در سلول‌های بینابینی نوع A در دیستال انتهایی و مجاری جمع‌کننده، پمپ‌های ATPase، ‏H⁺ را مستقیماً به لومن می‌فرستند. این سازوکار می‌تواند ادرار را بسیار اسیدی کند؛ حد پایین معمول pH ادرار حدود <span class="num">4.5</span> است. اما حتی در این pH، اگر H⁺ آزاد بماند، مقدار قابل‌دفع در هر لیتر محدود است؛ دفع بار اسیدی روزانه فقط به‌شکل H⁺ آزاد به حجمی ناممکن، در حد هزاران لیتر ادرار، نیاز داشت.</p>
+<h3>فسفات: اسید قابل‌تیتر</h3>
+<p>پس از آنکه بی‌کربنات فیلترشده بازجذب شد، H⁺ اضافی می‌تواند به فسفات HPO₄²⁻ متصل شود و H₂PO₄⁻ بسازد؛ این شکل در ادرار دفع می‌شود. برای هر H⁺ دفع‌شده با بافری غیر از بی‌کربنات، یک HCO₃⁻ تازه به خون افزوده می‌شود. فسفات در ادرار تغلیظ می‌شود و pK آن به محدوده‌ی اسیدی ادرار نزدیک است. در حالت عادی حدود <span class="num">30–40 mEq/day</span> فسفات برای این کار در دسترس است.</p>
+<h3>آمونیاک: راهِ سازگارشونده با اسیدوز مزمن</h3>
+<p>سلول‌های توبولی از گلوتامین آمونیوم و بی‌کربنات می‌سازند. در توبول پروگزیمال، هر مولکول گلوتامین می‌تواند دو NH₄⁺ و دو HCO₃⁻ پدید آورد. آمونیاک NH₃ به لومن انتشار می‌یابد، H⁺ را می‌گیرد و به NH₄⁺ تبدیل می‌شود؛ چون غشای لومن به NH₄⁺ کم‌نفوذتر است، این یون در لومن به دام می‌افتد و دفع می‌شود.</p>
+<div class="chain">اسیدوز مزمن → افزایش سوخت‌وساز گلوتامین در کلیه ↓ NH₄⁺ بیشتر به ادرار، و HCO₃⁻ تازه بیشتر به خون ↓ دفع خالص اسید و بازسازی ذخیره‌ی بی‌کربنات</div>
+<p>عدد مهم: آمونیاک در شرایط معمول حدود نیمی از دفع اسید و تولید بی‌کربنات تازه‌ی کلیوی را تأمین می‌کند؛ در اسیدوز مزمن، دفع NH₄⁺ می‌تواند تا حدود <span class="num">500 mEq/day</span> افزایش یابد و به مسیر غالب دفع اسید بدل شود.</p>
+</section>
+
+<section class="page" id="p9">
+<h2>صفحه ۹ — محاسبه‌ی دفع خالص اسید و پاسخ کلیه به pH</h2>
+<p>برای فهم خالصِ کار کلیه، همه‌ی H⁺ ترشح‌شده را با دفع اسید اشتباه نگیرید. H⁺ که با HCO₃⁻ فیلترشده واکنش می‌دهد، به بازجذب آن کمک می‌کند. H⁺ زمانی دفع خالص محسوب می‌شود که با بافرهای غیربی‌کربناتی مثل NH₃ یا فسفات از بدن خارج شود.</p>
+<div class="formula rtl">دفع خالص اسید = دفع NH₄⁺ + اسید قابل‌تیتر ادرار − دفع HCO₃⁻</div>
+<p>دفع بی‌کربنات از فرمول کم می‌شود، چون از دست‌دادن باز اثر خالصی مانند افزودن اسید به خون دارد. برای حفظ تعادل در حالت پایدار، دفع خالص اسید باید با بار اسیدی غیرفرّاری که بدن تولید می‌کند متناسب باشد.</p>
+<p>کتاب مثال می‌زند که روزانه حدود <span class="num">80 mEq</span> اسید غیرفرّار تولید می‌شود. در مقابل، نزدیک 4320 mEq/day ‏H⁺ ممکن است برای بازجذب بار فیلترشده‌ی HCO₃⁻ ترشح شود؛ با افزودن حدود ۸۰ میلی‌اکی‌والان برای دفع اسید روزانه، ترشح کل نزدیک <span class="num">۴۴۰۰</span> می‌شود، اما این عدد به معنی دفع خالص ۴۴۰۰ نیست.</p>
+<h3>چه عواملی ترشح H⁺ و بازجذب HCO₃⁻ را بالا می‌برند؟</h3>
+<div class="tblwrap"><table>
+<tr><th>افزایش‌دهنده‌ها</th><th>کاهش‌دهنده‌ها / جهت مخالف</th></tr>
+<tr><td>PCO₂ بالا؛ H⁺ بالا؛ HCO₃⁻ پایین</td><td>PCO₂ پایین؛ H⁺ پایین؛ HCO₃⁻ بالا</td></tr>
+<tr><td>کاهش حجم مایع خارج‌سلولی</td><td>افزایش حجم مایع خارج‌سلولی</td></tr>
+<tr><td>آنژیوتانسین II و آلدوسترون بیشتر</td><td>آنژیوتانسین II و آلدوسترون کمتر</td></tr>
+<tr><td>هیپوکالمی</td><td>هیپرکالمی</td></tr>
+</table></div>
+<p>کاهش حجم می‌تواند بازجذب سدیم را تقویت کند؛ چون ترشح H⁺ در بخش‌هایی با بازجذب سدیم جفت است، H⁺ و بازجذب بی‌کربنات هم بالا می‌روند و تمایل به آلکالوز ایجاد می‌شود. آلدوسترون نیز سلول‌های نوع A را به ترشح H⁺ تحریک می‌کند. تغییر پتاسیم بر غلظت H⁺ در سلول توبولی و ترشح کلیوی اثر می‌گذارد.</p>
+<h3>پاسخ کلیه در دو وضعیت</h3>
+<ul>
+<li><b>اسیدوز:</b> H⁺ بیشتر ترشح می‌شود؛ همه‌ی HCO₃⁻ فیلترشده حفظ می‌شود؛ H⁺ اضافی با فسفات و NH₃ دفع می‌شود؛ HCO₃⁻ تازه به خون می‌رسد.</li>
+<li><b>آلکالوز:</b> ترشح H⁺ کاهش می‌یابد؛ بخشی از HCO₃⁻ فیلترشده بازجذب نمی‌شود و در ادرار دفع می‌شود؛ تولید بی‌کربنات تازه و دفع اسید کاهش می‌یابد.</li>
+</ul>
+</section>
+
+<section class="page" id="p10">
+<h2>صفحه ۱۰ — چهار اختلال اولیه: متابولیک یا تنفسی؟</h2>
+<p>با معادله‌ی هندرسون–هاسلبالخ، افت نسبت HCO₃⁻ / CO₂ ‏pH را پایین می‌آورد و افزایش آن pH را بالا می‌برد. اختلال اولیه‌ی متابولیک از تغییر HCO₃⁻ آغاز می‌شود؛ اختلال اولیه‌ی تنفسی از تغییر PCO₂ آغاز می‌شود.</p>
+<div class="tblwrap"><table>
+<tr><th>اختلال اولیه</th><th>pH</th><th>تغییر اولیه</th><th>جبران مورد انتظار</th></tr>
+<tr><td>اسیدوز تنفسی</td><td>↓</td><td>PCO₂ ↑↑</td><td>کلیه HCO₃⁻ را بالا می‌برد؛ زمان‌بر</td></tr>
+<tr><td>آلکالوز تنفسی</td><td>↑</td><td>PCO₂ ↓↓</td><td>کلیه HCO₃⁻ را پایین می‌آورد</td></tr>
+<tr><td>اسیدوز متابولیک</td><td>↓</td><td>HCO₃⁻ ↓↓</td><td>تهویه زیاد و PCO₂ پایین؛ کلیه نیز اسید دفع می‌کند</td></tr>
+<tr><td>آلکالوز متابولیک</td><td>↑</td><td>HCO₃⁻ ↑↑</td><td>تهویه کمتر و PCO₂ بالاتر؛ کلیه HCO₃⁻ دفع می‌کند</td></tr>
+</table></div>
+<p>فلش دوتایی نشان‌دهنده‌ی متغیرِ اولیه است؛ جبران، پاسخ ثانویه برای کم‌کردن تغییر pH است. جبران معمولاً اختلال اولیه را کاملاً محو نمی‌کند و به‌تنهایی به این معنی نیست که علت اصلی برطرف شده است.</p>
+<h3>سرعت‌های متفاوت</h3>
+<p>در اختلال متابولیک، پاسخ تنفسی طی دقیقه‌ها آغاز می‌شود؛ برای رسیدن به سطح جبرانیِ مناسب زمان بیشتری لازم است. در اختلال تنفسی، تنظیم کلیوی تغییر HCO₃⁻ طی روزها شکل می‌گیرد؛ نمودار فصل برای پاسخ متابولیک کامل اختلال تنفسی چند روز زمان در نظر می‌گیرد. بنابراین مدت بیماری بر تفسیر مقادیر اثر می‌گذارد.</p>
+<div class="note"><span class="t">نکته‌ی امتحانی</span>در اسیدوز متابولیک ساده، PCO₂ باید به‌دنبال جبران تنفسی کاهش یابد؛ PCO₂ بالا یا نامتناسب می‌تواند وجود مؤلفه‌ی تنفسی هم‌زمان را مطرح کند. در اسیدوز تنفسی، بالا بودن PCO₂ علت اولیه است و HCO₃⁻ با جبران کلیوی تمایل به افزایش دارد.</div>
+<p><b>اختلال مختلط:</b> وقتی پاسخ جبرانی با جهت یا دامنه‌ی مورد انتظار جور نباشد، احتمال دارد بیش از یک اختلال اولیه هم‌زمان وجود داشته باشد؛ نباید هر تغییر دوم را بی‌درنگ «جبران طبیعی» دانست.</p>
+</section>
+
+<section class="page" id="p11">
+<h2>صفحه ۱۱ — علل شایع چهار اختلال و آنیون‌گپ</h2>
+<h3>اسیدوز تنفسی</h3>
+<p>مکانیسم: تهویه یا تبادل گاز ناکافی ← CO₂ در بدن می‌ماند ← PCO₂ بالا می‌رود. آسیب مرکز تنفس، انسداد راه هوایی، پنومونی، آمفیزم یا کاهش سطح تبادل گاز از نمونه‌های فصل‌اند.</p>
+<h3>آلکالوز تنفسی</h3>
+<p>مکانیسم: تهویه‌ی بیش‌ازحد ← CO₂ بیش‌ازحد دفع می‌شود ← PCO₂ پایین می‌آید. تنفس تند روان‌زاد یا پاسخ به ارتفاع زیاد و کمبود اکسیژن می‌تواند زمینه‌ساز باشد.</p>
+<h3>اسیدوز متابولیک</h3>
+<p>مکانیسم‌های کلی: افزودن اسید، ساخت اسید زیاد، ناتوانی کلیه در دفع اسید یا از دست‌رفتن بی‌کربنات. نمونه‌ها: کتواسیدوز دیابتی، اسیدوز لاکتیک، نارسایی کلیه، اسیدوز توبولی، اسهال شدید و برخی مسمومیت‌ها.</p>
+<h3>آلکالوز متابولیک</h3>
+<p>مکانیسم‌های کلی: از دست‌رفتن اسید یا افزایش/احتباس بی‌کربنات. نمونه‌ها: استفراغ محتویات معده و از دست‌رفتن HCl، بعضی مدرها، آلدوسترون زیاد یا دریافت مواد قلیایی.</p>
+<div class="gold"><span class="t">چرا اسهال و استفراغ اثر یکسان ندارند؟</span>اسهال شدید می‌تواند مایع گوارشیِ غنی از بی‌کربنات را از بدن خارج کند؛ از دست‌دادن باز ← اسیدوز متابولیک. استفراغ محتویات معده عمدتاً اسید هیدروکلریک را از دست می‌دهد؛ از دست‌رفتن اسید ← تمایل به آلکالوز متابولیک. اما استفراغ محتویات روده‌ای ممکن است بی‌کربنات از دست بدهد و نتیجه‌اش به‌سوی اسیدوز باشد.</div>
+<h3>آنیون‌گپ: چه چیزی را می‌سنجد؟</h3>
+<p>پلاسما از نظر بار الکتریکی خنثی است؛ «فاصله‌ی واقعی» میان بارهای مثبت و منفی وجود ندارد. اما آزمایشگاه فقط برخی یون‌ها را اندازه می‌گیرد. آنیون‌گپ برآورد تفاوت یون‌های اندازه‌گیری‌نشده است.</p>
+<div class="formula">Anion gap = [Na⁺] − [Cl⁻] − [HCO₃⁻]</div>
+<p>مثال: <span dir="ltr">144 − 108 − 24 = 12 mEq/L</span> · محدوده‌ی تقریبیِ ذکرشده در فصل <span class="num">8–16 mEq/L</span> است. اگر HCO₃⁻ در اسیدوز پایین بیاید و کلر به همان اندازه بالا برود، گپ معمولاً طبیعی می‌ماند؛ اگر اسیدهای اندازه‌گیری‌نشده مانند لاکتات یا کتوآنیون‌ها افزایش یابند، گپ بالا می‌رود.</p>
+<div class="tblwrap"><table>
+<tr><th>گپ بالا</th><th>گپ طبیعی / اسیدوز هیپرکلرمیک</th></tr>
+<tr><td>کتواسیدوز، اسیدوز لاکتیک، نارسایی مزمن کلیه، مسمومیت با سالیسیلات، متانول یا اتیلن‌گلیکول، گرسنگی</td><td>اسهال، اسیدوز توبولی کلیوی، مهارکننده‌های کربنیک‌انهیدراز، بیماری آدیسون</td></tr>
+</table></div>
+</section>
+
+<section class="page" id="p12">
+<h2>صفحه ۱۲ — الگوریتم تحلیل گاز خون و جمع‌بندی فصل</h2>
+<p>برای تحلیل آموزشیِ یک نمونه‌ی شریانی، سه متغیر پایه را کنار هم بگذارید: pH، ‏PCO₂ و HCO₃⁻. مقدارهای مرجع طبیعی را مبنا بگیرید و قدم‌به‌قدم پیش بروید:</p>
+<ol>
+<li><b>اول pH:</b> کمتر از ۷٫۴ یعنی جهت اسیدی؛ بیشتر از ۷٫۴ یعنی جهت قلیایی. نزدیک‌بودن به طبیعی وجود اختلال مختلط یا جبران‌شده را رد نمی‌کند.</li>
+<li><b>بعد متغیرها:</b> در جهت اسیدوز، آیا HCO₃⁻ پایین است یا PCO₂ بالا؟ در جهت آلکالوز، آیا HCO₃⁻ بالا است یا PCO₂ پایین؟ متغیری که تغییرش جهت pH را توضیح می‌دهد، اختلال اولیه است.</li>
+<li><b>جبران را بررسی کنید:</b> جبران باید pH را به سمت طبیعی ببرد، نه دورتر. پاسخ نامناسب یا ناهمخوان، احتمال اختلال دوم را مطرح می‌کند.</li>
+<li><b>در اسیدوز متابولیک، آنیون‌گپ را حساب کنید:</b> گپ بالا می‌تواند وجود اسیدهای اندازه‌گیری‌نشده را مطرح کند؛ گپ طبیعی بیشتر به نفع از دست‌رفتن بی‌کربنات یا افزایش کلر است.</li>
+<li><b>علت را در بستر فیزیولوژی بجویید:</b> تهویه، اکسیژن‌رسانی، دفع کلیوی، داروها، حجم مایع خارج‌سلولی، پتاسیم و وضعیت بالینی بیمار.</li>
+</ol>
+<div class="note"><span class="t">نقشه‌ی تصمیم (مفهومی)</span>pH پایین → اسیدوز: HCO₃⁻↓؟ متابولیک | PCO₂↑؟ تنفسی · pH بالا → آلکالوز: HCO₃⁻↑؟ متابولیک | PCO₂↓؟ تنفسی · سپس: جبران مناسب؟ آنیون‌گپ؟ علت؟ — نقشه‌ی مفهومی برای مطالعه است؛ تصمیم درمانی به اطلاعات بالینی کامل نیاز دارد.</div>
+<h3>پنج نکته‌ی پایانی</h3>
+<ul>
+<li>pH با نسبت HCO₃⁻ به جزء CO₂ تعیین می‌شود.</li>
+<li>بافرها سریع تغییر را مهار می‌کنند، اما دفع نهایی انجام نمی‌دهند.</li>
+<li>ریه CO₂ را تنظیم می‌کند؛ کلیه H⁺ را دفع و HCO₃⁻ را حفظ/تولید/دفع می‌کند.</li>
+<li>بازجذب بیکربنات با تولید بیکربنات تازه یکی نیست.</li>
+<li>اختلال اولیه را از جبران جدا کنید؛ جبران مناسب معمولاً اختلال را کاملاً طبیعی نمی‌کند.</li>
+</ul>
+<div class="gold"><span class="t">✍️ خلاصه برای جزوه</span>اسیدوز یعنی افزایش نسبتاً زیاد H⁺ یا کاهش pH؛ ریه با تغییر PCO₂ و کلیه با ترشح H⁺، بازجذب و تولید HCO₃⁻ پاسخ می‌دهند. مبنای آموزشی: فصل ۳۱، «تنظیم اسید–باز»، از کتاب Guyton &amp; Hall Textbook of Medical Physiology؛ شکل‌های این جزوه بازطراحی مفهومی‌اند.</div>
+<div class="note"><span class="t">درباره‌ی متن این صفحه</span>پایان چند جمله‌ی صفحه‌ی ۱۲ (از جمله پایان گام‌های الگوریتم و جمله‌ی «خلاصه برای جزوه») در نمایشگر اشتراکی Manus بریده دیده می‌شد. آن پایان‌ها اینجا بر اساس محتوای فصل ۳۱ گایتون کامل شده‌اند و <b>متن لفظ‌به‌لفظ فایل Manus نیستند</b>؛ پنج نکته‌ی پایانی و بدنه‌ی گام‌ها عین متن خوانای فایل‌اند.</div>
+</section>
+
+<section class="page" id="verify">
+<h2>گزارش صحت‌سنجی — مقایسه با فصل ۳۱ گایتون</h2>
+<p>روش بررسی: متن فایل Manus خوانده شد — صفحه‌های ۱ تا ۱۱ به‌طور کامل از روی نمایشگر فایل، و صفحه‌ی ۱۲ تا حد متن خوانای آن (پایان چند جمله در نمایشگر بریده بود) — و ادعاهای آن موردبه‌مورد با متن فصل ۳۱ گایتون و هال، ویرایش ۱۴ (صفحه‌های ۴۰۳ تا ۴۲۰ کتاب) تطبیق داده شد: اعداد، فرمول‌ها، جهت مکانیسم‌ها، جدول عوامل تنظیم ترشح H⁺ (جدول 31-2 کتاب)، جدول چهار اختلال (جدول 31-3 کتاب) و فهرست علل بالینی.</p>
+<h3>نتیجه‌ی کلی</h3>
+<p><span class="ok">✔ در بخش‌های بررسی‌شده (صفحه‌های ۱ تا ۱۱ به‌طور کامل و قسمت‌های خوانای صفحه‌ی ۱۲) خطای مهم یا مغایرتی با کتاب پیدا نشد.</span> خلاصه از نظر محتوای علمی قابل اعتماد است و می‌شود با خیال راحت از آن برای مطالعه‌ی فصل استفاده کرد؛ تنها قسمت صحت‌سنجی‌نشده، پایان چند جمله‌ی صفحه‌ی ۱۲ است که در خود فایل ناقص دیده می‌شد.</p>
+<h3>مهم‌ترین مواردی که دقیقاً با کتاب تطبیق داده شد</h3>
+<ul>
+<li>pH شریانی 7.40 و وریدی 7.35؛ H⁺ پلاسما ≈40 <b>nEq/L</b> — مانوس واحد درست را نوشته، درحالی‌که در جدول چاپی خود کتاب این عدد اشتباهاً mEq/L آمده است.</li>
+<li>pH درون‌سلولی 6.0–7.4 و دامنه‌ی pH ادرار 4.5–8.0 و حداقل pH ادرار 4.5.</li>
+<li>معادله‌ی هندرسون–هاسلبالخ با pK ‏6.1، ضریب 0.03، مقادیر 24 و 40 و نسبت تقریبی ۲۰ به ۱.</li>
+<li>pK بافر فسفات 6.8 و غلظت فسفات در مایع خارج‌سلولی حدود ۸٪ غلظت بی‌کربنات؛ فسفات در دسترس برای بافری‌کردن H⁺: ‏30–40 mEq/day.</li>
+<li>سهم ۶۰–۷۰٪ بافرهای درون‌سلولی و تأخیر چندساعته‌ی آن‌ها (به‌جز گلبول قرمز).</li>
+<li>اعداد شکل تهویه–pH: دو برابر تهویه ← +0.23 واحد pH؛ یک‌چهارم تهویه ← −0.45؛ pH ‏7.0 ← تهویه‌ی ۴ تا ۵ برابر؛ پاسخ تنفسی در ۳ تا ۱۲ دقیقه و برگرداندن pH ‏7.0 فقط تا حدود 7.2–7.3؛ قدرت بافری تنفس ۱ تا ۲ برابر بافرهای شیمیایی مایع خارج‌سلولی.</li>
+<li>بار فیلترشده‌ی HCO₃⁻: ‏180 × 24 = 4320 mEq/day؛ اسید غیرفرّار ≈80 mEq/day؛ ترشح کل H⁺ ≈4400 mEq/day (نه دفع خالص).</li>
+<li>بازجذب ۸۰–۹۰٪ HCO₃⁻ در پروگزیمال و حدود ۱۰٪ در شاخه‌ی ضخیم صعودی هنله.</li>
+<li>گلوتامین ← 2 NH₄⁺ + 2 HCO₃⁻؛ سقف دفع NH₄⁺ در اسیدوز مزمن ≈500 mEq/day.</li>
+<li>فرمول دفع خالص اسید = NH₄⁺ + اسید قابل‌تیتر − دفع HCO₃⁻.</li>
+<li>جدول عوامل افزایش/کاهش ترشح H⁺ (PCO₂، حجم مایع خارج‌سلولی، آنژیوتانسین II، آلدوسترون، پتاسیم) — عین جدول 31-2 کتاب.</li>
+<li>جدول چهار اختلال و جهت جبران‌ها — مطابق جدول 31-3 کتاب؛ علل بالینی هر چهار اختلال و مثال‌های آنیون‌گپ بالا و طبیعی (از جمله اسهال، اسیدوز توبولی، مهارکننده‌های کربنیک‌انهیدراز و آدیسون در گپ طبیعی) — مطابق بخش علل بالینی کتاب.</li>
+<li>آنیون‌گپ 8–16 mEq/L و مثال عددی آن (144 − 108 − 24 = 12) از نظر حسابی درست است.</li>
+<li>مثال «هزاران لیتر ادرار» برای دفع H⁺ آزاد: کتاب عدد 2667 لیتر را می‌دهد؛ بیان مانوس با آن سازگار است.</li>
+</ul>
+<h3>نکته‌های جزئی (خطا محسوب نمی‌شوند)</h3>
+<ul>
+<li><b>شکل‌ها شماتیک‌اند:</b> منحنی بافری (صفحه‌ی ۵)، طرح بازجذب بی‌کربنات (صفحه‌ی ۷) و نقشه‌ی تصمیم (صفحه‌ی ۱۲) بازطراحی مفهومی خود فایل‌اند، نه شکل‌های دقیق کتاب (31-1 تا 31-11)؛ خود فایل هم همین را تصریح کرده است. برای اعداد دقیق شکل‌های 31-2 و 31-3 به متن صفحه‌ی ۶ همین خلاصه یا خود کتاب رجوع شود.</li>
+<li><b>«حدود نیمی از دفع اسید با آمونیاک» (صفحه‌ی ۸):</b> کتاب برای شرایط معمول درصد دقیقی نمی‌دهد و فقط می‌گوید سامانه‌ی آمونیاک از نظر کمی از فسفات مهم‌تر است؛ «حدود نیمی» یک تقریب رایج و قابل قبول است، نه عدد لفظ‌به‌لفظ کتاب.</li>
+<li><b>صفحه‌ی ۱۲ ناقص خوانده شد:</b> پایان چند جمله‌ی این صفحه در نمایشگر اشتراکی Manus بریده دیده می‌شد و با اسکرین‌شات قابل راستی‌آزمایی نبود؛ بنابراین آن پایان‌ها جزو متن صحت‌سنجی‌شده حساب نمی‌شوند. در صفحه‌ی ۱۲ همین هاب، قسمت‌های تکمیل‌شده با برچسب مشخص شده‌اند و متن تکمیل‌شده از روی محتوای گایتون نوشته شده، نه از فایل Manus. پنج نکته‌ی پایانی و بدنه‌ی گام‌های الگوریتم کامل و خوانا بودند و با کتاب سازگارند.</li>
+</ul>
+</section>
+
+</div><!-- /panel-summaries -->
+
+<div id="panel-flashcards" class="tabpanel" hidden>
+<section class="page">
+<h2>فلش‌کارت‌های فصل ۳۱ — تنظیم اسید–باز</h2>
+<p class="fc-intro">۵۰ کارت از Manus در ۷ موضوع. پرسش را لمس کن تا پاسخ باز شود؛ با «قبلی» و «بعدی» میان کارت‌ها حرکت کن. دکمه‌های موضوع، تو را به اولین کارت هر بخش می‌برند و علامت «بلدم / بلد نیستم» هر کارت در همین مرورگر ذخیره می‌شود.</p>
+<nav class="fc-topics" id="fcTopics" aria-label="پرش به موضوع"></nav>
+<div class="fc-progress"><span id="fcBar"></span></div>
+<div class="fc-card" id="fcCard" role="button" tabindex="0" aria-expanded="false" aria-label="فلش‌کارت؛ برای دیدن پاسخ لمس کنید">
+  <span class="fc-topic" id="fcTopic"></span>
+  <span class="fc-count" id="fcCount"></span>
+  <span class="fc-status" id="fcStatus" hidden></span>
+  <div class="fc-qlabel">پرسش</div>
+  <div class="fc-question" id="fcQ"></div>
+  <div class="fc-hint" id="fcHint">برای دیدن پاسخ، کارت را لمس کنید</div>
+  <div class="fc-answer" id="fcAnswer" hidden>
+    <span class="fc-alabel">پاسخ</span>
+    <div class="fc-atext" id="fcA"></div>
+    <div class="formula" id="fcEq" hidden></div>
+  </div>
+</div>
+<div class="fc-nav">
+  <button type="button" class="fc-btn" id="fcPrev">← قبلی</button>
+  <span class="fc-pos" id="fcPos"></span>
+  <button type="button" class="fc-btn" id="fcNext">بعدی →</button>
+</div>
+<div class="fc-marks">
+  <button type="button" class="fc-mark known" id="fcKnown">بلدم</button>
+  <button type="button" class="fc-mark unknown" id="fcUnknown">بلد نیستم</button>
+</div>
+<p class="fc-stats" id="fcStats"></p>
+</section>
+</div>
+
+<div id="panel-exams" class="tabpanel" hidden>
+<section class="page">
+<h2>آزمون‌ها</h2>
+<p class="empty">آزمون فصل ۳۱ از Manus هنوز ارسال نشده است.</p>
+</section>
+</div>
+
+<div id="panel-challenging" class="tabpanel" hidden>
+<section class="page">
+<h2>سوالات چالشی</h2>
+<p class="empty">هنوز سؤال چالشی‌ای از این هاب نداری؛ سؤال‌های چالشی از آزمون‌ها جمع می‌شوند و برای Manus هنوز آزمونی ارسال نشده است.</p>
+</section>
+</div>
+
+<footer>فصل ۳۱ گایتون — تنظیم اسید–باز · گایتون و هال · خلاصه از Manus، صحت‌سنجی‌شده با متن کتاب</footer>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.tabbtn');
+  function show(name){
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab')===name); });
+    ['summaries','flashcards','exams','challenging'].forEach(function(n){
+      document.getElementById('panel-'+n).hidden = (n!==name);
+    });
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-tab')); }); });
+})();
+</script>
+<script>
+(function(){
+  var CARDS = [{"n": 1, "t": "مفاهیم پایه", "q": "اسید و باز را بر اساس رفتارشان نسبت به H⁺ تعریف کنید.", "a": "اسید می‌تواند H⁺ آزاد کند؛ باز می‌تواند H⁺ را بپذیرد. بی‌کربنات، فسفات و برخی گروه‌های پروتئینی از بازهای مهم بدن‌اند.", "e": null}, {"n": 2, "t": "مفاهیم پایه", "q": "pH چه رابطه‌ای با غلظت H⁺ دارد؟", "a": "pH برابر منفی لگاریتم دهدهی غلظت H⁺ است. بنابراین pH و H⁺ رابطهٔ وارونه دارند: H⁺ بیشتر → pH کمتر. چون مقیاس لگاریتمی است، تغییر یک واحد pH تقریباً معادل تغییر ده‌برابری H⁺ است.", "e": "pH = −log₁₀[H⁺]"}, {"n": 3, "t": "مفاهیم پایه", "q": "مقادیر معمول pH خون شریانی، خون وریدی و مایع بینابینی چقدر است؟", "a": "خون شریانی حدود ۷٫۴ و خون وریدی و مایع بینابینی حدود ۷٫۳۵ است. CO₂ بیشتری که از بافت‌ها وارد خون و مایع بینابینی می‌شود، به تشکیل H⁺ کمک می‌کند و pH را اندکی پایین‌تر می‌آورد.", "e": null}, {"n": 4, "t": "مفاهیم پایه", "q": "تفاوت «اسیدوز» با «اسیدمی» چیست؟", "a": "اسیدوز فرایندی است که pH را به سمت اسیدی می‌برد؛ اسیدمی یعنی pH خون واقعاً پایین‌تر از محدودهٔ طبیعی است. ممکن است جبران یا اختلال مختلط، pH نهایی را نزدیک طبیعی نگه دارد، با وجود یک فرایند اسیدوز.", "e": null}, {"n": 5, "t": "مفاهیم پایه", "q": "چرا بدن غلظت H⁺ را با دقت زیادی تنظیم می‌کند؟", "a": "فعالیت بسیاری از آنزیم‌ها و پروتئین‌ها به pH حساس است. تغییر H⁺ می‌تواند بار الکتریکی، شکل و کارکرد مولکول‌ها را عوض کند؛ بنابراین حتی تغییر کوچک pH پیامدهای گستردهٔ سلولی دارد.", "e": null}, {"n": 6, "t": "مفاهیم پایه", "q": "سه خط دفاعی اصلی بدن در برابر تغییرات اسید–باز کدام‌اند؟", "a": "۱) بافرهای شیمیایی: سریع، طی ثانیه‌ها. ۲) ریه‌ها: تنظیم دفع CO₂، طی چند دقیقه. ۳) کلیه‌ها: دفع خالص اسید یا بازتنظیم بی‌کربنات، طی ساعت‌ها تا چند روز؛ کندتر اما قدرتمند و پایدار.", "e": null}, {"n": 7, "t": "بافرها", "q": "بافر چیست و چه کاری انجام می‌دهد؟", "a": "بافر ماده‌ای است که H⁺ را به‌طور برگشت‌پذیر می‌گیرد یا آزاد می‌کند. در برابر تغییر ناگهانی pH مقاومت می‌کند، اما به‌تنهایی H⁺ را از بدن دفع نمی‌کند.", "e": null}, {"n": 8, "t": "بافرها", "q": "چرا بافرکردن با دفع اسید یکی نیست؟", "a": "بافر H⁺ را موقتاً متصل می‌کند و غلظت آزاد آن را کم می‌کند؛ اما اسید همچنان در بدن است. دفع واقعی نیازمند خروج آن از راه کلیه (برای اسیدهای غیرفرّار) یا تبدیل به CO₂ و دفع ریوی است.", "e": null}, {"n": 9, "t": "بافرها", "q": "چه دو عاملی ظرفیت بافری را تعیین می‌کنند؟", "a": "۱) غلظت کل بافر: بافر بیشتر، ظرفیت بیشتر. ۲) نسبت اجزای اسیدی و بازی و نزدیکی pH به pK: نزدیک pK بافر مؤثرتر است و در برابر افزودن اسید یا باز، pH کمتر تغییر می‌کند.", "e": null}, {"n": 10, "t": "بافرها", "q": "سه سامانهٔ مهم بافری بدن کدام‌اند و هرکدام کجا اهمیت دارند؟", "a": "بی‌کربنات: بافر اصلی مایع خارج‌سلولی؛ فسفات: مهم در ادرار توبولی و داخل سلول؛ پروتئین‌ها، به‌ویژه هموگلوبین: سهم بزرگ درون‌سلولی و گلبول قرمز.", "e": null}, {"n": 11, "t": "بافرها", "q": "چرا بافر فسفات در ادرار و داخل سلول مهم‌تر از پلاسماست؟", "a": "غلظت فسفات در مایع خارج‌سلولی کم است، اما درون سلول بیشتر است. در توبول کلیه نیز بازجذب آب فسفات را تغلیظ می‌کند؛ pK فسفات حدود ۶٫۸ است و به pH ادرار اسیدی نزدیک است.", "e": null}, {"n": 12, "t": "بافرها", "q": "چرا پروتئین‌ها بافرهای مهمی هستند؟", "a": "پروتئین‌ها فراوان‌اند، به‌ویژه درون سلول؛ بعضی گروه‌های آن‌ها H⁺ می‌گیرند یا آزاد می‌کنند. pK بسیاری از گروه‌های بافری پروتئین‌ها به pH داخل سلولی نزدیک است.", "e": null}, {"n": 13, "t": "بافرها", "q": "هموگلوبین در تعادل اسید–باز چه نقشی دارد؟", "a": "هموگلوبین گلبول قرمز H⁺ را به‌طور برگشت‌پذیر متصل می‌کند و از تغییر شدید pH جلوگیری می‌کند. گلبول قرمز همچنین با تبادل سریع CO₂، در جابه‌جایی تعادل بی‌کربنات مشارکت دارد.", "e": null}, {"n": 14, "t": "بی‌کربنات", "q": "اجزای سامانهٔ بافری بی‌کربنات و واکنش اصلی آن چیست؟", "a": "این سامانه از اسیدکربنیکِ وابسته به CO₂ و بازِ بی‌کربنات تشکیل شده است. آنزیم کربنیک‌انهیدراز واکنش را سریع می‌کند.", "e": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻"}, {"n": 15, "t": "بی‌کربنات", "q": "چه چیزی pH را در معادلهٔ هندرسون–هاسلبالخ تعیین می‌کند؟", "a": "نسبت بی‌کربنات به CO₂ محلول (که با PCO₂ متناسب است). افزایش HCO₃⁻ نسبت را بالا می‌برد و pH را افزایش می‌دهد؛ افزایش PCO₂ نسبت را پایین می‌آورد و pH را کاهش می‌دهد.", "e": "pH = 6.1 + log [HCO₃⁻ / (0.03 × PCO₂)]"}, {"n": 16, "t": "بی‌کربنات", "q": "در مقادیر معمول HCO₃⁻=24 و PCO₂=40، چرا pH حدود ۷٫۴ است؟", "a": "با ضریب حلالیت CO₂ برابر ۰٫۰۳، مقدار ۰٫۰۳×۴۰ برابر ۱٫۲ می‌شود؛ نسبت ۲۴ به ۱٫۲ برابر ۲۰ است. قرار دادن این نسبت در معادلهٔ هندرسون–هاسلبالخ pH نزدیک ۷٫۴ می‌دهد.", "e": "6.1 + log(24 / 1.2) ≈ 7.4"}, {"n": 17, "t": "بی‌کربنات", "q": "چرا سامانهٔ بی‌کربنات با وجود pK=6.1، بافر اصلی خارج‌سلولی است؟", "a": "pH طبیعی ۷٫۴ از pK بافر دور است، اما اجزای این سامانه توسط دو اندام تنظیم می‌شوند: ریه‌ها CO₂ را دفع می‌کنند و کلیه‌ها HCO₃⁻ را حفظ، تولید یا دفع می‌کنند. این کنترل دوگانه آن را بسیار مؤثر می‌سازد.", "e": null}, {"n": 18, "t": "بی‌کربنات", "q": "نقش کلیه و ریه در کنترل دو جزء بافر بی‌کربنات چیست؟", "a": "کلیه‌ها عمدتاً غلظت HCO₃⁻ را با بازجذب، ساخت تازه یا دفع تنظیم می‌کنند؛ ریه‌ها عمدتاً PCO₂ را با تغییر تهویهٔ آلوئولی تنظیم می‌کنند.", "e": null}, {"n": 19, "t": "تنفس", "q": "CO₂ متابولیک چگونه از سلول به بیرون بدن می‌رسد؟", "a": "CO₂ در سلول ساخته می‌شود، به مایع بینابینی و خون انتشار می‌یابد، با خون به ریه می‌رسد، به آلوئول انتشار می‌کند و با تهویهٔ ریوی بازدم می‌شود.", "e": null}, {"n": 20, "t": "تنفس", "q": "اگر تولید بافتی CO₂ ثابت باشد، افزایش تهویه چه اثری بر pH دارد؟", "a": "تهویهٔ آلوئولی ↑ → دفع CO₂ ↑ → PCO₂ ↓ → تعادل به‌سمت مصرف H⁺ جابه‌جا می‌شود → H⁺ ↓ و pH ↑. دو برابر شدن تهویهٔ آلوئولی pH را حدود ۰٫۲۳ بالا می‌برد و کاهش تهویه به یک‌چهارم طبیعی، pH را حدود ۰٫۴۵ پایین می‌آورد.", "e": null}, {"n": 21, "t": "تنفس", "q": "کاهش تهویه چگونه می‌تواند اسیدوز تنفسی ایجاد کند؟", "a": "تهویه ↓ → دفع CO₂ ↓ → PCO₂ ↑ → تشکیل H⁺ ↑ → pH ↓. اگر علت اولیه کاهش دفع CO₂ ناشی از اختلال تنفسی باشد، اختلال اسیدوز تنفسی است.", "e": null}, {"n": 22, "t": "تنفس", "q": "چرا افزایش H⁺ باعث افزایش تهویه می‌شود؟", "a": "اسیدمی گیرنده‌های شیمیایی و مراکز تنظیم تنفس را تحریک می‌کند. افزایش تهویه CO₂ را دفع می‌کند و از راه تعادل بی‌کربنات–CO₂، H⁺ را کاهش می‌دهد؛ این یک بازخورد منفی است.", "e": null}, {"n": 23, "t": "تنفس", "q": "با افت pH از ۷٫۴ به ۷٫۰، تهویه تقریباً به چند برابر می‌رسد؟", "a": "طبق شکل ۳۱–۳، تهویهٔ آلوئولی می‌تواند حدود ۴ تا ۵ برابر طبیعی شود. افزایش H⁺ و افت pH، محرک قوی تنفسی است.", "e": null}, {"n": 24, "t": "تنفس", "q": "چرا جبران تنفسی آلکالوز محدودتر از پاسخ به اسیدوز است؟", "a": "آلکالوز مرکز تنفس را مهار می‌کند، اما کاهش بیش‌ازحد تهویه اکسیژن خون را پایین می‌آورد. هیپوکسمی گیرنده‌های حساس به اکسیژن را تحریک می‌کند و تنفس را بالا می‌برد؛ پس جبران تنفسی آلکالوز محدود و کم‌پیش‌بینی‌تر است.", "e": null}, {"n": 25, "t": "تنفس", "q": "جبران تنفسی اسیدوز در مثال فصل چقدر مؤثر و چقدر سریع است؟", "a": "در مثال، pH از ۷٫۴ به ۷٫۰ افت کرده و پاسخ تنفسی ممکن است آن را به حدود ۷٫۲ تا ۷٫۳ برگرداند. پاسخ حدود ۳ تا ۱۲ دقیقه شکل می‌گیرد و معمولاً pH را کاملاً طبیعی نمی‌کند.", "e": null}, {"n": 26, "t": "تنفس", "q": "چرا ریه‌ها را نوعی «بافر فیزیولوژیک» می‌نامند؟", "a": "با تنظیم سریع CO₂، نوسان H⁺ را محدود می‌کنند تا کلیه‌ها فرصت دفع خالص اسید یا اصلاح بی‌کربنات را پیدا کنند. این اثر از راه تغییر سرعت دفع CO₂ است، نه اتصال مستقیم H⁺ توسط ریه.", "e": null}, {"n": 27, "t": "تنفس", "q": "آمفیزم شدید چگونه هم اختلال اولیه و هم جبران را مختل می‌کند؟", "a": "دفع CO₂ کم می‌شود → PCO₂ بالا می‌رود → تمایل به اسیدوز تنفسی. هم‌زمان بیمار نمی‌تواند هنگام اسیدوز متابولیک به اندازهٔ کافی تهویه را بالا ببرد و PCO₂ را پایین بیاورد؛ بنابراین جبران تنفسی محدود است.", "e": null}, {"n": 28, "t": "کلیه", "q": "سه سازوکار بنیادی کلیه برای تنظیم H⁺ کدام‌اند؟", "a": "۱) ترشح H⁺ به لومن توبول. ۲) بازجذب HCO₃⁻ فیلترشده برای جلوگیری از اتلاف باز. ۳) تولید HCO₃⁻ تازه که معمولاً با دفع خالص H⁺ همراه است.", "e": null}, {"n": 29, "t": "کلیه", "q": "چرا کلیه روزانه باید بیشتر بی‌کربنات فیلترشده را بازجذب کند؟", "a": "حدود ۱۸۰ لیتر در روز با غلظت تقریبی ۲۴ میلی‌اکی‌والان بر لیتر فیلتر می‌شود؛ بار فیلترشده نزدیک ۴۳۲۰ mEq/day است. دفع بخش بزرگی از این بی‌کربنات، ذخیرهٔ اصلی بافری خارج‌سلولی را هدر می‌دهد. ترشح کل روزانهٔ H⁺ حدود ۴۴۰۰ mEq/day است (۴۳۲۰ برای بازجذب بی‌کربنات فیلترشده + حدود ۸۰ برای دفع خالص اسید غیرفرّار روزانه).", "e": null}, {"n": 30, "t": "کلیه", "q": "بازجذب بی‌کربنات فیلترشده چه تفاوتی با تولید بی‌کربنات تازه دارد؟", "a": "بازجذب، بی‌کربناتی را که از خون فیلتر شده دوباره به خون بازمی‌گرداند و از اتلاف آن جلوگیری می‌کند؛ تولید تازه ذخیرهٔ بی‌کربنات خون را خالصاً افزایش می‌دهد و معمولاً زمانی رخ می‌دهد که H⁺ با بافری غیر از HCO₃⁻ دفع شود.", "e": null}, {"n": 31, "t": "کلیه", "q": "چرا ترشح H⁺ برای بازجذب بی‌کربنات لزوماً به معنای دفع خالص اسید نیست؟", "a": "H⁺ ترشح‌شده با HCO₃⁻ فیلترشده واکنش می‌دهد؛ از مسیر CO₂ وارد سلول می‌شود و HCO₃⁻ به خون بازمی‌گردد. H⁺ در این چرخه بازیافت می‌شود. فقط H⁺ که با بافرهای غیرِبی‌کربناتی در ادرار دفع شود، دفع خالص اسید محسوب می‌شود.", "e": null}, {"n": 32, "t": "کلیه", "q": "در آلکالوز کلیه با H⁺ و HCO₃⁻ چه می‌کند؟", "a": "ترشح H⁺ را کاهش می‌دهد و همهٔ بی‌کربنات فیلترشده را بازجذب نمی‌کند. HCO₃⁻ در ادرار دفع می‌شود → باز بدن کم می‌شود → H⁺ نسبی بالا می‌رود و pH به‌سمت طبیعی حرکت می‌کند.", "e": null}, {"n": 33, "t": "کلیه", "q": "در اسیدوز پاسخ کلیه چیست؟", "a": "ترشح H⁺ افزایش می‌یابد؛ تقریباً تمام HCO₃⁻ فیلترشده بازجذب می‌شود؛ H⁺ اضافی با فسفات و آمونیاک دفع می‌شود؛ و HCO₃⁻ تازه به خون افزوده می‌شود.", "e": null}, {"n": 34, "t": "کلیه", "q": "در کدام بخش‌های نفرون H⁺ عمدتاً با مبدل Na⁺/H⁺ ترشح می‌شود؟", "a": "در توبول پروگزیمال، شاخهٔ ضخیم صعودی هنله و ابتدای توبول دیستال. انرژی غیرمستقیم از شیب ورود Na⁺ فراهم می‌شود که پمپ Na⁺/K⁺-ATPase در غشای قاعده‌ای‌جانبی ایجاد می‌کند.", "e": null}, {"n": 35, "t": "کلیه", "q": "سلول‌های بینابینی نوع A در اسیدوز چه می‌کنند؟", "a": "در دیستال انتهایی و مجاری جمع‌کننده، با پمپ‌های H⁺-ATPase و H⁺/K⁺-ATPase، H⁺ را فعالانه به لومن می‌فرستند و HCO₃⁻ را به خون بازمی‌گردانند. این سلول‌ها برای ساخت ادرار بسیار اسیدی مهم‌اند.", "e": null}, {"n": 36, "t": "کلیه", "q": "حداقل pH معمول ادرار چقدر است و چرا H⁺ آزاد به‌تنهایی کافی نیست؟", "a": "حداقل pH معمول حدود ۴٫۵ است. حتی در این pH، مقدار H⁺ آزاد در هر لیتر ادرار کم است؛ دفع بار روزانهٔ اسید فقط به شکل H⁺ آزاد به حجم ناممکن ادرار نیاز داشت. H⁺ باید به بافرهای ادراری متصل شود.", "e": null}, {"n": 37, "t": "کلیه", "q": "فسفات چگونه H⁺ را در ادرار حمل می‌کند و چه نتیجه‌ای برای بی‌کربنات دارد؟", "a": "فسفات بازی HPO₄²⁻، H⁺ را می‌گیرد و H₂PO₄⁻ می‌سازد که در ادرار دفع می‌شود. برای هر H⁺ دفع‌شده با بافر غیرِبی‌کربناتی، یک HCO₃⁻ تازه به خون افزوده می‌شود. تنها حدود ۳۰ تا ۴۰ mEq/day فسفات فیلترشده برای بافر کردن H⁺ در دسترس است.", "e": null}, {"n": 38, "t": "کلیه", "q": "سامانهٔ آمونیاک/آمونیوم چگونه اسید را به دام می‌اندازد؟", "a": "NH₃ به لومن توبول انتشار می‌یابد و H⁺ ترشح‌شده را می‌گیرد؛ NH₄⁺ حاصل نسبت به NH₃ کم‌نفوذتر است و در لومن به دام می‌افتد و دفع می‌شود. هم‌زمان HCO₃⁻ تازه به خون می‌رسد.", "e": null}, {"n": 39, "t": "کلیه", "q": "در اسیدوز مزمن، گلوتامین چه نقشی دارد؟", "a": "افزایش H⁺، سوخت‌وساز گلوتامین در کلیه و آمونیاژنز را تحریک می‌کند. هر گلوتامین می‌تواند دو NH₄⁺ برای دفع و دو HCO₃⁻ تازه برای بازگشت به خون فراهم کند؛ این راه در اسیدوز مزمن بسیار مهم می‌شود. در اسیدوز مزمن، دفع NH₄⁺ می‌تواند تا حدود ۵۰۰ mEq/day افزایش یابد.", "e": null}, {"n": 40, "t": "کلیه", "q": "فرمول دفع خالص اسید کلیه چیست و چرا دفع بی‌کربنات از آن کم می‌شود؟", "a": "دفع خالص اسید برابر دفع NH₄⁺ به‌علاوهٔ اسید قابل‌تیتر، منهای دفع HCO₃⁻ است. از دست‌دادن HCO₃⁻ از نظر خالص مانند افزودن اسید به خون است، پس باید از مقدار دفع اسید کسر شود.", "e": "Net acid excretion = NH₄⁺ + titratable acid − HCO₃⁻"}, {"n": 41, "t": "کلیه", "q": "چه عواملی ترشح H⁺ و بازجذب HCO₃⁻ را افزایش می‌دهند؟", "a": "PCO₂ بالا، H⁺ بالا، HCO₃⁻ پایین، کاهش حجم خارج‌سلولی، افزایش آنژیوتانسین II، افزایش آلدوسترون و هیپوکالمی از عوامل افزایندهٔ ذکرشده‌اند. افزایش حجم، PCO₂ پایین، H⁺ پایین، آلدوسترون کم و هیپرکالمی تمایل به کاهش آن دارند.", "e": null}, {"n": 42, "t": "تشخیص اختلالات", "q": "چه چیزی اسیدوز متابولیک را از اسیدوز تنفسی جدا می‌کند؟", "a": "در اسیدوز متابولیک تغییر اولیه کاهش HCO₃⁻ است؛ PCO₂ در جبران تنفسی کاهش می‌یابد. در اسیدوز تنفسی تغییر اولیه افزایش PCO₂ است؛ HCO₃⁻ در جبران کلیوی بالا می‌رود.", "e": null}, {"n": 43, "t": "تشخیص اختلالات", "q": "الگوی سادهٔ آزمایشگاهیِ آلکالوز تنفسی چیست؟", "a": "pH بالا و PCO₂ پایین، چون تهویهٔ زیاد CO₂ را دفع کرده است. جبران کلیوی در ادامه HCO₃⁻ را کاهش می‌دهد.", "e": null}, {"n": 44, "t": "تشخیص اختلالات", "q": "الگوی سادهٔ آزمایشگاهیِ آلکالوز متابولیک چیست؟", "a": "pH بالا و HCO₃⁻ بالا، چون تغییر اولیه افزایش باز است. جبران تنفسی تمایل دارد تهویه را کاهش دهد و PCO₂ را بالا ببرد؛ کلیه نیز با دفع HCO₃⁻ کمک می‌کند.", "e": null}, {"n": 45, "t": "تشخیص اختلالات", "q": "چه زمانی به اختلال مختلط اسید–باز شک می‌کنیم؟", "a": "وقتی جهت یا اندازهٔ جبران با پاسخ مورد انتظار برای یک اختلال ساده سازگار نباشد، یا مقادیر pH، PCO₂ و HCO₃⁻ کنار هم بیش از یک فرایند اولیه را نشان دهند. برای نمونه، اسیدوز متابولیک همراه با PCO₂ بالا می‌تواند مؤلفهٔ تنفسی هم‌زمان را مطرح کند.", "e": null}, {"n": 46, "t": "تشخیص اختلالات", "q": "فرمول آنیون‌گپ چیست و محدودهٔ معمول فصل چقدر است؟", "a": "آنیون‌گپ یک مفهوم محاسباتی برای برآورد آنیون‌های اندازه‌گیری‌نشده است. فرمول رایج فصل سدیم منهای کلر و بی‌کربنات است؛ مقدار نمونه ۱۲ و محدودهٔ تقریبی ۸ تا ۱۶ mEq/L ذکر شده است.", "e": "AG = [Na⁺] − [Cl⁻] − [HCO₃⁻]"}, {"n": 47, "t": "تشخیص اختلالات", "q": "چرا آنیون‌گپ در اسیدوز متابولیک بالا می‌رود؟", "a": "اگر HCO₃⁻ به‌علت بافرکردن اسیدهای آلی مثل لاکتات یا کتو‌اسیدها کم شود و کلر به همان اندازه بالا نرود، آنیون‌های اندازه‌گیری‌نشده جمع می‌شوند و گپ افزایش می‌یابد.", "e": null}, {"n": 48, "t": "تشخیص اختلالات", "q": "چه علت‌هایی در فصل برای آلکالوز متابولیک آمده‌اند؟", "a": "از دست‌دادن HCl معده با استفراغ، برخی مدرها، افزایش آلدوسترون، کاهش حجم خارج‌سلولی و دریافت مواد قلیایی مانند بی‌کربنات. مسیر مشترک می‌تواند از دست‌دادن اسید یا افزایش/احتباس HCO₃⁻ باشد.", "e": null}, {"n": 49, "t": "مرور نهایی", "q": "در تحلیل منظم گاز خون، چه مراحلی را به ترتیب انجام می‌دهید؟", "a": "۱) pH را ببینید: جهت اسیدی یا قلیایی. ۲) PCO₂ و HCO₃⁻ را بررسی و متغیر اولیه را تعیین کنید. ۳) ببینید جبران در جهت مورد انتظار است یا نه. ۴) در اسیدوز متابولیک آنیون‌گپ را محاسبه کنید. ۵) نتیجه را با علت‌های بالینی محتمل پیوند دهید.", "e": null}, {"n": 50, "t": "مرور نهایی", "q": "یک جملهٔ جمع‌بندی: نقش بافر، ریه و کلیه در تعادل اسید–باز چیست؟", "a": "بافرها H⁺ را سریع و موقت مهار می‌کنند؛ ریه‌ها با تنظیم CO₂ طی چند دقیقه pH را جابه‌جا می‌کنند؛ کلیه‌ها طی ساعت‌ها تا روزها H⁺ را خالصاً دفع و بی‌کربنات را حفظ، تولید یا دفع می‌کنند.", "e": null}];
+  var KKEY='manusCh31Known', UKEY='manusCh31Unknown';
+  function load(k){ try{ var v=JSON.parse(localStorage.getItem(k)||'[]'); return new Set(Array.isArray(v)?v:[]); }catch(e){ return new Set(); } }
+  function save(k,s){ try{ localStorage.setItem(k, JSON.stringify(Array.from(s))); }catch(e){} }
+  var known=load(KKEY), unknown=load(UKEY);
+  var idx=0, revealed=false;
+  var fa=function(n){ return String(n).replace(/\d/g,function(d){ return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); };
+  var el=function(id){ return document.getElementById(id); };
+  var cardEl=el('fcCard'), topicEl=el('fcTopic'), countEl=el('fcCount'), statusEl=el('fcStatus'),
+      qEl=el('fcQ'), aEl=el('fcA'), eqEl=el('fcEq'), ansEl=el('fcAnswer'), hintEl=el('fcHint'),
+      barEl=el('fcBar'), posEl=el('fcPos'), prevEl=el('fcPrev'), nextEl=el('fcNext'),
+      knownEl=el('fcKnown'), unknownEl=el('fcUnknown'), statsEl=el('fcStats'), topicsEl=el('fcTopics');
+  var topics=[], seen={};
+  CARDS.forEach(function(c,i){ if(!seen[c.t]){ seen[c.t]=1; topics.push({t:c.t, i:i}); } });
+  topics.forEach(function(tp){
+    var b=document.createElement('button');
+    b.type='button'; b.textContent=tp.t; b.setAttribute('data-i', tp.i);
+    b.addEventListener('click', function(){ go(tp.i); });
+    topicsEl.appendChild(b);
+  });
+  var chips=topicsEl.querySelectorAll('button');
+  function render(){
+    var c=CARDS[idx];
+    topicEl.textContent=c.t;
+    countEl.textContent=fa(c.n)+' / '+fa(CARDS.length);
+    qEl.textContent=c.q;
+    aEl.textContent=c.a;
+    if(c.e){ eqEl.textContent=c.e; eqEl.hidden=false; } else { eqEl.hidden=true; }
+    ansEl.hidden=!revealed;
+    hintEl.textContent = revealed ? 'برای بستن پاسخ، کارت را دوباره لمس کنید' : 'برای دیدن پاسخ، کارت را لمس کنید';
+    cardEl.setAttribute('aria-expanded', revealed?'true':'false');
+    barEl.style.width=((idx+1)/CARDS.length*100)+'%';
+    posEl.textContent='کارت '+fa(idx+1)+' از '+fa(CARDS.length);
+    prevEl.disabled = idx===0;
+    nextEl.disabled = idx===CARDS.length-1;
+    var isK=known.has(c.n), isU=unknown.has(c.n);
+    knownEl.classList.toggle('on', isK);
+    unknownEl.classList.toggle('on', isU);
+    knownEl.textContent = isK ? '✓ بلدم' : 'بلدم';
+    unknownEl.textContent = isU ? '✓ بلد نیستم' : 'بلد نیستم';
+    if(isK){ statusEl.textContent='بلدم'; statusEl.className='fc-status known'; statusEl.hidden=false; }
+    else if(isU){ statusEl.textContent='بلد نیستم'; statusEl.className='fc-status unknown'; statusEl.hidden=false; }
+    else { statusEl.hidden=true; }
+    chips.forEach(function(ch){ ch.classList.toggle('active', CARDS[+ch.getAttribute('data-i')].t===c.t); });
+    var marked = known.size+unknown.size;
+    statsEl.innerHTML='';
+    statsEl.appendChild(document.createTextNode('از '+fa(CARDS.length)+' کارت: '+fa(known.size)+' بلدم · '+fa(unknown.size)+' بلد نیستم · '+fa(CARDS.length-marked)+' بدون علامت'));
+    if(marked>0){
+      statsEl.appendChild(document.createTextNode(' — '));
+      var r=document.createElement('button');
+      r.type='button'; r.textContent='پاک‌کردن همهٔ علامت‌ها';
+      r.addEventListener('click', function(){ known.clear(); unknown.clear(); save(KKEY,known); save(UKEY,unknown); render(); });
+      statsEl.appendChild(r);
+    }
+  }
+  function go(i){ idx=Math.max(0, Math.min(CARDS.length-1, i)); revealed=false; render(); }
+  function toggle(){ revealed=!revealed; render(); }
+  cardEl.addEventListener('click', toggle);
+  cardEl.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  prevEl.addEventListener('click', function(){ go(idx-1); });
+  nextEl.addEventListener('click', function(){ go(idx+1); });
+  knownEl.addEventListener('click', function(){
+    var n=CARDS[idx].n;
+    if(known.has(n)){ known.delete(n); } else { known.add(n); unknown.delete(n); }
+    save(KKEY,known); save(UKEY,unknown); render();
+  });
+  unknownEl.addEventListener('click', function(){
+    var n=CARDS[idx].n;
+    if(unknown.has(n)){ unknown.delete(n); } else { unknown.add(n); known.delete(n); }
+    save(KKEY,known); save(UKEY,unknown); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

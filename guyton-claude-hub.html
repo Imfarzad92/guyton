@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Claude</title>
+<style>
+  /* ===== Hub chrome ===== */
+  :root{
+    --bg:#f2f5f5; --bar:#ffffff; --ink:#17323a; --muted:#5c7378;
+    --line:#d3dede; --accent:#0d5e5a; --accent-ink:#ffffff; --chip:#e7efee;
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1719; --bar:#172326; --ink:#e6efee; --muted:#9db4b6;
+      --line:#2b3e42; --accent:#2ea89f; --accent-ink:#081314; --chip:#21343a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;}
+  button{font:inherit;min-height:2.5rem;cursor:pointer}
+  .hub-head{position:sticky;top:0;z-index:20;background:var(--bar);
+    border-bottom:1px solid var(--line);padding:8px 12px}
+  .hub-title{display:flex;align-items:center;gap:8px;max-width:900px;
+    margin:0 auto 8px;font-size:1.05rem;font-weight:700}
+  .hub-title img{width:22px;height:22px;display:block}
+  .hub-tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:900px;margin:0 auto}
+  .hub-tab{flex:1 1 0;min-width:100px;padding:8px 10px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1rem}
+  .hub-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .chapter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    max-width:900px;margin:0 auto;padding:10px 12px 2px}
+  .chapter-bar .lbl{color:var(--muted);font-size:.95rem}
+  .chip{padding:6px 14px;border-radius:999px;border:1px solid var(--accent);
+    background:var(--chip);color:var(--ink);font-size:.95rem;min-height:2.25rem}
+  .chip[aria-current="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .empty{max-width:560px;margin:56px auto;padding:0 20px;text-align:center;
+    color:var(--muted);line-height:2.1;font-size:1.05rem}
+  .empty .big{font-size:1.25rem;color:var(--ink);font-weight:700;margin-bottom:4px}
+  .exam-wrap{max-width:900px;margin:0 auto;padding:10px 12px 24px}
+  .exam-frame{display:block;width:100%;height:calc(100dvh - 195px);min-height:560px;border:1px solid var(--line);border-radius:14px;background:transparent}
+  /* ===== Challenging questions tab (mirrors the ChatGPT space tab) ===== */
+  .chall-wrap{max-width:900px;margin:0 auto;padding:14px 12px 28px}
+  .chall-h{font-size:1.3rem;margin:6px 0 6px}
+  .chall-intro{color:var(--muted);line-height:2;margin:0 0 14px}
+  .chall-count{font-weight:800;color:#b3304f}
+  .chall-group{font-size:1.05rem;margin:18px 0 10px;color:var(--accent)}
+  .chall-empty{color:var(--muted);text-align:center;line-height:2.1;padding:28px 10px}
+  .cq-card{background:var(--bar);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+  .cq-status{margin:0 0 10px;padding:7px 12px;border-radius:10px;font-size:.92rem;font-weight:800}
+  .cq-status.ok{background:#dff3ea;color:#177a55}
+  .cq-status.bad{background:#fbe3e9;color:#b3304f}
+  .cq-status.na{background:var(--chip);color:var(--muted)}
+  .cq-stem{font-weight:700;margin:0 0 4px;line-height:1.9}
+  .cq-meta{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+  .cq-opts{display:grid;gap:8px;margin:8px 0}
+  .cq-opt{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem;background:var(--bg);line-height:1.8}
+  .cq-opt .lab{font-weight:800;color:var(--accent);margin-left:6px}
+  .cq-opt.is-correct{background:#dff3ea;border-color:#177a55}
+  .cq-opt.is-wrong{background:#fbe3e9;border-color:#b3304f;color:#b3304f}
+  .opt-tag{font-size:.82rem;font-weight:800;margin-inline-start:8px;white-space:nowrap}
+  .cq-note{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.95rem;line-height:1.9;margin:10px 0 0}
+  .cq-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+  .cq-actions button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700;min-height:2.25rem}
+  @media (prefers-color-scheme: dark){
+    .chall-count{color:#f08aa3}
+    .cq-status.ok{background:#12382c;color:#5fd3a1}
+    .cq-status.bad{background:#3a1c26;color:#f08aa3}
+    .cq-opt.is-correct{background:#12382c;border-color:#5fd3a1}
+    .cq-opt.is-wrong{background:#3a1c26;border-color:#f08aa3;color:#f08aa3}
+  }
+  @media print{.hub-head,.chapter-bar{display:none}}
+</style>
+<style>
+  /* ===== Chapter 30 summary — Claude's own styles, scoped to .claude-doc so
+     the document keeps its exact look inside the hub ===== */
+  @page{size:A4;margin:13mm 14mm}
+  .claude-doc{background:#e9eeee;margin:0;font-family:"B Nazanin","BNazanin","Nazanin","Vazirmatn",Tahoma,serif;font-size:13.5pt;line-height:1.75;color:#14262a}
+  .claude-doc e{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .claude-doc .page{background:#fff;max-width:210mm;margin:14px auto;padding:13mm 14mm;box-sizing:border-box;page-break-after:always;break-after:page;box-shadow:0 1px 6px #0002}
+  .claude-doc .page:last-child{page-break-after:auto}
+  .claude-doc h1{font-size:25pt;margin:0 0 4px;color:#0d5e5a}
+  .claude-doc h2{font-size:17pt;margin:0 0 8px;padding-bottom:3px;border-bottom:2.5px solid #0d5e5a;color:#0d5e5a}
+  .claude-doc h3{font-size:14.5pt;margin:12px 0 4px;color:#0d4a52}
+  .claude-doc p{margin:4px 0 6px;text-align:justify}
+  .claude-doc ul{margin:3px 0 6px;padding-right:20px}
+  .claude-doc li{margin:1px 0}
+  .claude-doc table{width:100%;border-collapse:collapse;margin:6px 0 9px;font-size:12.5pt}
+  .claude-doc th,.claude-doc td{border:1px solid #9bb5b3;padding:2px 6px;vertical-align:top;text-align:right}
+  .claude-doc th{background:#d9ecea}
+  .claude-doc .ch{background:#f1f7f6;border-right:4px solid #0d5e5a;padding:4px 10px;margin:6px 0 8px;line-height:1.7}
+  .claude-doc .k,.claude-doc .w,.claude-doc .x{padding:4px 10px;margin:7px 0;border-radius:5px;font-size:13pt}
+  .claude-doc .k{background:#fff6d6;border:1px solid #e3c964}
+  .claude-doc .w{background:#fde4e4;border:1px solid #e09a9a}
+  .claude-doc .x{background:#e3f0ff;border:1px solid #9cbfe8}
+  .claude-doc .sub{color:#4d6a6d;margin:0 0 10px}
+  .claude-doc .sum{background:#eef7ef;border:1.5px solid #7fb98b;border-radius:6px;padding:4px 12px;margin-top:8px}
+  .claude-doc .sum h3{margin-top:4px;color:#1d6a35}
+  @media print{.claude-doc{background:#fff}.claude-doc .page{box-shadow:none;margin:0;max-width:none;padding:0}}
+</style>
+</head>
+<body>
+
+<header class="hub-head">
+  <div class="hub-title"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjI0OCIgdmlld0JveD0iMCAwIDI0OCAyNDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01Mi40Mjg1IDE2Mi44NzNMOTguNzg0NCAxMzYuODc5TDk5LjU0ODUgMTM0LjYwMkw5OC43ODQ0IDEzMy4zMzRIOTYuNDkyMUw4OC43MjM3IDEzMi44NjJMNjIuMjM0NiAxMzIuMTUzTDM5LjMxMTMgMTMxLjIwN0wxNy4wMjQ5IDEzMC4wMjZMMTEuNDIxNCAxMjguODQ0TDYuMiAxMjEuODczTDYuNzA5NCAxMTguNDQ3TDExLjQyMTQgMTE1LjI1N0wxOC4xNzEgMTE1Ljg0N0wzMy4wNzExIDExNi45MTFMNTUuNDg1IDExOC40NDdMNzEuNjU4NiAxMTkuMzkyTDk1LjcyOCAxMjEuODczSDk5LjU0ODVMMTAwLjA1OCAxMjAuMzM3TDk4Ljc4NDQgMTE5LjM5Mkw5Ny43NjU2IDExOC40NDdMNzQuNTg3NyAxMDIuNzMyTDQ5LjQ5OTUgODYuMTkwNUwzNi4zODIzIDc2LjYyTDI5LjM3NzkgNzEuNzc1N0wyNS44MTIxIDY3LjI4NThMMjQuMjgzOSA1Ny4zNjA4TDMwLjY1MTUgNTAuMjcxNkwzOS4zMTEzIDUwLjg2MjNMNDEuNDc2MyA1MS40NTMxTDUwLjI2MzYgNTguMTg3OUw2OC45ODQyIDcyLjcyMDlMOTMuNDM1NyA5MC42ODA0TDk3LjAwMTUgOTMuNjM0M0w5OC40Mzc0IDkyLjY2NTJMOTguNjU3MSA5MS45ODAxTDk3LjAwMTUgODkuMjYyNUw4My43NTcgNjUuMjc3Mkw2OS42MjEgNDAuODE5Mkw2My4yNTM0IDMwLjY1NzlMNjEuNTk3OCAyNC42MzJDNjAuOTU2NSAyMi4xMDMyIDYwLjU3OSAyMC4wMTExIDYwLjU3OSAxNy40MjQ2TDY3LjgzODEgNy40OTk2NUw3MS45MTMzIDYuMTk5OTVMODEuNzE5MyA3LjQ5OTY1TDg1Ljc5NDYgMTEuMDQ0M0w5MS45MDc0IDI0Ljk4NjVMMTAxLjcxNCA0Ni44NDUxTDExNi45OTYgNzYuNjJMMTIxLjQ1MyA4NS40ODE2TDEyMy44NzMgOTMuNjM0M0wxMjQuNzY0IDk2LjExNTVIMTI2LjI5MlY5NC42OTc2TDEyNy41NjYgNzcuOTE5N0wxMjkuODU4IDU3LjM2MDhMMTMyLjE1IDMwLjg5NDJMMTMyLjkxNSAyMy40NTA1TDEzNi42MDggMTQuNDcwOEwxNDMuOTk0IDkuNjI2NDNMMTQ5LjcyNSAxMi4zNDRMMTU0LjQzNyAxOS4wNzg4TDE1My44IDIzLjQ1MDVMMTUwLjk5OCA0MS42NDYzTDE0NS41MjIgNzAuMTIxNUwxNDEuOTU3IDg5LjI2MjVIMTQzLjk5NEwxNDYuNDE0IDg2Ljc4MTNMMTU2LjA5MyA3NC4wMjA2TDE3Mi4yNjYgNTMuNjk4TDE3OS4zOTggNDUuNjYzNUwxODcuODAzIDM2LjgwMkwxOTMuMTUyIDMyLjU0ODRIMjAzLjM0TDIxMC43MjYgNDMuNjU0OUwyMDcuNDE1IDU1LjExNTlMMTk2Ljk3MiA2OC4zNDkyTDE4OC4zMTIgNzkuNTczOUwxNzUuODk2IDk2LjIwOTVMMTY4LjE5MSAxMDkuNTg1TDE2OC44ODIgMTEwLjY4OUwxNzAuNzM4IDExMC41M0wxOTguNzU1IDEwNC41MDRMMjEzLjkxIDEwMS43ODdMMjMxLjk5NCA5OC43MTQ5TDI0MC4xNDQgMTAyLjQ5NkwyNDEuMDM2IDEwNi4zOTVMMjM3Ljg1MiAxMTQuMzExTDIxOC40OTUgMTE5LjAzN0wxOTUuODI2IDEyMy42NDVMMTYyLjA3IDEzMS41OTJMMTYxLjY5NiAxMzEuODkzTDE2Mi4xMzcgMTMyLjU0N0wxNzcuMzYgMTMzLjkyNUwxODMuODU1IDEzNC4yNzlIMTk5Ljc3NEwyMjkuNDQ3IDEzNi41MjRMMjM3LjIxNSAxNDEuNjA1TDI0MS44IDE0Ny44NjdMMjQxLjAzNiAxNTIuNzExTDIyOS4wNjUgMTU4LjczN0wyMTMuMDE5IDE1NC45NTZMMTc1LjQ1IDE0NS45NzdMMTYyLjU4NyAxNDIuNzg3SDE2MC44MDVWMTQzLjg1TDE3MS41MDIgMTU0LjM2NkwxOTEuMjQyIDE3Mi4wODlMMjE1LjgyIDE5NS4wMTFMMjE3LjA5NCAyMDAuNjgyTDIxMy45MSAyMDUuMTcyTDIxMC41OTkgMjA0LjY5OUwxODguOTQ5IDE4OC4zOTRMMTgwLjU0NCAxODEuMDY5TDE2MS42OTYgMTY1LjExOEgxNjAuNDIyVjE2Ni43NzJMMTY0Ljc1MiAxNzMuMTUyTDE4Ny44MDMgMjA3Ljc3MUwxODguOTQ5IDIxOC40MDVMMTg3LjI5NCAyMjEuODMyTDE4MS4zMDggMjIzLjk1OUwxNzQuODEzIDIyMi43NzdMMTYxLjE4NyAyMDMuNzU0TDE0Ny4zMDUgMTgyLjQ4NkwxMzYuMDk4IDE2My4zNDVMMTM0Ljc0NSAxNjQuMkwxMjguMDc1IDIzNS40MkwxMjUuMDE5IDIzOS4wODJMMTE3Ljg4NyAyNDEuOEwxMTEuOTAyIDIzNy4zMUwxMDguNzE4IDIyOS45ODRMMTExLjkwMiAyMTUuNDUyTDExNS43MjIgMTk2LjU0N0wxMTguNzc5IDE4MS41NDFMMTIxLjU4IDE2Mi44NzNMMTIzLjI5MSAxNTYuNjM2TDEyMy4xNCAxNTYuMjE5TDEyMS43NzMgMTU2LjQ0OUwxMDcuNjk5IDE3NS43NTJMODYuMzA0IDIwNC42OTlMNjkuMzY2MyAyMjIuNzc3TDY1LjI5MSAyMjQuNDMxTDU4LjI4NjcgMjIwLjc2OEw1OC45MjM1IDIxNC4yN0w2Mi44NzEzIDIwOC40OEw4Ni4zMDQgMTc4LjcwNUwxMDAuNDQgMTYwLjE1NUwxMDkuNTUxIDE0OS41MDdMMTA5LjQ2MiAxNDcuOTY3TDEwOC45NTkgMTQ3LjkyNEw0Ni42OTc3IDE4OC41MTJMMzUuNjE4MiAxODkuOTNMMzAuNzc4OCAxODUuNDRMMzEuNDE1NiAxNzguMTE1TDMzLjcwNzkgMTc1Ljc1Mkw1Mi40Mjg1IDE2Mi44NzNaIiBmaWxsPSIjRDk3NzU3Ii8+Cjwvc3ZnPgo=" alt="لوگوی رسمی Claude" width="22" height="22"><span dir="ltr">Claude</span></div>
+  <nav class="hub-tabs" role="tablist" aria-label="بخش‌های هاب Claude">
+    <button class="hub-tab" role="tab" id="tab-summaries" aria-controls="panel-summaries" aria-selected="true">خلاصه‌ها</button>
+    <button class="hub-tab" role="tab" id="tab-flashcards" aria-controls="panel-flashcards" aria-selected="false">فلش‌کارت‌ها</button>
+    <button class="hub-tab" role="tab" id="tab-exams" aria-controls="panel-exams" aria-selected="false">آزمون‌ها</button>
+    <button class="hub-tab" role="tab" id="tab-challenging" aria-controls="panel-challenging" aria-selected="false">سوالات چالشی</button>
+  </nav>
+</header>
+
+<main>
+<section id="panel-summaries" role="tabpanel" aria-labelledby="tab-summaries">
+  <div class="chapter-bar">
+    <span class="lbl">خلاصه‌های جامع:</span>
+    <button class="chip sum-chip" data-sum="ch30" aria-current="true">فصل ۳۰ گایتون</button>
+    <button class="chip sum-chip" data-sum="ch31" aria-current="false">فصل ۳۱ گایتون</button>
+  </div>
+
+  <div id="sum-ch30">
+  <div class="claude-doc">
+
+<!-- ۱ -->
+<div class="page">
+<h1>خلاصه‌ی جامع فصل ۳۰ گایتون و هال</h1>
+<p class="sub">تنظیم کلیوی پتاسیم، کلسیم، فسفات و منیزیم؛ یکپارچگی مکانیسم‌های کلیوی در کنترل حجم خون و حجم مایع خارج سلولی (ECF)، ویرایش ۱۴</p>
+
+<h2>نقشه‌ی کلی فصل</h2>
+<table>
+<tr><th>بخش</th><th>موضوع</th><th>پیام اصلی</th></tr>
+<tr><td>۱</td><td>پتاسیم (توزیع داخلی و دفع کلیوی)</td><td>دفع K⁺ را عمدتاً <b>ترشح</b> در توبول دیستال انتهایی و مجرای جمع‌کننده تعیین می‌کند</td></tr>
+<tr><td>۲</td><td>کلسیم</td><td>کلیه فقط فیلتر و بازجذب می‌کند (ترشح ندارد)؛ تنظیم اصلی با PTH</td></tr>
+<tr><td>۳</td><td>فسفات</td><td>مکانیسم <b>سرریز</b> (آستانه‌ی بازجذب)</td></tr>
+<tr><td>۴</td><td>منیزیم</td><td>محل اصلی بازجذب: قوس هنله</td></tr>
+<tr><td>۵</td><td>تعادل Na⁺ و حجم ECF</td><td>ناتریورز فشاری + سمپاتیک، آنژیوتانسین II، آلدوسترون، ADH، ANP</td></tr>
+<tr><td>۶</td><td>اختلالات حجم</td><td>نارسایی قلب، ظرفیت عروقی، نفروتیک، سیروز</td></tr>
+</table>
+
+<h3>اصل مشترک تمام این یون‌ها</h3>
+<div class="ch">دفع کلیوی = فیلتراسیون − بازجذب + ترشح<br>در تعادل پایدار، دفع باید تقریباً برابر دریافت باشد. اگر دریافت بیشتر شود، مقدار ماده در بدن بالا می‌رود؛ اگر کمتر شود، پایین می‌آید.</div>
+
+<table>
+<tr><th>یون</th><th>فیلتر می‌شود؟</th><th>ترشح؟</th><th>محل اصلی تنظیم</th></tr>
+<tr><td>K⁺</td><td>آزادانه (≈ ۷۵۶ mEq/day)</td><td>بله (سلول اصلی)</td><td>توبول دیستال انتهایی و جمع‌کننده‌ی قشری</td></tr>
+<tr><td>Ca²⁺</td><td>فقط شکل‌های غیرپروتئینی (≈ ۶۰٪)</td><td>خیر</td><td>قوس هنله و توبول دیستال (PTH)</td></tr>
+<tr><td>فسفات</td><td>آزادانه</td><td>خیر</td><td>پروگزیمال (آستانه‌ی بازجذب)</td></tr>
+<tr><td>Mg²⁺</td><td>بخش آزاد</td><td>خیر</td><td>قوس هنله (≈ ۶۵٪)</td></tr>
+</table>
+
+<div class="k">⭐ فصل ۳۰ همه‌ی مباحث را به یک پرسش پیوند می‌دهد: چطور کلیه <b>دفع را با دریافت</b> هماهنگ می‌کند و در عین حال غلظت‌ها و حجم‌های بدن را تقریباً ثابت نگه می‌دارد؟</div>
+
+<h3>یادآوری ضروری از فصل‌های قبل</h3>
+<ul>
+<li>GFR ≈ ۱۸۰ لیتر در روز؛ بازجذب ≈ ۱۷۸٫۵؛ ادرار ≈ ۱٫۵ لیتر در روز.</li>
+<li>پمپ <e>Na⁺-K⁺ ATPase</e> قاعده‌ای-جانبی منبع اصلی انرژی بازجذب و ترشح است (فصل ۲۸).</li>
+<li>آلدوسترون بر سلول‌های اصلی اثر می‌گذارد: بازجذب Na⁺ و ترشح K⁺ (و H⁺ از سلول‌های نوع A).</li>
+</ul>
+</div>
+
+<!-- ۲ -->
+<div class="page">
+<h2>۱. پتاسیم: توزیع داخلی</h2>
+<h3>چرا مهم است؟</h3>
+<ul>
+<li>K⁺ در ECF حدود <b>۴٫۲ mEq/L</b> (±۰٫۳)؛ بیش از <b>۹۸٪</b> کل پتاسیم بدن داخل سلول است (≈ ۳۹۲۰ در برابر ≈ ۵۹ mEq در ECF برای ۷۰ کیلوگرم).</li>
+<li>افزایش فقط ۳ تا ۴ mEq/L می‌تواند آریتمی دهد و بیشتر از آن توقف قلب یا فیبریلاسیون.</li>
+<li>مثال: جذب ۴۰ mEq پتاسیم (وعده‌ی غنی از میوه و سبزی) در ECF ۱۴ لیتری، اگر همه در ECF بماند، K⁺ را ≈ ۲٫۹ mEq/L بالا می‌برد (تقریباً ≈ ۷٫۱).</li>
+</ul>
+<div class="ch">پتاسیم وارد ECF می‌شود<br>↓ (دقیقه‌ها) توزیع مجدد به داخل سلول: خط دفاع اول<br>↓ (ساعت‌ها) دفع کلیوی: خط دفاع دوم (مدفوع فقط ≈ ۵ تا ۱۰٪)</div>
+
+<h3>عوامل جابه‌جایی K⁺ بین ICF و ECF (جدول ۳۰-۱)</h3>
+<table>
+<tr><th>K⁺ به داخل سلول (↓ K⁺ ECF)</th><th>K⁺ به بیرون سلول (↑ K⁺ ECF)</th></tr>
+<tr><td>انسولین</td><td>کمبود انسولین (دیابت)</td></tr>
+<tr><td>آلدوسترون</td><td>کمبود آلدوسترون (آدیسون)</td></tr>
+<tr><td>تحریک β-آدرنرژیک</td><td>مهار β-آدرنرژیک</td></tr>
+<tr><td>آلکالوز</td><td>اسیدوز متابولیک</td></tr>
+<tr><td>—</td><td>لیز سلولی، ورزش شدید، ↑ اسمولاریته‌ی ECF</td></tr>
+</table>
+
+<h3>مکانیسم‌ها</h3>
+<ul>
+<li><b>انسولین:</b> فعالیت <e>Na⁺-K⁺ ATPase</e> را (به‌ویژه در عضله‌ی اسکلتی) زیاد می‌کند. در دیابت کمبود انسولین، افزایش K⁺ بعد از غذا بسیار بیشتر از طبیعی است؛ تزریق انسولین هیپرکالمی را اصلاح می‌کند.</li>
+<li><b>آلدوسترون:</b> مصرف K⁺ ترشح آلدوسترون را زیاد می‌کند و آلدوسترون جذب سلولی K⁺ را. کان ← تقریباً همیشه هیپوکالمی؛ آدیسون ← هیپرکالمی.</li>
+<li><b>اسیدوز:</b> K⁺ ECF را بالا می‌برد (قسمتی با کاهش فعالیت پمپ).</li>
+<li><b>↑ اسمولاریته:</b> آب از سلول خارج می‌شود ← غلظت K⁺ داخل سلول بالا می‌رود ← K⁺ به بیرون منتشر می‌شود.</li>
+<li><b>ورزش:</b> K⁺ از عضله آزاد می‌شود؛ معمولاً خفیف، ولی با β-بلاکر یا کمبود انسولین ممکن است مهم شود.</li>
+</ul>
+<div class="w">⚠️ این‌ها <b>جابه‌جایی</b> هستند و مقدار کل K⁺ بدن را عوض نمی‌کنند؛ تنظیم مقدار کل با کلیه است.</div>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>K⁺ ECF ≈ ۴٫۲ mEq/L؛ ≈ ۹۸٪ داخل سلول؛ افزایش ≥ ۳ تا ۴ mEq/L ← آریتمی.</li>
+<li>داخل: انسولین، آلدوسترون، β، آلکالوز. بیرون: کمبود آنها، β-بلاکر، اسیدوز، لیز سلولی، ورزش، ↑ اسمولاریته.</li>
+</ul></div>
+</div>
+
+<!-- ۳ -->
+<div class="page">
+<h2>۲. پتاسیم: دفع کلیوی و سلول‌های توبولی</h2>
+<h3>بیلان کلیوی</h3>
+<ul>
+<li>فیلتراسیون ≈ <b>۷۵۶ mEq/day</b> (۱۸۰ L × ۴٫۲).</li>
+<li>پروگزیمال ≈ <b>۶۵٪</b> فیلتر شده را بازجذب می‌کند؛ قوس هنله (ضخیم صعودی، با NKCC2) ≈ <b>۲۵ تا ۳۰٪</b>؛ این دو سهم نسبتاً ثابت‌اند.</li>
+<li>تنظیم روزانه در <b>توبول دیستال انتهایی و جمع‌کننده‌ی قشری</b> انجام می‌شود، جایی که K⁺ هم بازجذب و هم ترشح می‌شود.</li>
+<li>دریافت ≈ ۱۰۰ mEq/day؛ دفع کلیوی ≈ ۹۲ (مدفوع ≈ ۸)؛ حدود ۶۰ mEq/day ترشح می‌شود.</li>
+<li>دریافت کم: ترشح کم + بازجذب سلول‌های بینابینی؛ دفع می‌تواند به کمتر از ۱٪ فیلترا (&lt; ۱۰ mEq/day) برسد. دریافت خیلی زیاد: دفع می‌تواند از مقدار فیلتر شده هم بیشتر شود.</li>
+</ul>
+
+<h3>سلول اصلی (principal): ترشح K⁺</h3>
+<div class="ch">۱) پمپ <e>Na⁺-K⁺ ATPase</e> قاعده‌ای-جانبی: K⁺ را به داخل سلول می‌برد (و Na⁺ را به بینابین)<br>↓<br>۲) K⁺ داخل سلول بالا می‌رود ← انتشار غیرفعال به لومن از کانال‌های <e>ROMK</e> و <e>BK</e></div>
+<p>سه تعیین‌کننده‌ی ترشح: فعالیت پمپ، شیب الکتروشیمیایی، نفوذپذیری غشای لومنی به K⁺ (تعداد کانال‌ها در دریافت بالای K⁺ زیاد می‌شود).</p>
+
+<h3>سلول‌های بینابینی (intercalated)</h3>
+<table>
+<tr><th></th><th>نوع A</th><th>نوع B</th></tr>
+<tr><td>وظیفه</td><td>در کمبود شدید K⁺: <b>بازجذب K⁺</b> و <b>ترشح H⁺</b></td><td>در مازاد K⁺: <b>ترشح K⁺</b> (عکس نوع A)</td></tr>
+<tr><td>پمپ</td><td><e>H⁺-K⁺ ATPase</e> لومنی</td><td><e>H⁺-K⁺ ATPase</e> قاعده‌ای</td></tr>
+<tr><td>اثر بالینی</td><td>کمبود K⁺ ← پمپ بیشتر ← ↑ ترشح H⁺ ← <b>آلکالوز</b></td><td>—</td></tr>
+</table>
+<div class="k">⭐ در شرایط عادی بازجذب K⁺ توسط سلول‌های نوع A نقش کوچکی دارد؛ در کمبود شدید K⁺ مهم می‌شود.</div>
+<div class="x">🔗 ارتباط با مطالب قبلی: <b>سندرم کان</b> = ترشح زیاد K⁺ و H⁺ ← هیپوکالمی + آلکالوز؛ هیپوکالمی خودش پمپ را زیاد می‌کند و آلکالوز K⁺ را به سلول می‌برد؛ سه مکانیسم همدیگر را تقویت می‌کنند.</div>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>فیلتر ≈ ۷۵۶؛ پروگزیمال ≈ ۶۵٪؛ قوس ≈ ۲۵ تا ۳۰٪؛ تنظیم روزانه در دیستال انتهایی و جمع‌کننده.</li>
+<li>سلول اصلی: پمپ قاعده‌ای + کانال‌های ROMK و BK. نوع A: بازجذب K⁺ با ترشح H⁺. نوع B: ترشح K⁺.</li>
+<li>دریافت کم: دفع &lt; ۱٪ فیلترا (&lt; ۱۰ mEq/day).</li>
+</ul></div>
+</div>
+
+<!-- ۴ -->
+<div class="page">
+<h2>۳. عوامل تنظیم‌کننده‌ی ترشح پتاسیم</h2>
+<table>
+<tr><th>↑ ترشح K⁺</th><th>↓ ترشح K⁺</th></tr>
+<tr><td>↑ K⁺ ECF (به‌ویژه بالای ≈ ۴٫۱ mEq/L)</td><td>↑ H⁺ (اسیدوز حاد)</td></tr>
+<tr><td>↑ آلدوسترون</td><td></td></tr>
+<tr><td>↑ سرعت جریان توبولی</td><td></td></tr>
+</table>
+
+<h3>الف) ↑ K⁺ ECF (چهار مکانیسم)</h3>
+<ul>
+<li>تحریک پمپ <e>Na⁺-K⁺ ATPase</e> ← ↑ K⁺ داخل سلول.</li>
+<li>افزایش شیب K⁺ از بینابین به سلول ← کاهش نشت برگشتی از غشای قاعده‌ای.</li>
+<li>↑ ساخت و انتقال کانال‌های K⁺ به غشای لومنی.</li>
+<li>تحریک ترشح آلدوسترون.</li>
+</ul>
+
+<h3>ب) آلدوسترون: فیدبک قدرتمند</h3>
+<div class="ch">↑ K⁺ پلاسما (حدود ۳ mEq/L) ← آلدوسترون از ≈ ۰ تا ≈ ۶۰ ng/100 mL (حدود ۱۰ برابر طبیعی)<br>↓<br>آلدوسترون: پمپ Na⁺-K⁺ و تعداد کانال‌های K⁺ ↑ ← ترشح K⁺ ↑ ← K⁺ ECF ↓ (فیدبک منفی)</div>
+<p><b>اهمیت کمّی:</b> افزایش تقریباً ۷ برابری دریافت K⁺ در حالت طبیعی K⁺ پلاسما را فقط از ۴٫۲ به ۴٫۳ می‌برد؛ ولی با مهار فیدبک آلدوسترون از ۳٫۸ تا حدود ۴٫۷ mEq/L بالا می‌رود. آدیسون و آلدوسترونیسم اولیه هم کنترل K⁺ را مختل می‌کنند.</p>
+
+<h3>ج) ↑ جریان توبولی</h3>
+<p>حجم‌افزایی ECF، دریافت زیاد Na⁺ و برخی دیورتیک‌ها ترشح K⁺ را زیاد می‌کنند: K⁺ ترشح‌شده شسته می‌شود (غلظت لومن بالا نمی‌رود) و کانال‌های BK فعال می‌شوند.</p>
+<div class="k">⭐ تعادل جالب: دریافت زیاد Na⁺ ← آلدوسترون ↓ (ترشح K⁺ ↓) ولی جریان دیستال ↑ (ترشح K⁺ ↑) ← اثر خنثی، پس دفع K⁺ تقریباً ثابت می‌ماند. دریافت کم Na⁺ عکس آن.</div>
+
+<h3>د) اسیدوز</h3>
+<ul>
+<li><b>حاد:</b> فعالیت پمپ ↓ (و شاید کانال‌ها ↓) ← ترشح K⁺ ↓.</li>
+<li><b>مزمن (چند روز):</b> ↓ بازجذب NaCl و آب در پروگزیمال ← ↑ جریان دیستال ← ترشح K⁺ ↑ ← <b>اتلاف K⁺</b>. پس اسیدوز حاد دفع K⁺ را کم و مزمن زیاد می‌کند.</li>
+</ul>
+
+<h3>تغذیه: پتاسیم زیاد و سدیم کم</h3>
+<p>در جوامع غیرصنعتی (مثل یانومامو) Na⁺ ≈ ۱۰ تا ۲۰ و K⁺ تا ≈ ۲۰۰ mmol/day است و فشار خون با سن بالا نمی‌رود؛ در کشورهای صنعتی K⁺ ≈ ۳۰ تا ۷۰ و Na⁺ ≈ ۱۴۰ تا ۱۸۰ mmol/day است. توصیه: Na⁺ ≈ ۶۵ تا ۱۰۰ و K⁺ ≈ ۱۲۰ mmol/day.</p>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>محرک‌های ترشح K⁺: ↑ K⁺ ECF، ↑ آلدوسترون، ↑ جریان. مهارکننده: اسیدوز حاد.</li>
+<li>فیدبک K⁺ ← آلدوسترون ← دفع K⁺ بسیار دقیق است (۴٫۲ ← ۴٫۳ با ۷ برابر دریافت).</li>
+<li>اسیدوز مزمن ← اتلاف K⁺.</li>
+</ul></div>
+</div>
+
+<!-- ۵ -->
+<div class="page">
+<h2>۴. کلسیم: غلظت ECF و تنظیم کلی</h2>
+<ul>
+<li>کلسیم یونیزه‌ی ECF ≈ <b>۲٫۴ mEq/L</b> (فقط چند درصد نوسان).</li>
+<li><b>هیپوکلسمی:</b> ↑ تحریک‌پذیری عصب و عضله ← <b>تتانی</b>؛ <b>هیپرکلسمی:</b> ↓ تحریک‌پذیری، ممکن است آریتمی.</li>
+</ul>
+<h3>شکل‌های کلسیم پلاسما (کل ≈ ۵ mEq/L)</h3>
+<table>
+<tr><th>شکل</th><th>سهم</th><th>نکته</th></tr>
+<tr><td>یونیزه</td><td>≈ ۵۰٪</td><td>فعال زیستی</td></tr>
+<tr><td>متصل به پروتئین</td><td>≈ ۴۰٪</td><td>فیلتر نمی‌شود</td></tr>
+<tr><td>کمپلکس با فسفات و سیترات</td><td>≈ ۱۰٪</td><td>غیریونیزه</td></tr>
+</table>
+<div class="w">⚠️ اسیدوز ← اتصال به پروتئین ↓ ← کلسیم یونیزه ↑؛ آلکالوز ← اتصال ↑ ← کلسیم یونیزه ↓ ← بیماران آلکالوتیک مستعد تتانی هیپوکلسمیک‌اند (حتی با کلسیم کل طبیعی).</div>
+
+<h3>تعادل و توزیع</h3>
+<ul>
+<li>دریافت ≈ ۱۰۰۰ mg/day؛ دفع مدفوعی ≈ ۹۰۰ mg/day (گاهی بیشتر از دریافت، چون کلسیم به روده ترشح هم می‌شود). برخلاف Na⁺، بخش عمده در <b>مدفوع</b> است.</li>
+<li><b>۹۹٪</b> کلسیم در استخوان، ≈ ۱٪ در ICF، ≈ ۰٫۱٪ در ECF؛ استخوان مخزن بزرگی است.</li>
+</ul>
+
+<h3>تنظیم روزانه با PTH</h3>
+<div class="ch">کلسیم ECF ↓<br>↓<br>فعالیت گیرنده‌های حس‌گر کلسیم (CSR) در پاراتیروئید ↓<br>↓<br>ترشح PTH ↑ ← بازجذب نمک‌های استخوانی ↑ ← کلسیم به ECF ← برگشت به حد طبیعی</div>
+<p>در کلسیم بالا: CSR ↑ ← PTH ↓ ← بازجذب استخوانی تقریباً متوقف و رسوب کلسیم در استخوان.</p>
+
+<h3>سه اثر PTH در درازمدت (شکل ۳۰-۱۱)</h3>
+<ol style="margin:3px 0 6px;padding-right:20px">
+<li>تحریک بازجذب استخوانی</li>
+<li>تحریک فعال‌سازی ویتامین D ← افزایش بازجذب روده‌ای کلسیم</li>
+<li>افزایش بازجذب توبولی کلیه ← کاهش دفع کلسیم</li>
+</ol>
+<p>استخوان ذخیره‌ی بی‌پایان نیست؛ در درازمدت دریافت و دفع (روده و کلیه) باید متعادل شود.</p>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>Ca یونیزه ≈ ۲٫۴؛ ≈ ۵۰٪ یونیزه، ۴۰٪ پروتئین، ۱۰٪ کمپلکس.</li>
+<li>↓ Ca ← CSR ↓ ← PTH ↑ ← استخوان + ویتامین D + بازجذب کلیوی.</li>
+<li>اسیدوز: Ca یونیزه ↑؛ آلکالوز: ↓ ← تتانی.</li>
+</ul></div>
+</div>
+
+<!-- ۶ -->
+<div class="page">
+<h2>۵. کلسیم: کنترل دفع کلیوی</h2>
+<div class="ch">دفع کلسیم = کلسیم فیلتر شده − کلسیم بازجذب‌شده (بدون ترشح)</div>
+<ul>
+<li>≈ ۶۰٪ کلسیم پلاسما (فرم‌های غیر متصل به پروتئین) فیلتر می‌شود.</li>
+<li>≈ <b>۹۹٪</b> فیلترا بازجذب می‌شود و ≈ ۱٪ دفع. با افزایش دریافت، دفع کلیوی بیشتر می‌شود (ولی بخش عمده در مدفوع است)؛ در کمبود، بازجذب افزایش می‌یابد.</li>
+</ul>
+<table>
+<tr><th>بخش</th><th>سهم بازجذب</th><th>مکانیسم</th></tr>
+<tr><td>پروگزیمال</td><td>≈ ۶۵٪</td><td>عمدتاً <b>پاراسلولی</b> (همراه آب)؛ فقط ≈ ۲۰٪ ترانس‌سلولی</td></tr>
+<tr><td>قوس هنله (ضخیم صعودی)</td><td>≈ ۲۵ تا ۳۰٪</td><td>≈ ۵۰٪ پاراسلولی (ولتاژ مثبت لومن) و ≈ ۵۰٪ ترانس‌سلولی (تحریک با PTH)</td></tr>
+<tr><td>دیستال و جمع‌کننده</td><td>≈ ۴ تا ۹٪</td><td>تقریباً کاملاً فعال (کانال‌ها، <e>Ca²⁺-ATPase</e>، مبادله‌ی Na⁺-Ca²⁺)</td></tr>
+</table>
+<p>مسیر ترانس‌سلولی: ورود از لومن به شیب الکتروشیمیایی (انتشار) ← خروج با <e>Ca²⁺-ATPase</e> و ضدانتقال‌دهنده‌ی Na⁺-Ca²⁺ (شکل ۳۰-۱۲).</p>
+
+<h3>عوامل تنظیم‌کننده‌ی بازجذب کلسیم</h3>
+<ul>
+<li><b>PTH:</b> بازجذب در ضخیم صعودی و دیستال ↑ ← دفع ↓. ویتامین D و کلسی‌تونین هم بازجذب را زیاد می‌کنند ولی اهمیت کمّی‌شان کمتر است.</li>
+<li><b>↑ Ca ECF:</b> گیرنده‌های CSR بازجذب ضخیم صعودی را مهار می‌کنند.</li>
+<li><b>پروگزیمال:</b> موازی با Na⁺ و آب و مستقل از PTH. ↑ حجم ECF یا ↑ فشار خون ← ↓ بازجذب پروگزیمال ← ↑ دفع کلسیم.</li>
+<li><b>↑ فسفات پلاسما:</b> PTH ↑ ← بازجذب ↑ ← دفع ↓.</li>
+<li><b>آلکالوز:</b> بازجذب ↑؛ <b>اسیدوز:</b> بازجذب ↓ (عمدتاً در دیستال).</li>
+</ul>
+
+<h3>جدول ۳۰-۲: عوامل مؤثر بر دفع کلسیم</h3>
+<table>
+<tr><th>↓ دفع Ca</th><th>↑ دفع Ca</th></tr>
+<tr><td>↑ PTH</td><td>↓ PTH</td></tr>
+<tr><td>↓ حجم ECF</td><td>↑ حجم ECF</td></tr>
+<tr><td>↓ فشار خون</td><td>↑ فشار خون</td></tr>
+<tr><td>↑ فسفات پلاسما</td><td>↓ فسفات پلاسما</td></tr>
+<tr><td>آلکالوز متابولیک</td><td>اسیدوز متابولیک</td></tr>
+<tr><td>ویتامین D₃ فعال</td><td></td></tr>
+</table>
+<div class="x">🔗 الگوی بازجذب کلسیم شبیه Na⁺ است (۶۵٪ پروگزیمال، قوس، دیستال). ولتاژ +۸ mV ضخیم صعودی (درس قوس هنله) همین بازجذب پاراسلولی را ممکن می‌کند.</div>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>۹۹٪ بازجذب: پروگزیمال ۶۵٪ (پاراسلولی)، قوس ۲۵ تا ۳۰٪، دیستال ۴ تا ۹٪.</li>
+<li>PTH: ↑ بازجذب در قوس و دیستال؛ مهم‌ترین تنظیم‌کننده.</li>
+<li>↑ حجم یا فشار ← ↑ دفع Ca؛ آلکالوز ← ↓ دفع؛ اسیدوز ← ↑ دفع.</li>
+</ul></div>
+</div>
+
+<!-- ۷ -->
+<div class="page">
+<h2>۶. فسفات و منیزیم</h2>
+<h3>فسفات: مکانیسم سرریز (overflow)</h3>
+<ul>
+<li>ظرفیت بازجذب (<b>Tm</b>) ≈ <b>۰٫۱ mmol/min</b>؛ اگر فسفات فیلتر شده کمتر از آن باشد، تقریباً همه بازجذب می‌شود؛ اضافه‌اش دفع می‌شود.</li>
+<li>آستانه‌ی ریزش به ادرار: غلظت ECF ≈ <b>۰٫۸ mM/L</b> (با GFR = ۱۲۵ mL/min). معمولاً غلظت بالای ۱ mM/L است، پس همیشه مقداری فسفات دفع می‌شود.</li>
+<li>پروگزیمال ≈ ۷۵ تا ۸۰٪، دیستال ≈ ۱۰٪، ≈ ۱۰٪ دفع می‌شود.</li>
+<li>ورود با هم‌انتقال‌دهنده‌ی سدیم-فسفات؛ رژیم کم‌فسفات Tm را بالا می‌برد.</li>
+<li><b>PTH:</b> ① بازجذب استخوانی (آزاد شدن فسفات) و ② کاهش هم‌انتقال‌دهنده‌ها ← بازجذب ↓ ← <b>دفع فسفات ↑</b>.</li>
+</ul>
+<table>
+<tr><th>↓ دفع فسفات</th><th>↑ دفع فسفات</th></tr>
+<tr><td>↓ فسفات رژیم</td><td>↑ فسفات رژیم</td></tr>
+<tr><td>ویتامین D₃ فعال</td><td>PTH</td></tr>
+<tr><td>آلکالوز متابولیک</td><td>اسیدوز متابولیک</td></tr>
+<tr><td>هورمون تیروئید</td><td>هیپرتانسیون</td></tr>
+</table>
+<div class="k">⭐ PTH دو اثر هم‌جهت‌اند: Ca بالا می‌رود ولی فسفات دفع می‌شود؛ هم بازجذب کلیوی Ca ↑ و هم دفع فسفات ↑ ← جلوگیری از رسوب Ca-فسفات (استنباط من).</div>
+
+<h2 style="margin-top:12px">منیزیم</h2>
+<ul>
+<li>بیش از نیمی در استخوان، بیشتر بقیه داخل سلول، &lt; ۱٪ در ECF. پلاسما: کل ≈ ۱٫۸، یونیزه ≈ <b>۰٫۸ mEq/L</b> (بیش از نیمی متصل به پروتئین).</li>
+<li>دریافت ≈ ۲۵۰ تا ۳۰۰ mg/day؛ نصف جذب می‌شود (≈ ۱۲۵ تا ۱۵۰) و کلیه باید همان را دفع کند (≈ ۱۰ تا ۱۵٪ فیلترا).</li>
+<li>دفع در مازاد خیلی زیاد و در کمبود تقریباً صفر می‌شود (آنزیم‌های وابسته به Mg).</li>
+<li>تنظیم با بازجذب: پروگزیمال ≈ ۲۵٪، <b>قوس هنله ≈ ۶۵٪</b>، دیستال و جمع‌کننده &lt; ۵٪.</li>
+</ul>
+<table>
+<tr><th>↓ دفع Mg</th><th>↑ دفع Mg</th></tr>
+<tr><td>↓ Mg ECF، ↓ Ca ECF</td><td>↑ Mg ECF، ↑ Ca ECF</td></tr>
+<tr><td>↑ PTH، ↓ حجم ECF</td><td>↓ PTH، ↑ حجم ECF</td></tr>
+<tr><td>آلکالوز متابولیک</td><td>اسیدوز متابولیک</td></tr>
+</table>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>فسفات: Tm ≈ ۰٫۱ mmol/min؛ آستانه ≈ ۰٫۸ mM/L؛ پروگزیمال ۷۵ تا ۸۰٪؛ PTH ← دفع ↑.</li>
+<li>Mg: یونیزه ≈ ۰٫۸ mEq/L؛ قوس هنله ≈ ۶۵٪ بازجذب؛ دفع ≈ ۱۰ تا ۱۵٪ فیلترا.</li>
+</ul></div>
+</div>
+
+<!-- ۸ -->
+<div class="page">
+<h2>۷. یکپارچگی: تعادل سدیم و حجم ECF</h2>
+<ul>
+<li>حجم ECF عمدتاً با <b>تعادل ورودی و خروجی نمک و آب</b> تعیین می‌شود. تغییر NaCl ECF معمولاً حجم ECF را موازی تغییر می‌دهد، به شرط سالم بودن مکانیسم ADH-تشنگی (که اسمولاریته و Na⁺ را ثابت نگه می‌دارد).</li>
+<li>در حالت پایدار <b>دفع = دریافت</b>؛ حتی با اختلال شدید کلیه، تعادل معمولاً ظرف چند روز برقرار می‌شود.</li>
+</ul>
+<h3>هزینه‌ی تعدیل‌های سیستمیک</h3>
+<p>اگر اختلال خفیف باشد، تعدیل‌های داخل‌کلیوی کافی‌اند و تغییر سیستمیک کم است. در اختلال شدید، تعدیل‌های سیستمیک (فشار خون، هورمون‌ها، سمپاتیک) وارد می‌شوند و گران‌اند؛ مثلاً اختلال کلیه ← ↑ فشار خون ← حفظ دفع Na⁺ ولی در درازمدت آسیب به عروق و قلب.</p>
+
+<h3>دو متغیر تعیین‌کننده‌ی دفع</h3>
+<div class="ch">دفع = فیلتراسیون گلومرولی − بازجذب توبولی<br>GFR ≈ ۱۸۰ L/day؛ بازجذب ≈ ۱۷۸٫۵؛ ادرار ≈ ۱٫۵ L/day</div>
+<p>افزایش ۵٪ در GFR (به ۱۸۹) بدون جبران، ادرار را ۹ لیتر در روز زیاد می‌کند. پس GFR و بازجذب باید موازی هم تنظیم شوند.</p>
+<table>
+<tr><th>مکانیسم داخل‌کلیوی جبران‌کننده</th><th>توضیح</th></tr>
+<tr><td><b>توازن گلومرولی-توبولی</b></td><td>↑ GFR ← بازجذب بیشتر NaCl فیلتر شده</td></tr>
+<tr><td><b>فیدبک ماکولادنسا</b></td><td>↑ NaCl دیستال ← انقباض آوران ← بازگشت GFR به حد طبیعی</td></tr>
+</table>
+<div class="w">⚠️ این دو مکانیسم کامل نیستند و تغییر GFR یا بازجذب همچنان می‌تواند دفع Na⁺ و آب را قابل‌توجه عوض کند.</div>
+
+<h3>ناتریورز و دیورز فشاری</h3>
+<ul>
+<li>افزایش حاد فشار ۳۰ تا ۵۰ mmHg ← دفع Na⁺ ۲ تا ۳ برابر. این اثر <b>مستقل از سمپاتیک و هورمون‌ها</b> (AngII، ADH، آلدوسترون) است؛ در کلیه‌ی جداشده هم دیده می‌شود.</li>
+<li>مزمن: رنین ↓ (با تأخیر) ← AngII و آلدوسترون ↓ ← بازجذب ↓ ← اثر تقویت می‌شود.</li>
+<li>نقش غالب در تنظیم درازمدت فشار خون (فصل ۱۹).</li>
+</ul>
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>دفع = فیلتراسیون − بازجذب؛ جبران داخل‌کلیوی: توازن گلومرولی-توبولی و فیدبک ماکولادنسا (ناقص).</li>
+<li>ناتریورز فشاری حاد: ۳۰ تا ۵۰ mmHg ← ۲ تا ۳ برابر دفع؛ مزمن: قوی‌تر (رنین ↓).</li>
+</ul></div>
+</div>
+
+<!-- ۹ -->
+<div class="page">
+<h2>۸. فیدبک کلیه-مایعات بدن و توزیع ECF</h2>
+<h3>حلقه‌ی فیدبک (شکل ۳۰-۱۴)</h3>
+<div class="ch">دریافت مایع بیش از ادرار<br>↓ حجم خون و ECF ↑<br>↓ فشار پر شدن میانگین گردش خون (MCFP) ↑<br>↓ شیب فشاری بازگشت وریدی ↑<br>↓ برون‌ده قلبی ↑<br>↓ فشار شریانی ↑<br>↓ دیورز فشاری: دفع چندین برابر<br>↓ دفع = دریافت و جلوگیری از تجمع بیشتر</div>
+<p><b>چرا حجم خون تقریباً ثابت می‌ماند؟ سه تقویت‌کننده:</b> تغییر اندک حجم خون ← تغییر زیاد برون‌ده ← تغییر زیاد فشار ← تغییر زیاد ادرار. در کاهش دریافت، حلقه برعکس عمل می‌کند. (شکل ۳۰-۱۵: حجم خون تقریباً ثابت می‌ماند مگر دریافت از تلفات اجتناب‌ناپذیر مثل تبخیر کمتر شود.)</p>
+<ul>
+<li>در بسیاری افراد، سیستم‌های عصبی و هورمونی دفع Na⁺ را بدون افزایش قابل‌اندازه‌گیری فشار با دریافت هماهنگ می‌کنند.</li>
+<li><b>حساس به نمک:</b> با افزایش متوسط Na⁺ دریافتی، فشار خونشان بالا می‌رود. مصرف زیاد Na⁺ طی سال‌ها ممکن است حتی در غیرحساس‌ها هیپرتانسیون ایجاد کند؛ آن‌گاه ناتریورز فشاری راه حیاتی حفظ تعادل است.</li>
+<li>خونریزی: افت فشار و عوامل عصبی-هورمونی ← احتباس مایع؛ RBC و پروتئین‌ها هم بازسازی می‌شوند. اگر کمبود RBC بماند (مثلاً کمبود اریتروپویتین)، حجم پلاسما جبران می‌کند و حجم کل خون تقریباً طبیعی می‌شود.</li>
+</ul>
+
+<h3>توزیع ECF بین بینابین و خون (شکل ۳۰-۱۶)</h3>
+<table>
+<tr><th></th><th>افزایش کم ECF</th><th>افزایش زیاد ECF (&gt; ۳۰ تا ۵۰٪)</th></tr>
+<tr><td>سهم خون</td><td>≈ ۲۰ تا ۳۰٪</td><td>کم</td></tr>
+<tr><td>سهم بینابین</td><td>بقیه</td><td>تقریباً همه</td></tr>
+<tr><td>فشار بینابین (Pif)</td><td>منفی، کمپلیانس پایین</td><td>مثبت، کمپلیانس بالا</td></tr>
+</table>
+<p>Pif منفی ← مثبت شود ← بافت متراکم کمپلیانس بالا می‌شود ← ضریب اطمینان در برابر ادم از بین می‌رود.</p>
+<p><b>چهار علت تجمع بینابینی (فصل ۲۵):</b> ↑ فشار هیدروستاتیک مویرگی، ↓ فشار کلوئید اسمزی پلاسما، ↑ نفوذپذیری مویرگ، انسداد لنفاتیک.</p>
+<div class="k">⭐ بینابین «مخزن سرریز» است و می‌تواند ۱۰ تا ۳۰ لیتر مایع بگیرد. هزینه‌اش ادم است، ولی از گردش خون در برابر بار اضافی خطرناک و ادم ریه یا نارسایی قلب محافظت می‌کند.</div>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>حلقه: حجم ↑ ← MCFP ↑ ← بازگشت وریدی ↑ ← CO ↑ ← فشار ↑ ← دفع ↑.</li>
+<li>افزایش کم ECF: ≈ ۲۰ تا ۳۰٪ در خون؛ &gt; ۳۰ تا ۵۰٪: تقریباً همه به بینابین.</li>
+<li>بینابین = مخزن سرریز ۱۰ تا ۳۰ L.</li>
+</ul></div>
+</div>
+
+<!-- ۱۰ -->
+<div class="page">
+<h2>۹. عوامل عصبی و هورمونی (۱): سمپاتیک و آنژیوتانسین II</h2>
+<p>این عوامل کنار ناتریورز فشاری کار می‌کنند و کارایی آن را بالا می‌برند؛ در بسیاری موارد تعادل را بدون تغییر قابل‌توجه فشار حفظ می‌کنند.</p>
+
+<h3>سمپاتیک کلیه (رفلکس‌های گیرنده‌ی فشاری و گیرنده‌ی کششی کم‌فشار)</h3>
+<div class="ch">خونریزی ← ↓ فشار عروق ریه و نواحی کم‌فشار قفسه سینه<br>↓ فعال شدن رفلکسی سمپاتیک (و در افت فشار، گیرنده‌های فشار کاروتید و آئورت)<br>↓ ① انقباض آرتریول‌ها (و ↓ GFR در تحریک شدید)  ② ↑ بازجذب نمک و آب  ③ ↑ رنین ← AngII و آلدوسترون</div>
+<ul>
+<li>این رفلکس‌ها در بازگردانی سریع حجم خون در شرایط حاد (مثل خونریزی) مهم‌اند؛ مهار رفلکسی سمپاتیک هم به دفع سریع مایع اضافی بعد از غذای پرنمک کمک می‌کند.</li>
+<li>تحریک زیاد و نابجای سمپاتیک ← رنین، AngII و بازجذب ↑ ← فشار ↑؛ قطع عصب‌های سمپاتیک کلیه گاهی فشار هیپرتانسیون (مخصوصاً با چاقی) را کم می‌کند.</li>
+</ul>
+
+<h3>آنژیوتانسین II (AngII)</h3>
+<ul>
+<li>از قوی‌ترین کنترل‌کننده‌های دفع Na⁺. دریافت Na⁺ ↑ ← رنین و AngII ↓ ← بازجذب ↓ ← دفع ↑. دریافت Na⁺ ↓ ← AngII ↑ ← احتباس Na⁺ و آب و مقابله با افت فشار.</li>
+<li>AngII شیب منحنی ناتریورز فشاری را تقویت می‌کند: با کارکرد طبیعی، منحنی <b>شیب‌دار</b> است و افزایش Na⁺ دریافتی با تغییر حداقل فشار دفع می‌شود.</li>
+</ul>
+<table>
+<tr><th>وضعیت</th><th>اثر ۱۰ برابر شدن Na⁺ دریافتی</th></tr>
+<tr><td>طبیعی</td><td>افزایش فشار فقط چند mmHg</td></tr>
+<tr><td>ناتوانی در سرکوب AngII (حساس به نمک)</td><td>افزایش فشار تا ≈ <b>۵۰ mmHg</b></td></tr>
+</table>
+<ul>
+<li><b>مهارکننده‌ی ACE و آنتاگونیست گیرنده‌ی AngII</b> منحنی ناتریورز فشاری را به فشارهای پایین‌تر منتقل می‌کنند ← پایه‌ی اثر کاهنده‌ی فشار این داروها.</li>
+<li>AngII زیاد معمولاً ECF را خیلی زیاد نمی‌کند چون ↑ فشار آن را جبران می‌کند. ولی در قلب ضعیف، فشار نمی‌تواند بالا برود ← احتباس شدید ← نارسایی احتقانی قلب.</li>
+</ul>
+<div class="x">🔗 ارتباط: فصل ۲۷: AngII ترجیحاً وابران را منقبض می‌کند؛ فصل ۲۸: AngII بازجذب را زیاد می‌کند؛ فصل ۱۹: رنین-آنژیوتانسین و فشار خون.</div>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>سمپاتیک: ↓ حجم ← انقباض، ↑ بازجذب، ↑ رنین؛ مهم در خونریزی.</li>
+<li>AngII: Na⁺ دریافتی ↑ ← AngII ↓؛ ↓ Na⁺ ← AngII ↑. ناتوانی در سرکوب = حساسیت به نمک (تا ≈ ۵۰ mmHg).</li>
+<li>مهار AngII منحنی ناتریورز فشاری را به چپ می‌برد.</li>
+</ul></div>
+</div>
+
+<!-- ۱۱ -->
+<div class="page">
+<h2>۱۰. عوامل عصبی و هورمونی (۲): آلدوسترون، ADH، ANP</h2>
+<h3>آلدوسترون</h3>
+<ul>
+<li>بازجذب Na⁺ (به‌ویژه در جمع‌کننده‌ها) ← آب هم بازجذب می‌شود و K⁺ ترشح؛ اثر خالص: احتباس Na⁺ و آب و ↑ دفع K⁺.</li>
+<li>مثل AngII: دریافت Na⁺ ↓ ← AngII ↑ ← آلدوسترون ↑ ← دفع Na⁺ ↓؛ دریافت Na⁺ ↑ ← آلدوسترون ↓.</li>
+</ul>
+<div class="k">⭐ <b>فرار از احتباس:</b> در ترشح مزمن زیاد آلدوسترون (کان)، بعد از ۱ تا ۳ روز احتباس، ECF ≈ ۱۰ تا ۱۵٪ زیاد و فشار بالا می‌رود؛ آنگاه کلیه «فرار می‌کند» و دفع Na⁺ را با دریافت برابر می‌کند، با وجود آلدوسترون بالا. علت: ناتریورز و دیورز فشاری.</div>
+<p>آدیسون: ↑ دفع Na⁺ و آب، ↓ حجم ECF، تمایل به فشار پایین (بدون آلدوسترون، ممکن است حجم‌کاهی شدید شود مگر با نمک و آب فراوان جبران شود).</p>
+
+<h3>ADH (آب)</h3>
+<ul>
+<li>امکان ساختن ادرار کم و غلیظ با دفع طبیعی نمک را می‌دهد (فصل ۲۹). کم‌آبی ۲۴ تا ۴۸ ساعته ← ADH زیاد ← فقط کاهش اندک ECF و فشار؛ با مسدود کردن ADH، همان کم‌آبی افت چشمگیر ECF و فشار می‌دهد. مازاد ECF ← ADH ↓ ← دفع آب.</li>
+<li><b>ADH زیاد:</b> ECF حداکثر ≈ ۵ تا ۱۰٪ و فشار &lt; ۱۰ mmHg بالا می‌رود (دیورز و ناتریورز فشاری جبران می‌کنند) ولی <b>هیپوناترمی شدید</b> (رقیق شدن Na⁺) رخ می‌دهد؛ همین در سندرم SIADH.</li>
+<li><b>کمبود ADH</b> (تخریب هسته‌های سوپرااپتیک): ادرار ۵ تا ۱۰ برابر؛ معمولاً با نوشیدن آب جبران می‌شود، ولی بدون دسترسی به آب حجم خون و فشار شدیداً کم می‌شود.</li>
+</ul>
+
+<h3>پپتید ناتریورتیک دهلیزی (ANP)</h3>
+<ul>
+<li>از عضله‌ی دهلیز آزاد می‌شود؛ محرک اصلی: <b>کشش دهلیز</b> (حجم زیاد).</li>
+<li>اثر بر کلیه: GFR کمی ↑، رنین و AngII ↓، بازجذب Na⁺ در جمع‌کننده‌ها ↓ ← دفع نمک و آب ↑.</li>
+<li>مازاد یا نبود کامل ANP تغییر بزرگ در حجم خون نمی‌دهد، چون تغییر ناچیز فشار (ناتریورز فشاری) آن را جبران می‌کند؛ مثلاً اثر انفوزیون ANP ظرف کمتر از ۲۴ ساعت با افت اندک فشار خنثی می‌شود.</li>
+</ul>
+
+<table>
+<tr><th>هورمون</th><th>اثر بر دفع</th><th>اثر مازاد بر حجم</th></tr>
+<tr><td>AngII</td><td>↓ دفع Na⁺ و آب</td><td>کم (فشار جبران می‌کند)</td></tr>
+<tr><td>آلدوسترون</td><td>↓ Na⁺ و آب، ↑ K⁺</td><td>↑ ۱۰ تا ۱۵٪ سپس فرار</td></tr>
+<tr><td>ADH</td><td>↓ دفع آب</td><td>≤ ۵ تا ۱۰٪؛ ولی هیپوناترمی</td></tr>
+<tr><td>ANP</td><td>↑ دفع Na⁺ و آب</td><td>ناچیز (فشار جبران می‌کند)</td></tr>
+</table>
+
+<div class="sum"><h3>✍️ خلاصه برای جزوه</h3>
+<ul>
+<li>آلدوسترون: Na⁺ و آب ↑، K⁺ دفع ↑؛ فرار پس از ۱ تا ۳ روز با ↑ فشار و ECF ≈ ۱۰ تا ۱۵٪.</li>
+<li>ADH: ↑ بازجذب آب؛ مازاد ← هیپوناترمی بیش از ↑ حجم.</li>
+<li>ANP: کشش دهلیز ← ↑ دفع Na⁺ و آب (رنین ↓، بازجذب جمع‌کننده ↓).</li>
+</ul></div>
+</div>
+
+<!-- ۱۲ -->
+<div class="page">
+<h2>۱۱. پاسخ یکپارچه به Na⁺ و شرایط ازدیاد حجم</h2>
+<h3>پاسخ به افزایش Na⁺ دریافتی</h3>
+<p>کلیه می‌تواند دفع را با دریافتی از <b>یک‌دهم تا ده برابر</b> طبیعی هماهنگ کند. ابتدا دفع کمی عقب است و مقدار کمی Na⁺ و ECF جمع می‌شود؛ همین افزایش کوچک چهار مکانیسم را فعال می‌کند:</p>
+<ol style="margin:3px 0 6px;padding-right:20px">
+<li><b>رفلکس گیرنده‌های کم‌فشار</b> (دهلیز راست و رگ‌های ریه) ← مهار سمپاتیک کلیه ← بازجذب ↓ (مهم در چند ساعت تا یک روز اول).</li>
+<li><b>سرکوب AngII و آلدوسترون</b> ← بازجذب ↓.</li>
+<li><b>فعال شدن سیستم‌های ناتریورتیک</b> (ANP).</li>
+<li><b>افزایش ناچیز فشار</b> (به‌ویژه در حساس‌ها) ← ناتریورز فشاری.</li>
+</ol>
+<p>اگر مصرف زیاد ماه‌ها تا سال‌ها طول بکشد، کلیه آسیب می‌بیند و برای دفع Na⁺ فشار خون بالا لازم می‌شود. با کاهش Na⁺ دریافتی تغییرات برعکس است.</p>
+
+<h3>ازدیاد حجم خون و ECF (تقریباً همیشه از اختلالات گردش خون)</h3>
+<table>
+<tr><th>وضعیت</th><th>مکانیسم</th><th>نتیجه</th></tr>
+<tr><td><b>نارسایی قلب</b></td><td>↓ برون‌ده ← ↓ فشار ← RAAS، سمپاتیک و اثر خود فشار پایین ← احتباس</td><td>حجم خون ↑ ۱۵ تا ۲۰٪؛ ECF گاهی ≥ ۲۰۰٪؛ اگر قلب خیلی ضعیف باشد ← احتقان و مرگ با ادم ریه</td></tr>
+<tr><td><b>↑ ظرفیت عروقی</b></td><td>MCFP ↓ ← CO و فشار ↓ ← احتباس تا پر شدن ظرفیت</td><td>بارداری (≈ ۱۵ تا ۲۵٪)، واریس بزرگ</td></tr>
+</table>
+<p>در نارسایی قلبی خفیف، افزایش حجم خون برون‌ده و فشار را تقریباً به حد طبیعی می‌رساند و جبران مفید است؛ در نارسایی شدید فشار بالا نمی‌رود و احتباس ادامه می‌یابد.</p>
+
+<h3>ECF زیاد با حجم خون طبیعی یا کم (نشت مایع و پروتئین به بینابین)</h3>
+<div class="ch"><b>سندرم نفروتیک:</b> نفوذپذیری گلومرول ↑ ← ۳۰ تا ۵۰ g/day پروتئین در ادرار ← پروتئین پلاسما &lt; ⅓ ← ↓↓ فشار کلوئید اسمزی ← نشت و ادم + ↓ حجم پلاسما ← RAAS و سمپاتیک ← احتباس Na⁺ و آب ← رقیق‌تر شدن پروتئین‌ها ← نشت بیشتر (چرخه‌ی معیوب)</div>
+<div class="ch"><b>سیروز کبدی:</b> ↓ سنتز پروتئین پلاسما + فیبروز ← فشار بالای مویرگ‌های پورت ← نشت به حفره‌ی صفاقی (<b>آسیت</b>) ← کلیه نمک و آب نگه می‌دارد؛ گاهی حجم پلاسما حتی ↑ (ظرفیت عروقی زیاد)</div>
+
+<div class="sum"><h3>✍️ خلاصه‌ی نهایی فصل</h3>
+<ul>
+<li>K⁺: دفع با ترشح سلول اصلی (آلدوسترون، K⁺ ECF، جریان) و فیدبک آلدوسترون؛ آلکالوز با کمبود K⁺.</li>
+<li>Ca²⁺: ≈ ۹۹٪ بازجذب؛ PTH تنظیم اصلی. فسفات: Tm ≈ ۰٫۱ mmol/min و PTH ← دفع ↑. Mg²⁺: بازجذب ≈ ۶۵٪ در قوس هنله.</li>
+<li>Na⁺ و حجم: ناتریورز فشاری + سمپاتیک، AngII، آلدوسترون، ADH، ANP؛ ازدیاد حجم در نارسایی قلب، ظرفیت عروقی، نفروتیک و سیروز.</li>
+</ul></div>
+
+<h3>🏆 مقایسه‌ی طلایی: اثر عوامل بر دفع یون‌ها</h3>
+<table>
+<tr><th></th><th>K⁺</th><th>Ca²⁺</th><th>فسفات</th><th>Mg²⁺</th></tr>
+<tr><td>PTH ↑</td><td>—</td><td>دفع ↓</td><td>دفع ↑</td><td>دفع ↓</td></tr>
+<tr><td>اسیدوز</td><td>حاد: ↓ دفع؛ مزمن: ↑</td><td>↑</td><td>↑</td><td>↑</td></tr>
+<tr><td>آلکالوز</td><td>↑ دفع</td><td>↓</td><td>↓</td><td>↓</td></tr>
+<tr><td>↑ حجم ECF</td><td>↑ (جریان)</td><td>↑</td><td>—</td><td>↑</td></tr>
+</table>
+</div>
+
+  </div><!-- /.claude-doc -->
+  </div><!-- /#sum-ch30 -->
+
+  <div class="exam-wrap" id="sum-ch31" hidden>
+    <iframe class="exam-frame" title="خلاصه‌ی جامع فصل ۳۱ گایتون: تنظیم اسید و باز" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;خلاصه‌ی جامع فصل ۳۱ گایتون: تنظیم اسید و باز&lt;/title&gt;
+&lt;style&gt;
+@page{size:A4;margin:13mm 14mm}
+html{background:#e9eeee}
+body{margin:0;font-family:&quot;B Nazanin&quot;,&quot;BNazanin&quot;,&quot;Nazanin&quot;,&quot;Vazirmatn&quot;,Tahoma,serif;font-size:13.5pt;line-height:1.75;color:#14262a}
+e{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.page{background:#fff;max-width:210mm;margin:14px auto;padding:13mm 14mm;box-sizing:border-box;page-break-after:always;break-after:page;box-shadow:0 1px 6px #0002}
+.page:last-child{page-break-after:auto}
+h1{font-size:25pt;margin:0 0 4px;color:#0d5e5a}
+h2{font-size:17pt;margin:0 0 8px;padding-bottom:3px;border-bottom:2.5px solid #0d5e5a;color:#0d5e5a}
+h3{font-size:14.5pt;margin:12px 0 4px;color:#0d4a52}
+p{margin:4px 0 6px;text-align:justify}
+ul,ol{margin:3px 0 6px;padding-right:20px}
+li{margin:1px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 9px;font-size:12.5pt}
+th,td{border:1px solid #9bb5b3;padding:2px 6px;vertical-align:top;text-align:right}
+th{background:#d9ecea}
+.ch{background:#f1f7f6;border-right:4px solid #0d5e5a;padding:4px 10px;margin:6px 0 8px;line-height:1.7}
+.k,.w,.x{padding:4px 10px;margin:7px 0;border-radius:5px;font-size:13pt}
+.k{background:#fff6d6;border:1px solid #e3c964}
+.w{background:#fde4e4;border:1px solid #e09a9a}
+.x{background:#e3f0ff;border:1px solid #9cbfe8}
+.sub{color:#4d6a6d;margin:0 0 10px}
+.sum{background:#eef7ef;border:1.5px solid #7fb98b;border-radius:6px;padding:4px 12px;margin-top:8px}
+.sum h3{margin-top:4px;color:#1d6a35}
+@media print{html{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:0}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- ۱ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h1&gt;خلاصه‌ی جامع فصل ۳۱ گایتون و هال&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;تنظیم اسید و باز (Acid–Base Regulation)، ویرایش ۱۴&lt;/p&gt;
+
+&lt;h2&gt;نقشه‌ی کلی فصل&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;بخش&lt;/th&gt;&lt;th&gt;موضوع&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۱&lt;/td&gt;&lt;td&gt;غلظت H⁺ و pH؛ اسید و باز؛ مقادیر طبیعی&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۲&lt;/td&gt;&lt;td&gt;سه خط دفاع: بافرها، ریه، کلیه&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۳&lt;/td&gt;&lt;td&gt;بافر بی‌کربنات، معادله‌ی هندرسون-هاسلبالخ، بافر فسفات و پروتئین‌ها&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۴&lt;/td&gt;&lt;td&gt;کنترل تنفسی&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۵&lt;/td&gt;&lt;td&gt;کنترل کلیوی: ترشح H⁺، بازجذب HCO₃⁻، بافرهای ادراری، HCO₃⁻ جدید&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۶&lt;/td&gt;&lt;td&gt;اسیدوز و آلکالوز: علل، جبران، درمان، تشخیص (نوموگرام و آنیون گپ)&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;۱. چرا H⁺ باید دقیق تنظیم شود؟&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;فعالیت تقریباً &lt;b&gt;همه‌ی سیستم‌های آنزیمی&lt;/b&gt; به غلظت H⁺ وابسته است؛ پس تغییر H⁺ تقریباً همه‌ی کارکردهای سلول و بدن را عوض می‌کند.&lt;/li&gt;
+&lt;li&gt;H⁺ مایع خارج سلولی (ECF) فقط حدود &lt;b&gt;۰٫۰۰۰۰۴ mEq/L&lt;/b&gt; (&lt;b&gt;۴۰ nEq/L&lt;/b&gt;) است، در حالی که Na⁺ (۱۴۲ mEq/L) حدود &lt;b&gt;۳٫۵ میلیون برابر&lt;/b&gt; بیشتر است.&lt;/li&gt;
+&lt;li&gt;نوسان طبیعی H⁺ حدود &lt;b&gt;یک میلیونیوم&lt;/b&gt; نوسان Na⁺ است. این دقت، اهمیت حیاتی آن را نشان می‌دهد.&lt;/li&gt;
+&lt;li&gt;نوسان طبیعی H⁺ فقط ≈ ۳ تا ۵ nEq/L است؛ در شرایط حدی بین &lt;b&gt;۱۰ تا ۱۶۰ nEq/L&lt;/b&gt; هنوز مرگ رخ نمی‌دهد.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;جدول ۳۱-۱: pH مایعات بدن&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;مایع&lt;/th&gt;&lt;th&gt;H⁺ (mEq/L)&lt;/th&gt;&lt;th&gt;pH&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;خون شریانی&lt;/td&gt;&lt;td&gt;۴٫۰ × ۱۰⁻⁵&lt;/td&gt;&lt;td&gt;&lt;b&gt;۷٫۴۰&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;خون وریدی و بینابین&lt;/td&gt;&lt;td&gt;۴٫۵ × ۱۰⁻⁵&lt;/td&gt;&lt;td&gt;۷٫۳۵&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;مایع داخل سلول&lt;/td&gt;&lt;td&gt;۱ × ۱۰⁻³ تا ۴ × ۱۰⁻⁵&lt;/td&gt;&lt;td&gt;۶٫۰ تا ۷٫۴&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ادرار&lt;/td&gt;&lt;td&gt;۳ × ۱۰⁻² تا ۱ × ۱۰⁻⁵&lt;/td&gt;&lt;td&gt;۴٫۵ تا ۸٫۰&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HCl معده&lt;/td&gt;&lt;td&gt;۱۶۰&lt;/td&gt;&lt;td&gt;۰٫۸&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;ch&quot;&gt;pH = −log [H⁺]  ← رابطه‌ی &lt;b&gt;معکوس&lt;/b&gt;: pH پایین = H⁺ بالا. [H⁺] = ۴۰ nEq/L ⇒ pH ≈ ۷٫۴&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;pH وریدی کمتر است چون CO₂ بافت‌ها H₂CO₃ می‌سازد. pH داخل سلول چون متابولیسم اسید تولید می‌کند، اندکی کمتر از پلاسماست؛ هیپوکسی و کم‌خونی‌رسانی بافت آن را پایین‌تر می‌برند.&lt;/li&gt;
+&lt;li&gt;حدود حیات: pH بین &lt;b&gt;۶٫۸&lt;/b&gt; (حداقل) و &lt;b&gt;۸٫۰&lt;/b&gt; (حداکثر)؛ فقط چند ساعت.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;اسیدمی (acidemia)&lt;/b&gt;: pH کمتر از ۷٫۴؛ &lt;b&gt;آلکالمی&lt;/b&gt;: بیشتر از ۷٫۴؛ اسیدوز و آلکالوز نام &lt;b&gt;فرایندها&lt;/b&gt; هستند.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;k&quot;&gt;⭐ کلیه نقش اصلی در اصلاح اختلال H⁺ ECF را با دفع متغیر اسید یا باز دارد (pH ادرار ۴٫۵ تا ۸٫۰).&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۲ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۲. اسید، باز و سه خط دفاع&lt;/h2&gt;
+&lt;h3&gt;تعاریف&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;اسید:&lt;/b&gt; مولکولی که در محلول H⁺ آزاد می‌کند (HCl، H₂CO₃).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;باز:&lt;/b&gt; یون یا مولکولی که H⁺ می‌پذیرد (&lt;e&gt;HCO₃⁻&lt;/e&gt;، &lt;e&gt;HPO₄²⁻&lt;/e&gt;، پروتئین‌ها، به‌ویژه &lt;b&gt;هموگلوبین&lt;/b&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;اسید و باز قوی&lt;/b&gt; (مثل HCl و OH⁻) سریع و شدید تجزیه می‌شوند یا H⁺ را می‌گیرند. &lt;b&gt;ضعیف&lt;/b&gt; (مثل H₂CO₃ و HCO₃⁻) ملایم‌اند. بیشتر اسیدها و بازهای تنظیم‌کننده‌ی طبیعی ECF ضعیف‌اند.&lt;/li&gt;
+&lt;li&gt;H⁺ روزانه: حدود &lt;b&gt;۸۰ mEq&lt;/b&gt; از غذا و متابولیسم وارد بدن می‌شود، در حالی که غلظت H⁺ مایعات فقط ۰٫۰۰۰۰۴ mEq/L است؛ بدون بافر، تغییرات کشنده می‌شد.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;سه خط دفاع&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;خط&lt;/th&gt;&lt;th&gt;سیستم&lt;/th&gt;&lt;th&gt;سرعت&lt;/th&gt;&lt;th&gt;کار&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۱&lt;/td&gt;&lt;td&gt;&lt;b&gt;بافرهای شیمیایی&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ثانیه‌ها&lt;/td&gt;&lt;td&gt;H⁺ را فقط «نگه می‌دارند» (نه حذف یا اضافه)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۲&lt;/td&gt;&lt;td&gt;&lt;b&gt;ریه&lt;/b&gt; (مرکز تنفس)&lt;/td&gt;&lt;td&gt;چند دقیقه&lt;/td&gt;&lt;td&gt;دفع CO₂ و در نتیجه H₂CO₃&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;۳&lt;/td&gt;&lt;td&gt;&lt;b&gt;کلیه&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ساعت‌ها تا چند روز&lt;/td&gt;&lt;td&gt;دفع اسید یا باز؛ &lt;b&gt;قوی‌ترین&lt;/b&gt; سیستم&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;k&quot;&gt;⭐ دو خط اول از تغییر زیاد H⁺ جلوگیری می‌کنند تا کلیه (کند ولی قدرتمند) اسید یا باز اضافی را از بدن خارج کند.&lt;/div&gt;
+
+&lt;h3&gt;بافر چطور کار می‌کند؟&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;H⁺ + بافر ⇄ H-بافر (اسید ضعیف)&lt;br&gt;H⁺ ↑ ← واکنش به راست (بافر H⁺ می‌گیرد)&lt;br&gt;H⁺ ↓ ← واکنش به چپ (بافر H⁺ آزاد می‌کند)&lt;/div&gt;
+
+&lt;h3&gt;سه ایده‌ی مهم&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;۶۰ تا ۷۰٪&lt;/b&gt; بافرینگ شیمیایی کل بدن درون سلول‌ها (عمدتاً پروتئین‌ها) است.&lt;/li&gt;
+&lt;li&gt;ریه ≈ ۱ تا ۲ برابر کل بافرهای شیمیایی ECF قدرت بافرینگ دارد.&lt;/li&gt;
+&lt;li&gt;کلیه با آهستگی ولی «قوی‌ترین» است.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;x&quot;&gt;🔗 ارتباط با فصل ۳۰: در توبول دیستال انتهایی، آلدوسترون و هیپوکالمی بر ترشح H⁺ اثر دارند؛ در این فصل همین مباحث کامل می‌شود.&lt;/div&gt;
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;H⁺ ≈ ۴۰ nEq/L؛ pH شریانی ۷٫۴ (وریدی ۷٫۳۵)؛ حدود حیات ۶٫۸ تا ۸٫۰.&lt;/li&gt;
+&lt;li&gt;سه خط دفاع: بافر (ثانیه) ← ریه (دقیقه) ← کلیه (ساعت تا روز).&lt;/li&gt;
+&lt;li&gt;تولید روزانه‌ی H⁺ ≈ ۸۰ mEq.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۳ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۳. بافر بی‌کربنات و معادله‌ی هندرسون-هاسلبالخ&lt;/h2&gt;
+&lt;h3&gt;اجزا و واکنش‌ها&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;CO₂ + H₂O ⇄ H₂CO₃ ⇄ H⁺ + HCO₃⁻&lt;br&gt;آنزیم &lt;b&gt;کربنیک انیدراز&lt;/b&gt; سرعت مرحله‌ی اول را بالا می‌برد؛ فراوان در دیواره‌ی آلوئول‌ها و سلول‌های اپی‌تلیال توبول کلیه.&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;افزودن اسید قوی (HCl):&lt;/b&gt; HCO₃⁻ با H⁺ ← H₂CO₃ ← CO₂ + H₂O. CO₂ اضافی تنفس را تحریک می‌کند و دفع می‌شود. اسید قوی با اسید بسیار ضعیف جایگزین می‌شود.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;افزودن باز قوی (NaOH):&lt;/b&gt; OH⁻ با H₂CO₃ ← HCO₃⁻؛ باز قوی با باز ضعیف (NaHCO₃) جایگزین می‌شود. CO₂ پایین می‌آید ← تنفس مهار ← جبران با دفع کلیوی HCO₃⁻.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;معادله‌ی هندرسون-هاسلبالخ&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;&lt;e&gt;pH = 6.1 + log ( [HCO₃⁻] / (0.03 × Pco₂) )&lt;/e&gt;&lt;br&gt;pK = ۶٫۱؛ ضریب انحلال CO₂ = ۰٫۰۳ mmol به‌ازای هر mmHg&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;طبیعی: HCO₃⁻ = ۲۴ mEq/L و Pco₂ = ۴۰ mmHg ← CO₂ حل‌شده ≈ ۱٫۲ mmol/L ← نسبت ۲۴:۱٫۲ = &lt;b&gt;۲۰:۱&lt;/b&gt; ← pH ≈ ۷٫۴ (محاسبه‌ی من با اعداد کتاب).&lt;/li&gt;
+&lt;li&gt;↑ HCO₃⁻ ← pH ↑ (آلکالوز)؛ ↑ Pco₂ ← pH ↓ (اسیدوز).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;k&quot;&gt;🔑 تقسیم‌بندی اساسی: &lt;b&gt;HCO₃⁻ را کلیه&lt;/b&gt; و &lt;b&gt;Pco₂ را ریه&lt;/b&gt; تنظیم می‌کنند. اختلال اولیه در HCO₃⁻ = &lt;b&gt;متابولیک&lt;/b&gt;؛ اختلال اولیه در Pco₂ = &lt;b&gt;تنفسی&lt;/b&gt;.&lt;/div&gt;
+
+&lt;h3&gt;چرا قدرتمندترین بافر ECF است با اینکه «ضعیف به نظر می‌رسد»؟&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;دلیل ضعف ظاهری&lt;/th&gt;&lt;th&gt;توضیح&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;pH (۷٫۴) از pK (۶٫۱) دور است&lt;/td&gt;&lt;td&gt;بیشترین بافرینگ نزدیک pK است (فقط ±۱ واحد: pH حدود ۵٫۱ تا ۷٫۱ مؤثر)؛ اینجا نسبت ۲۰:۱ است&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;غلظت اجزا زیاد نیست&lt;/td&gt;&lt;td&gt;HCO₃⁻ و CO₂ غلظت بالایی ندارند&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;b&gt;پاسخ این تناقض:&lt;/b&gt; هر دو جزء &lt;b&gt;تنظیم‌شونده‌اند&lt;/b&gt;: HCO₃⁻ با کلیه و CO₂ با ریه. پس pH ECF با نرخ حذف و افزودن این دو بسیار دقیق کنترل می‌شود.&lt;/p&gt;
+&lt;div class=&quot;w&quot;&gt;⚠️ توان بافر هم به نزدیکی pH به pK و هم به غلظت مطلق بافر وابسته است (شکل ۳۱-۱: منحنی تیتراسیون).&lt;/div&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;pH = ۶٫۱ + log (HCO₃⁻ / ۰٫۰۳ Pco₂)؛ نسبت طبیعی ۲۰:۱؛ ۲۴ و ۴۰.&lt;/li&gt;
+&lt;li&gt;HCO₃⁻ ← کلیه؛ Pco₂ ← ریه.&lt;/li&gt;
+&lt;li&gt;بافر بی‌کربنات قدرتمندترین است چون هر دو جزء تنظیم می‌شوند، نه به‌دلیل pK یا غلظت.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۴ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۴. بافر فسفات، پروتئین‌ها و اصل ایزوهیدریک&lt;/h2&gt;
+&lt;h3&gt;بافر فسفات (&lt;e&gt;H₂PO₄⁻ / HPO₄²⁻&lt;/e&gt;)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;pK = ۶٫۸&lt;/b&gt; (نزدیک ۷٫۴)، پس در محدوده‌ی خوبی عمل می‌کند؛ ولی غلظتش در ECF فقط حدود &lt;b&gt;۸٪&lt;/b&gt; بی‌کربنات است ← بافر ECF مهمی نیست.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;مهم در دو جا:&lt;/b&gt; (۱) &lt;b&gt;مایع توبول&lt;/b&gt; (فسفات غلیظ می‌شود و pH پایین‌تر و نزدیک pK است)؛ (۲) &lt;b&gt;مایع داخل سلول&lt;/b&gt; (غلظت فسفات چندین برابر ECF و pH نزدیک‌تر به pK).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;ch&quot;&gt;HCl + Na₂HPO₄ ← NaCl + NaH₂PO₄ (اسید قوی با اسید ضعیف جایگزین می‌شود)&lt;br&gt;NaOH + NaH₂PO₄ ← H₂O + Na₂HPO₄ (باز قوی با باز ضعیف جایگزین می‌شود)&lt;/div&gt;
+
+&lt;h3&gt;پروتئین‌ها: مهم‌ترین بافر داخل سلولی&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;غلظت زیاد در سلول‌ها و pK بسیاری از آن‌ها نزدیک pH داخل سلول.&lt;/li&gt;
+&lt;li&gt;pH سلول با pH ECF تقریباً متناسب تغییر می‌کند، چون H⁺ و HCO₃⁻ به‌آهستگی از غشا عبور می‌کنند و ساعت‌ها طول می‌کشد تا با ECF به تعادل برسند (به‌جز &lt;b&gt;گلبول قرمز&lt;/b&gt;). CO₂ ولی سریع از همه‌ی غشاها عبور می‌کند.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;۶۰ تا ۷۰٪&lt;/b&gt; کل بافرینگ شیمیایی در داخل سلول‌هاست؛ ولی (به‌جز RBC) اثر کامل آن ساعت‌ها به تأخیر می‌افتد.&lt;/li&gt;
+&lt;li&gt;در گلبول قرمز، &lt;b&gt;هموگلوبین&lt;/b&gt; بافر مهمی است.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;اصل ایزوهیدریک (isohydric)&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;همه‌ی بافرها در یک محلول با &lt;b&gt;همان غلظت H⁺&lt;/b&gt; در تعادل‌اند.&lt;br&gt;↓ تغییر تعادل یکی ← تغییر همزمان همه‌ی بافرها (H⁺ بین آن‌ها جابه‌جا می‌شود)&lt;/div&gt;
+&lt;p&gt;یعنی بافرها «همدیگر را بافر می‌کنند». مثلاً وقتی ریه CO₂ را تغییر می‌دهد، اثرش روی پروتئین و فسفات هم منتقل می‌شود.&lt;/p&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;بافر&lt;/th&gt;&lt;th&gt;جایگاه اصلی&lt;/th&gt;&lt;th&gt;pK&lt;/th&gt;&lt;th&gt;نکته&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;بی‌کربنات&lt;/td&gt;&lt;td&gt;ECF (قدرتمندترین)&lt;/td&gt;&lt;td&gt;۶٫۱&lt;/td&gt;&lt;td&gt;تنظیم با ریه و کلیه&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;فسفات&lt;/td&gt;&lt;td&gt;توبول کلیه، ICF&lt;/td&gt;&lt;td&gt;۶٫۸&lt;/td&gt;&lt;td&gt;در ECF فقط ≈ ۸٪ بی‌کربنات&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;پروتئین (و Hb)&lt;/td&gt;&lt;td&gt;ICF (۶۰ تا ۷۰٪ کل)&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;تأخیر ساعت‌ها (جز RBC)&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;x&quot;&gt;🔗 ارتباط: فصل ۲۵ (مایعات بدن): ICF و ECF کاملاً مستقل نیستند؛ شیفت H⁺ و HCO₃⁻ بین آن‌ها زمان‌بر است. فصل ۳۰: اسیدوز K⁺ را از سلول بیرون می‌برد (شیفت H⁺-K⁺ بین ICF و ECF).&lt;/div&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;فسفات: pK ۶٫۸؛ ECF ≈ ۸٪ بی‌کربنات؛ مهم در توبول و ICF.&lt;/li&gt;
+&lt;li&gt;پروتئین‌ها ۶۰ تا ۷۰٪ بافرینگ کل (داخل سلول)؛ ساعت‌ها تأخیر؛ Hb در RBC.&lt;/li&gt;
+&lt;li&gt;اصل ایزوهیدریک: همه‌ی بافرها با یک [H⁺] در تعادل‌اند.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۵ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۵. کنترل تنفسی تعادل اسید و باز&lt;/h2&gt;
+&lt;h3&gt;ریه چگونه pH را تغییر می‌دهد؟&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;CO₂ مدام در سلول‌ها تولید و با خون به ریه برده و دفع می‌شود. در حالت طبیعی Pco₂ ≈ &lt;b&gt;۴۰ mmHg&lt;/b&gt; (CO₂ حل‌شده ≈ ۱٫۲ mmol/L).&lt;/li&gt;
+&lt;li&gt;↑ متابولیسم ← ↑ Pco₂؛ ↑ تهویه آلوئولی ← ↓ Pco₂.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;ch&quot;&gt;تهویه آلوئولی ↑ ← Pco₂ ↓ ← H₂CO₃ و H⁺ ↓ ← pH ↑&lt;br&gt;تهویه آلوئولی ↓ ← Pco₂ ↑ ← H⁺ ↑ ← pH ↓&lt;/div&gt;
+
+&lt;h3&gt;H⁺ هم تهویه را تنظیم می‌کند (فیدبک منفی)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;کاهش pH از ۷٫۴ به ۷٫۰ ← تهویه آلوئولی &lt;b&gt;۴ تا ۵ برابر&lt;/b&gt; (شکل ۳۱-۳).&lt;/li&gt;
+&lt;li&gt;افزایش pH ← تهویه کم می‌شود، ولی &lt;b&gt;کمتر و غیرقابل‌پیش‌بینی‌تر&lt;/b&gt;: چون تهویه‌ی کم O₂ را پایین می‌آورد و کموررسپتورهای حساس به O₂ دوباره تهویه را تحریک می‌کنند (جبران تنفسی آلکالوز متابولیک ناقص است).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;ch&quot;&gt;H⁺ ↑ ← مرکز تنفس تحریک ← تهویه ↑ ← Pco₂ ↓ ← H⁺ برمی‌گردد به حد طبیعی&lt;/div&gt;
+
+&lt;h3&gt;کارایی و توان بافرینگ تنفسی&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;ویژگی&lt;/th&gt;&lt;th&gt;مقدار&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;کارایی کنترل تنفسی&lt;/td&gt;&lt;td&gt;≈ &lt;b&gt;۵۰ تا ۷۵٪&lt;/b&gt; (بهره‌ی بازخورد ۱ تا ۳ برای اسیدوز متابولیک)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;مثال&lt;/td&gt;&lt;td&gt;pH از ۷٫۴ به ۷٫۰ افت کند، ریه آن را به ≈ &lt;b&gt;۷٫۲ تا ۷٫۳&lt;/b&gt; می‌رساند، طی &lt;b&gt;۳ تا ۱۲ دقیقه&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;توان بافرینگ&lt;/td&gt;&lt;td&gt;۱ تا ۲ برابر کل بافرهای شیمیایی ECF&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;k&quot;&gt;⭐ کنترل تنفسی pH را کاملاً به حالت طبیعی برنمی‌گرداند؛ فقط خط دفاع سریع است تا کلیه کار را کامل کند.&lt;/div&gt;
+&lt;div class=&quot;w&quot;&gt;⚠️ اختلال ریه (مثل &lt;b&gt;آمفیزم شدید&lt;/b&gt;) دفع CO₂ را مختل و باعث &lt;b&gt;اسیدوز تنفسی&lt;/b&gt; می‌شود، و توانایی ریه برای جبران اسیدوز متابولیک را هم کم می‌کند. آنگاه &lt;b&gt;کلیه تنها مکانیسم فیزیولوژیک باقی‌مانده&lt;/b&gt; برای اصلاح pH است (بعد از بافر شیمیایی).&lt;/div&gt;
+
+&lt;div class=&quot;x&quot;&gt;🔗 ارتباط با فصل‌های تنفسی (۴۱ و ۴۲): کنترل تنفس با CO₂ و H⁺ در مرکز تنفس؛ و فصل ۴۴ (ارتفاع): هیپرونتیلاسیون ارتفاع ← آلکالوز تنفسی.&lt;/div&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Pco₂ طبیعی ۴۰؛ تهویه ↑ ← pH ↑؛ pH ۷٫۴ ← ۷٫۰ ← تهویه ۴ تا ۵ برابر.&lt;/li&gt;
+&lt;li&gt;کارایی ۵۰ تا ۷۵٪؛ pH ۷٫۰ ← ۷٫۲ تا ۷٫۳ در ۳ تا ۱۲ دقیقه.&lt;/li&gt;
+&lt;li&gt;جبران تنفسی آلکالوز ناقص (هیپوکسی تهویه را برمی‌گرداند).&lt;/li&gt;
+&lt;li&gt;آمفیزم ← اسیدوز تنفسی؛ کلیه تنها راه.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۶ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۶. کنترل کلیوی: نمای کلی&lt;/h2&gt;
+&lt;p&gt;کلیه با دفع ادرار &lt;b&gt;اسیدی&lt;/b&gt; یا &lt;b&gt;بازی&lt;/b&gt; تعادل اسید و باز را تنظیم می‌کند.&lt;/p&gt;
+&lt;div class=&quot;ch&quot;&gt;HCO₃⁻ زیاد فیلتر می‌شود (اگر دفع شود = حذف باز از خون)&lt;br&gt;H⁺ به لومن ترشح می‌شود (حذف اسید از خون)&lt;br&gt;H⁺ ترشح‌شده &amp;gt; HCO₃⁻ فیلتر‌شده ← اتلاف خالص اسید&lt;br&gt;HCO₃⁻ فیلتر‌شده &amp;gt; H⁺ ترشح‌شده ← اتلاف خالص باز&lt;/div&gt;
+
+&lt;h3&gt;اعداد کلیدی روزانه&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;کمیت&lt;/th&gt;&lt;th&gt;مقدار&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسید غیرفرار تولیدشده (بیشتر از پروتئین‌ها)&lt;/td&gt;&lt;td&gt;≈ &lt;b&gt;۸۰ mEq&lt;/b&gt; (فقط کلیه دفع می‌کند؛ ریه نمی‌تواند چون H₂CO₃ نیست)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HCO₃⁻ فیلتر شده&lt;/td&gt;&lt;td&gt;۱۸۰ × ۲۴ = &lt;b&gt;۴۳۲۰ mEq/day&lt;/b&gt; (تقریباً همه بازجذب می‌شود)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;H⁺ ترشح‌شده کل&lt;/td&gt;&lt;td&gt;۴۳۲۰ (برای بازجذب HCO₃⁻) + ۸۰ (دفع اسید) = &lt;b&gt;≈ ۴۴۰۰ mEq/day&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;k&quot;&gt;🔑 حفظ HCO₃⁻ از نظر کمّی مهم‌تر از دفع اسیدهای غیرفرار است (۴۳۲۰ در برابر ۸۰ mEq).&lt;/div&gt;
+
+&lt;h3&gt;سه مکانیسم بنیادی کلیه&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;b&gt;ترشح H⁺&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;بازجذب HCO₃⁻ فیلتر شده&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;تولید HCO₃⁻ جدید&lt;/b&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;هر سه با یک مکانیسم پایه انجام می‌شوند.&lt;/p&gt;
+
+&lt;h3&gt;پاسخ کلیه به اختلال&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;اسیدوز&lt;/th&gt;&lt;th&gt;آلکالوز&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ترشح H⁺&lt;/td&gt;&lt;td&gt;↑ (اضافه‌تر از HCO₃⁻ فیلتر)&lt;/td&gt;&lt;td&gt;↓ (ناکافی برای بازجذب کامل)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HCO₃⁻ فیلتر‌شده&lt;/td&gt;&lt;td&gt;بازجذب کامل&lt;/td&gt;&lt;td&gt;بخشی دفع می‌شود&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HCO₃⁻ جدید&lt;/td&gt;&lt;td&gt;تولید و اضافه به خون&lt;/td&gt;&lt;td&gt;تولید نمی‌شود&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;پیامد&lt;/td&gt;&lt;td&gt;H⁺ ECF ↓&lt;/td&gt;&lt;td&gt;اتلاف HCO₃⁻ = افزودن H⁺ به خون ← H⁺ برمی‌گردد به حد طبیعی&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;مکان ترشح H⁺ و بازجذب HCO₃⁻&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;در تقریباً &lt;b&gt;همه‌ی بخش‌های توبول جز بخش‌های نازک هنله&lt;/b&gt; (نزولی و صعودی).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;پروگزیمال:&lt;/b&gt; ≈ ۸۰ تا ۹۰٪؛ &lt;b&gt;ضخیم صعودی:&lt;/b&gt; ≈ ۱۰٪؛ بقیه در دیستال و جمع‌کننده (شکل ۳۱-۴).&lt;/li&gt;
+&lt;li&gt;برای هر HCO₃⁻ بازجذب‌شده، یک H⁺ باید ترشح شود.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;اسید غیرفرار ≈ ۸۰ mEq/day؛ HCO₃⁻ فیلتر ≈ ۴۳۲۰؛ H⁺ ترشح ≈ ۴۴۰۰ mEq/day.&lt;/li&gt;
+&lt;li&gt;سه مکانیسم: ترشح H⁺، بازجذب HCO₃⁻، HCO₃⁻ جدید.&lt;/li&gt;
+&lt;li&gt;بازجذب HCO₃⁻: پروگزیمال ۸۰ تا ۹۰٪، ضخیم صعودی ≈ ۱۰٪.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۷ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۷. مکانیسم‌های سلولی ترشح H⁺&lt;/h2&gt;
+&lt;h3&gt;الف) انتقال فعال ثانویه (پروگزیمال، ضخیم صعودی، دیستال ابتدایی)&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;پمپ Na⁺-K⁺ ATPase قاعده‌ای ← شیب Na⁺&lt;br&gt;↓&lt;br&gt;ضدانتقال‌دهنده‌ی &lt;b&gt;Na⁺-H⁺&lt;/b&gt; در غشای لومنی: Na⁺ وارد سلول، H⁺ به لومن&lt;br&gt;↓&lt;br&gt;CO₂ + H₂O ⇄ H₂CO₃ (کربنیک انیدراز) ⇄ H⁺ + HCO₃⁻&lt;br&gt;↓&lt;br&gt;HCO₃⁻ از غشای قاعده‌ای به بینابین و مویرگ (هم‌انتقالی Na⁺-HCO₃⁻ در پروگزیمال، تبادل Cl⁻-HCO₃⁻ در بخش‌های انتهایی)&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;≈ &lt;b&gt;۹۵٪&lt;/b&gt; بی‌کربنات از این راه بازجذب می‌شود (≈ ۴۰۰۰ mEq H⁺/day).&lt;/li&gt;
+&lt;li&gt;حداقل pH این مکانیسم فقط ≈ &lt;b&gt;۶٫۷&lt;/b&gt; است.&lt;/li&gt;
+&lt;li&gt;برای هر H⁺ ترشح‌شده، یک HCO₃⁻ وارد خون می‌شود.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;بازجذب HCO₃⁻ فیلتر شده: بدون عبور مستقیم&lt;/h3&gt;
+&lt;div class=&quot;w&quot;&gt;⚠️ HCO₃⁻ به‌راحتی از غشای لومنی عبور نمی‌کند. پس بازجذبش &lt;b&gt;غیرمستقیم&lt;/b&gt; است:&lt;br&gt;H⁺ ترشح‌شده + HCO₃⁻ فیلتر‌شده ← H₂CO₃ ← CO₂ + H₂O ← CO₂ وارد سلول ← دوباره H₂CO₃ ← HCO₃⁻ + H⁺ ← HCO₃⁻ وارد خون (HCO₃⁻ ورودی همان فیلتر‌شده نیست)&lt;/div&gt;
+&lt;p&gt;&lt;b&gt;«تیتراسیون»:&lt;/b&gt; H⁺ ترشح‌شده (≈ ۴۴۰۰) تقریباً برابر HCO₃⁻ فیلتر‌شده (≈ ۴۳۲۰) است و همدیگر را خنثی می‌کنند. اضافه‌ی ≈ ۸۰ mEq H⁺ اسید غیرفرار را دفع می‌کند (با بافرهای ادراری).&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;آلکالوز:&lt;/b&gt; HCO₃⁻ بیش از H⁺ ← مازاد بازجذب نمی‌شود و دفع می‌شود.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;اسیدوز:&lt;/b&gt; H⁺ بیش از HCO₃⁻ ← HCO₃⁻ کاملاً بازجذب و H⁺ اضافی با بافرهای ادراری دفع می‌شود.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;k&quot;&gt;⭐ «تیتراسیون ناقص» H⁺ در برابر HCO₃⁻ مکانیسم اصلی اصلاح اسیدوز و آلکالوز توسط کلیه است.&lt;/div&gt;
+
+&lt;h3&gt;ب) انتقال فعال اولیه (سلول‌های بینابینی نوع A؛ دیستال انتهایی و جمع‌کننده)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;در غشای لومنی: &lt;b&gt;H⁺-ATPase&lt;/b&gt; و &lt;b&gt;H⁺-K⁺ ATPase&lt;/b&gt; (انرژی مستقیم از ATP).&lt;/li&gt;
+&lt;li&gt;CO₂ + H₂O ← H₂CO₃ ← HCO₃⁻ (به خون، با تبادل Cl⁻) + H⁺ (به لومن).&lt;/li&gt;
+&lt;li&gt;فقط ≈ &lt;b&gt;۵٪&lt;/b&gt; کل H⁺ ترشح‌شده، ولی برای ساخت &lt;b&gt;ادرار حداکثر اسیدی&lt;/b&gt; حیاتی است.&lt;/li&gt;
+&lt;li&gt;غلظت H⁺ در جمع‌کننده تا &lt;b&gt;۹۰۰ برابر&lt;/b&gt; بالا می‌رود (pH ≈ &lt;b&gt;۴٫۵&lt;/b&gt;)، در حالی که در پروگزیمال فقط ≈ ۳ تا ۴ برابر (pH ≈ ۶٫۷).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;انتقال ثانویه (Na⁺-H⁺)&lt;/th&gt;&lt;th&gt;انتقال اولیه (H⁺-ATPase)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;محل&lt;/td&gt;&lt;td&gt;پروگزیمال، ضخیم صعودی، دیستال ابتدایی&lt;/td&gt;&lt;td&gt;سلول‌های نوع A (دیستال انتهایی و جمع‌کننده)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;سهم&lt;/td&gt;&lt;td&gt;≈ ۹۵٪&lt;/td&gt;&lt;td&gt;≈ ۵٪&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;حداقل pH&lt;/td&gt;&lt;td&gt;≈ ۶٫۷&lt;/td&gt;&lt;td&gt;≈ ۴٫۵&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;x&quot;&gt;🔗 ارتباط: درس فصل ۲۸: Na⁺-H⁺ ضدانتقالی و H⁺-K⁺ ATPase؛ فصل ۳۰: سلول‌های نوع A در کمبود K⁺ پمپ H⁺-K⁺ را زیاد می‌کنند ← آلکالوز.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۸ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۸. بافرهای ادراری و HCO₃⁻ جدید&lt;/h2&gt;
+&lt;div class=&quot;w&quot;&gt;⚠️ حداقل pH ادرار ≈ ۴٫۵ یعنی فقط ≈ &lt;b&gt;۰٫۰۳ mEq H⁺ آزاد در هر لیتر&lt;/b&gt;. برای دفع ۸۰ mEq اسید با H⁺ آزاد باید ≈ &lt;b&gt;۲۶۶۷ لیتر&lt;/b&gt; ادرار ساخت! پس H⁺ باید با بافرهای ادراری دفع شود (گاهی تا ≈ ۵۰۰ mEq/day).&lt;/div&gt;
+&lt;p&gt;مهم‌ترین بافرهای ادراری: &lt;b&gt;فسفات&lt;/b&gt; و &lt;b&gt;آمونیاک&lt;/b&gt;. (اوره و سیترات اهمیت کمتری دارند.)&lt;/p&gt;
+&lt;div class=&quot;k&quot;&gt;🔑 قاعده‌ی کلیدی: هر وقت H⁺ ترشح‌شده با بافری جز HCO₃⁻ ترکیب شود، یک &lt;b&gt;HCO₃⁻ جدید&lt;/b&gt; به خون افزوده می‌شود (نه فقط جایگزینی HCO₃⁻ فیلتر‌شده).&lt;/div&gt;
+
+&lt;h3&gt;بافر فسفات&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;فسفات در توبول غلیظ می‌شود و pK آن (≈ ۶٫۸) نزدیک pH ادرار است.&lt;/li&gt;
+&lt;li&gt;H⁺ + &lt;e&gt;HPO₄²⁻&lt;/e&gt; ← &lt;e&gt;H₂PO₄⁻&lt;/e&gt; (به‌صورت NaH₂PO₄ دفع می‌شود) و یک HCO₃⁻ جدید به خون می‌رود.&lt;/li&gt;
+&lt;li&gt;فقط ≈ &lt;b&gt;۳۰ تا ۴۰ mEq/day&lt;/b&gt; فسفات برای بافرینگ هست؛ پس بیشتر بافرینگ در اسیدوز با &lt;b&gt;آمونیاک&lt;/b&gt; انجام می‌شود.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;بافر آمونیاک (NH₃ / NH₄⁺): از نظر کمّی مهم‌تر&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;گلوتامین (از متابولیسم آمینو‌اسیدها در کبد) وارد سلول‌های پروگزیمال، ضخیم صعودی و دیستال می‌شود&lt;br&gt;↓ هر گلوتامین ← &lt;b&gt;۲ NH₄⁺ + ۲ HCO₃⁻&lt;/b&gt;&lt;br&gt;↓ NH₄⁺ با ضدانتقالی (به‌جای Na⁺) به لومن، HCO₃⁻ با Na⁺ به خون ← HCO₃⁻ جدید&lt;/div&gt;
+&lt;div class=&quot;ch&quot;&gt;&lt;b&gt;در مجرای جمع‌کننده:&lt;/b&gt; H⁺ فعالانه به لومن ← با NH₃ (که آزادانه از غشا منتشر می‌شود) ← NH₄⁺ ← NH₄⁺ به‌سختی از غشا برمی‌گردد (به دام می‌افتد) و دفع می‌شود؛ برای هر NH₄⁺ دفع‌شده یک HCO₃⁻ جدید به خون&lt;/div&gt;
+
+&lt;h3&gt;اهمیت و کنترل&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;در حالت طبیعی ≈ &lt;b&gt;۵۰٪&lt;/b&gt; اسید دفع‌شده و HCO₃⁻ جدید را آمونیاک تأمین می‌کند.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;اسیدوز مزمن:&lt;/b&gt; H⁺ ECF ↑ ← متابولیسم گلوتامین ↑ ← دفع NH₄⁺ تا &lt;b&gt;۵۰۰ mEq/day&lt;/b&gt;؛ مکانیسم غالب دفع اسید و ساخت HCO₃⁻ جدید در اسیدوز مزمن است. (این سازوکار به زمان نیاز دارد.)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;اندازه‌گیری دفع اسید و باز&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;&lt;b&gt;دفع خالص اسید = دفع NH₄⁺ + اسید قابل تیتراسیون − دفع HCO₃⁻&lt;/b&gt;&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;اسید قابل تیتراسیون (titratable acid):&lt;/b&gt; مقدار NaOH لازم برای رساندن pH ادرار به ۷٫۴؛ H⁺ همراه فسفات و بافرهای آلی را نشان می‌دهد (NH₄⁺ را نشان نمی‌دهد چون pK آن ۹٫۲ است).&lt;/li&gt;
+&lt;li&gt;در تعادل: دفع خالص اسید = تولید اسید غیرفرار (≈ ۸۰ mEq).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;اسیدوز:&lt;/b&gt; دفع خالص اسید به‌شدت ↑ (به‌ویژه NH₄⁺) ← افزودن HCO₃⁻ به خون.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;آلکالوز:&lt;/b&gt; اسید قابل تیتراسیون و NH₄⁺ تقریباً ۰، دفع HCO₃⁻ ↑ ← دفع خالص اسید &lt;b&gt;منفی&lt;/b&gt;، و HCO₃⁻ جدید تولید نمی‌شود.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;H⁺ آزاد ادرار ≈ ۰٫۰۳ mEq/L (۲۶۶۷ L برای ۸۰ mEq) ← بافر ادراری لازم.&lt;/li&gt;
+&lt;li&gt;H⁺ + بافر غیر HCO₃⁻ ← HCO₃⁻ جدید. فسفات ۳۰ تا ۴۰ mEq/day؛ آمونیاک ≈ ۵۰٪ طبیعی و تا ۵۰۰ mEq/day در اسیدوز مزمن.&lt;/li&gt;
+&lt;li&gt;هر گلوتامین ← ۲ NH₄⁺ + ۲ HCO₃⁻. NH₃ منتشر، NH₄⁺ به دام می‌افتد.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۹ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۹. تنظیم ترشح H⁺ توبولی (جدول ۳۱-۲)&lt;/h2&gt;
+&lt;p&gt;کلیه باید حداقل آن‌قدر H⁺ ترشح کند که تقریباً همه‌ی HCO₃⁻ فیلتر‌شده را بازجذب کند، و کمی مازاد برای دفع اسید غیرفرار باقی بماند.&lt;/p&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;↑ ترشح H⁺ و بازجذب HCO₃⁻&lt;/th&gt;&lt;th&gt;↓ ترشح H⁺ و بازجذب HCO₃⁻&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;↑ Pco₂&lt;/td&gt;&lt;td&gt;↓ Pco₂&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;↑ H⁺ و ↓ HCO₃⁻&lt;/td&gt;&lt;td&gt;↓ H⁺ و ↑ HCO₃⁻&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;↓ حجم ECF&lt;/td&gt;&lt;td&gt;↑ حجم ECF&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;↑ آنژیوتانسین II&lt;/td&gt;&lt;td&gt;↓ آنژیوتانسین II&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;↑ آلدوسترون&lt;/td&gt;&lt;td&gt;↓ آلدوسترون&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;هیپوکالمی&lt;/td&gt;&lt;td&gt;هیپرکالمی&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;محرک‌های اصلی در اسیدوز&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;b&gt;↑ Pco₂ ECF&lt;/b&gt; (اسیدوز تنفسی): Pco₂ سلول توبول بالا می‌رود ← H⁺ بیشتر در سلول ← ترشح ↑.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;↑ H⁺ ECF (pH ↓)&lt;/b&gt; در اسیدوز تنفسی یا متابولیک.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;در آلکالوز ترشح H⁺ کم می‌شود (Pco₂ پایین در آلکالوز تنفسی؛ H⁺ پایین در هر دو نوع).&lt;/p&gt;
+
+&lt;h3&gt;عوامل غیر مرتبط مستقیم با اسید و باز&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;حجم ECF ↓:&lt;/b&gt; چون ترشح H⁺ با بازجذب Na⁺ کوپل است (Na⁺-H⁺)، همه‌ی عواملی که بازجذب Na⁺ را زیاد می‌کنند، ترشح H⁺ را هم زیاد می‌کنند. AngII مستقیماً Na⁺-H⁺ را تحریک و آلدوسترون ترشح H⁺ سلول‌های نوع A را زیاد می‌کند ← &lt;b&gt;آلکالوز&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;آلدوسترون زیاد (کان):&lt;/b&gt; ترشح H⁺ و بازجذب HCO₃⁻ ↑ ← آلکالوز.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;پتاسیم:&lt;/b&gt; هیپوکالمی ← H⁺ داخل سلول توبول ↑ ← ترشح H⁺ ↑ ← &lt;b&gt;آلکالوز&lt;/b&gt;؛ هیپرکالمی ← ترشح H⁺ ↓ ← &lt;b&gt;اسیدوز&lt;/b&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;x&quot;&gt;🔗 ارتباط مستقیم با فصل ۳۰: این همان «هیپوکالمی + آلکالوز» در کان و «هیپرکالمی + اسیدوز» در آدیسون است؛ جزئیات سلول‌های نوع A و پمپ H⁺-K⁺ آن‌جا آمد. در فصل ۲۷: AngII و آلدوسترون در حجم‌کاهی فعال‌اند و اینجا همان عوامل ترشح H⁺ را بالا می‌برند.&lt;/div&gt;
+&lt;div class=&quot;k&quot;&gt;⭐ نتیجه‌ی بالینی: حجم‌کاهی ECF تمایل به آلکالوز دارد (AngII و آلدوسترون). اصلاح آن (مثلاً سالین ایزوتونیک) گاهی آلکالوز را درمان می‌کند.&lt;/div&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;↑ ترشح H⁺: ↑ Pco₂، ↑ H⁺، ↓ حجم ECF، ↑ AngII، ↑ آلدوسترون، هیپوکالمی. عکس: ↓ ترشح.&lt;/li&gt;
+&lt;li&gt;حجم‌کاهی ← AngII و آلدوسترون ↑ ← آلکالوز. کان ← آلکالوز.&lt;/li&gt;
+&lt;li&gt;هیپوکالمی ← آلکالوز؛ هیپرکالمی ← اسیدوز.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۱۰ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۱۰. اصلاح اسیدوز و آلکالوز توسط کلیه و جدول ۳۱-۳&lt;/h2&gt;
+&lt;h3&gt;اسیدوز&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;اسیدوز (متابولیک یا تنفسی) ← نسبت HCO₃⁻/H⁺ در مایع توبول ↓&lt;br&gt;↓ H⁺ اضافی ← بازجذب کامل HCO₃⁻ + H⁺ باقی‌مانده با NH₄⁺ و HPO₄²⁻ دفع می‌شود&lt;br&gt;↓ HCO₃⁻ جدید به ECF ← HCO₃⁻ بافر ↑ ← pH ↑&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;متابولیک:&lt;/b&gt; H⁺ اضافی چون HCO₃⁻ پلاسما و بار فیلتر‌شده کم است.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;تنفسی:&lt;/b&gt; H⁺ اضافی چون ↑ Pco₂ ترشح H⁺ را تحریک می‌کند.&lt;/li&gt;
+&lt;li&gt;در اسیدوز مزمن شدید: تا ≈ ۵۰۰ mEq/day H⁺ (عمدتاً NH₄⁺) و تا ۵۰۰ mEq/day HCO₃⁻ جدید.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;آلکالوز&lt;/h3&gt;
+&lt;div class=&quot;ch&quot;&gt;آلکالوز ← نسبت HCO₃⁻/H⁺ در توبول ↑ ← HCO₃⁻ مازاد بازجذب نمی‌شود ← دفع ادراری HCO₃⁻ ← مثل افزودن H⁺ به ECF ← pH به حد طبیعی نزدیک می‌شود&lt;/div&gt;
+
+&lt;h3&gt;جدول ۳۱-۳: مشخصات ECF در اختلالات اولیه (فلش دوتایی = رویداد اولیه)&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;pH&lt;/th&gt;&lt;th&gt;H⁺&lt;/th&gt;&lt;th&gt;Pco₂&lt;/th&gt;&lt;th&gt;HCO₃⁻&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;طبیعی&lt;/b&gt;&lt;/td&gt;&lt;td&gt;۷٫۴&lt;/td&gt;&lt;td&gt;۴۰ nEq/L&lt;/td&gt;&lt;td&gt;۴۰ mmHg&lt;/td&gt;&lt;td&gt;۲۴ mEq/L&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز تنفسی&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;&lt;b&gt;↑↑&lt;/b&gt;&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز تنفسی&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;&lt;b&gt;↓↓&lt;/b&gt;&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز متابولیک&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;&lt;b&gt;↓↓&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز متابولیک&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;&lt;b&gt;↑↑&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;جبران هر اختلال&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;اختلال&lt;/th&gt;&lt;th&gt;جبران&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز تنفسی&lt;/td&gt;&lt;td&gt;بافرهای شیمیایی + کلیه (HCO₃⁻ ↑ با افزودن HCO₃⁻ جدید؛ &lt;b&gt;۳ تا ۵ روز&lt;/b&gt;)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز تنفسی&lt;/td&gt;&lt;td&gt;بافرها + کلیه: ↑ دفع HCO₃⁻ ← HCO₃⁻ پلاسما ↓&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز متابولیک&lt;/td&gt;&lt;td&gt;↑ تهویه (Pco₂ ↓؛ &lt;b&gt;۶ تا ۱۲ ساعت&lt;/b&gt;) + کلیه (HCO₃⁻ جدید)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز متابولیک&lt;/td&gt;&lt;td&gt;↓ تهویه (Pco₂ ↑؛ محدود با هیپوکسی) + ↑ دفع کلیوی HCO₃⁻&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;k&quot;&gt;🔑 قانون: جبران همیشه Pco₂ و HCO₃⁻ را &lt;b&gt;در یک جهت&lt;/b&gt; می‌برد. اختلال تنفسی ← جبران کلیوی (HCO₃⁻ هم‌جهت Pco₂)؛ اختلال متابولیک ← جبران تنفسی (Pco₂ هم‌جهت HCO₃⁻).&lt;/div&gt;
+&lt;div class=&quot;w&quot;&gt;⚠️ جبران ریوی سریع‌تر (دقیقه تا ساعت) و کلیوی کندتر (روز) است. جبران هیچ‌وقت pH را کاملاً طبیعی نمی‌کند.&lt;/div&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;اسیدوز ← کلیه: HCO₃⁻ کاملاً بازجذب + HCO₃⁻ جدید (NH₄⁺ و اسید قابل تیتراسیون).&lt;/li&gt;
+&lt;li&gt;آلکالوز ← کلیه: دفع HCO₃⁻.&lt;/li&gt;
+&lt;li&gt;تنفسی: ↑ Pco₂ ← HCO₃⁻ جبرانی ↑؛ متابولیک: ↓ HCO₃⁻ ← Pco₂ جبرانی ↓.&lt;/li&gt;
+&lt;li&gt;جبران تنفسی ۶ تا ۱۲ ساعت؛ جبران کلیوی ۳ تا ۵ روز.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۱۱ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۱۱. علل بالینی و درمان&lt;/h2&gt;
+&lt;h3&gt;اسیدوز تنفسی (↓ تهویه، ↑ Pco₂)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;آسیب مرکز تنفس در بصل‌النخاع، انسداد راه هوایی، ذات‌الریه، آمفیزم، کاهش سطح غشای ریوی یا هر چیزی که تبادل گاز را مختل کند.&lt;/li&gt;
+&lt;li&gt;جبران: بافرها + کلیه (چند روز).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;آلکالوز تنفسی (↑ تهویه، ↓ Pco₂)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;به‌ندرت از بیماری عضوی؛ گاهی روان‌رنجوری (هیپرونتیلاسیون).&lt;/li&gt;
+&lt;li&gt;نوع فیزیولوژیک: صعود به &lt;b&gt;ارتفاع زیاد&lt;/b&gt; (O₂ کم ← تحریک تنفس ← از دست رفتن CO₂ ← آلکالوز تنفسی خفیف).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;اسیدوز متابولیک (↓ HCO₃⁻)&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;علت&lt;/th&gt;&lt;th&gt;توضیح&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;اسیدوز توبولی کلیوی (RTA)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;نقص ترشح H⁺ یا بازجذب HCO₃⁻ (یا هر دو) ← ↓ اسید قابل تیتراسیون و NH₄⁺؛ علل: نارسایی مزمن کلیه، کمبود آلدوسترون (آدیسون)، سندرم فانکونی&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;اسهال&lt;/b&gt;&lt;/td&gt;&lt;td&gt;شایع‌ترین علت؛ اتلاف NaHCO₃ در مدفوع؛ می‌تواند کشنده باشد (به‌ویژه در کودکان)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;استفراغ محتوای روده&lt;/td&gt;&lt;td&gt;اتلاف HCO₃⁻ (مثل اسهال)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;دیابت ملیتوس&lt;/b&gt;&lt;/td&gt;&lt;td&gt;کمبود انسولین ← اسیدهای چرب به &lt;b&gt;استواستیک‌اسید&lt;/b&gt; (کتواسیدوز)؛ جبران با دفع تا ≈ ۵۰۰ mmol/day اسید در ادرار&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;مصرف اسید&lt;/td&gt;&lt;td&gt;سمّ‌ها: ترکیبات سالیسیلات (آسپرین)، متانول (← فرمیک‌اسید)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;نارسایی مزمن کلیه&lt;/b&gt;&lt;/td&gt;&lt;td&gt;تجمع آنیون اسیدهای ضعیف + ↓ GFR ← ↓ دفع فسفات و NH₄⁺ ← ↓ HCO₃⁻ جدید&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;آلکالوز متابولیک (↑ HCO₃⁻)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;مدرها&lt;/b&gt; (به‌جز مهارکننده‌های کربنیک انیدراز): ↑ جریان دیستال ← ↑ بازجذب Na⁺ (کوپل با H⁺) + حجم‌کاهی ← AngII و آلدوسترون ↑.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;آلدوسترون زیاد:&lt;/b&gt; آلکالوز خفیف (↑ بازجذب Na⁺، ترشح H⁺ و بازجذب HCO₃⁻).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;استفراغ محتوای معده:&lt;/b&gt; اتلاف HCl (به‌ویژه تنگی پیلور در نوزادان).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;مصرف داروهای قلیایی:&lt;/b&gt; مثل بی‌کربنات سدیم برای گاستریت و زخم معده.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;درمان&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;بهترین درمان: &lt;b&gt;رفع علت&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;اسیدوز:&lt;/b&gt; بی‌کربنات سدیم خوراکی؛ وریدی خطرناک‌تر است، پس اغلب لاکتات یا گلوکونات سدیم (متابولیزه می‌شوند و NaHCO₃ باقی می‌ماند).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;آلکالوز:&lt;/b&gt; کلرید آمونیوم خوراکی (کبد NH₃ را به اوره تبدیل و HCl آزاد می‌کند؛ تزریق وریدی سمی است). اگر آلکالوز با حجم‌کاهی همراه و بدون نارسایی قلب باشد، سالین ایزوتونیک مفید است.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه برای جزوه&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;اسیدوز متابولیک: اسهال (شایع‌ترین)، RTA، دیابت، سالیسیلات و متانول، نارسایی مزمن کلیه.&lt;/li&gt;
+&lt;li&gt;آلکالوز متابولیک: مدرها، آلدوسترون زیاد، استفراغ معده، داروهای قلیایی.&lt;/li&gt;
+&lt;li&gt;تنفسی: آسیب ریه یا مرکز تنفس (اسیدوز)؛ هیپرونتیلاسیون و ارتفاع (آلکالوز).&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ۱۲ --&gt;
+&lt;div class=&quot;page&quot;&gt;
+&lt;h2&gt;۱۲. تشخیص: گام‌ها، نوموگرام و آنیون گپ&lt;/h2&gt;
+&lt;p&gt;برای تشخیص اختلالات ساده به سه اندازه‌گیری از خون شریانی نیاز است: &lt;b&gt;pH، HCO₃⁻ و Pco₂&lt;/b&gt;.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;b&gt;pH:&lt;/b&gt; &amp;lt; ۷٫۴ اسیدوز؛ &amp;gt; ۷٫۴ آلکالوز.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pco₂ و HCO₃⁻:&lt;/b&gt; کدام یک تغییر &lt;b&gt;اولیه&lt;/b&gt; دارد و کدام جبرانی؟&lt;/li&gt;
+&lt;/ol&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;اختلال ساده&lt;/th&gt;&lt;th&gt;pH&lt;/th&gt;&lt;th&gt;Pco₂&lt;/th&gt;&lt;th&gt;HCO₃⁻&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز تنفسی&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↑ (جبران کلیوی)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز متابولیک&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;↓ (جبران تنفسی)&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز تنفسی&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;td&gt;↓&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز متابولیک&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;td&gt;↑&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;w&quot;&gt;⚠️ اگر جبران با انتظار نخواند (یا نبود)، &lt;b&gt;اختلال مختلط (mixed)&lt;/b&gt; مطرح است؛ مثلاً اسیدوز با HCO₃⁻ پایین و Pco₂ بالا: اسیدوز متابولیک + تنفسی (مثل اسهال + آمفیزم).&lt;/div&gt;
+
+&lt;h3&gt;نوموگرام اسید-باز (شکل ۳۱-۱۱)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;pH، HCO₃⁻ و Pco₂ را طبق معادله‌ی هندرسون-هاسلبالخ به هم وصل می‌کند؛ دایره‌ی مرکزی = حدود طبیعی؛ نواحی سایه‌دار = ۹۵٪ جبران طبیعی اختلالات ساده. خارج از سایه = احتمال اختلال مختلط.&lt;/li&gt;
+&lt;li&gt;جبران کامل نیاز به زمان دارد: ۶ تا ۱۲ ساعت (تنفسی در اختلال متابولیک) و ۳ تا ۵ روز (کلیوی در اختلال تنفسی).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;مثال از کتاب&lt;/th&gt;&lt;th&gt;تفسیر&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;pH ۷٫۳۰، HCO₃⁻ ۱۲، Pco₂ ۲۵&lt;/td&gt;&lt;td&gt;اسیدوز متابولیک &lt;b&gt;ساده&lt;/b&gt; با جبران تنفسی مناسب (Pco₂ از ۴۰ به ۲۵)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;pH ۷٫۱۵، HCO₃⁻ ۱۷، Pco₂ ۵۰&lt;/td&gt;&lt;td&gt;اسیدوز &lt;b&gt;مختلط&lt;/b&gt;: متابولیک (HCO₃⁻ پایین) + تنفسی (Pco₂ بالا به‌جای پایین)&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;آنیون گپ (Anion Gap)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;در پلاسما مجموع کاتیون‌ها و آنیون‌ها برابر است؛ آنیون گپ فقط یک &lt;b&gt;مفهوم تشخیصی&lt;/b&gt; بر پایه‌ی یون‌هایی است که در آزمایشگاه اندازه‌گیری می‌شوند: &lt;e&gt;AG = Na⁺ − (Cl⁻ + HCO₃⁻)&lt;/e&gt; (فرمول از دانش عمومی).&lt;/li&gt;
+&lt;li&gt;طبیعی: &lt;b&gt;۸ تا ۱۶ mEq/L&lt;/b&gt;. آنیون‌های نامشخص: آلبومین، فسفات، سولفات و آنیون‌های آلی؛ کاتیون‌های نامشخص: Ca²⁺، Mg²⁺، K⁺.&lt;/li&gt;
+&lt;li&gt;در اسیدوز متابولیک: اگر ↓ HCO₃⁻ با ↑ Cl⁻ هم‌اندازه جبران شود ← AG &lt;b&gt;طبیعی&lt;/b&gt; (هیپرکلرمیک). اگر اسید غیر HCl (لاکتیک، کتواسید) باشد، آنیون نامشخص ↑ ← AG &lt;b&gt;افزایش&lt;/b&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;AG افزایش‌یافته (کلر نرمال)&lt;/th&gt;&lt;th&gt;AG طبیعی (هیپرکلرمی)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;کتواسیدوز دیابتی، اسیدوز لاکتیک، نارسایی مزمن کلیه، مسمومیت سالیسیلات، متانول، اتیلن‌گلیکول، گرسنگی&lt;/td&gt;&lt;td&gt;اسهال، RTA، مهارکننده‌های کربنیک انیدراز، آدیسون&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;sum&quot;&gt;&lt;h3&gt;✍️ خلاصه‌ی نهایی فصل&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;pH ۷٫۴ = ۶٫۱ + log (۲۴ / ۱٫۲)؛ HCO₃⁻ با کلیه، Pco₂ با ریه.&lt;/li&gt;
+&lt;li&gt;بافر (ثانیه) ← ریه (دقیقه، ۵۰ تا ۷۵٪) ← کلیه (ساعت تا روز، قوی‌ترین).&lt;/li&gt;
+&lt;li&gt;کلیه: ≈ ۴۴۰۰ mEq H⁺ ترشح؛ ۴۳۲۰ HCO₃⁻ بازجذب؛ HCO₃⁻ جدید با فسفات (۳۰ تا ۴۰) و NH₄⁺ (تا ۵۰۰ mEq/day).&lt;/li&gt;
+&lt;li&gt;تشخیص: pH ← Pco₂ و HCO₃⁻ ← نوموگرام ← آنیون گپ.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+
+&lt;h3&gt;🏆 مقایسه‌ی طلایی: چهار اختلال ساده&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;اولیه&lt;/th&gt;&lt;th&gt;جبران&lt;/th&gt;&lt;th&gt;مثال بالینی&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز تنفسی&lt;/td&gt;&lt;td&gt;↑ Pco₂&lt;/td&gt;&lt;td&gt;↑ HCO₃⁻ (کلیه، ۳ تا ۵ روز)&lt;/td&gt;&lt;td&gt;آمفیزم&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز تنفسی&lt;/td&gt;&lt;td&gt;↓ Pco₂&lt;/td&gt;&lt;td&gt;↓ HCO₃⁻ (کلیه)&lt;/td&gt;&lt;td&gt;ارتفاع زیاد&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;اسیدوز متابولیک&lt;/td&gt;&lt;td&gt;↓ HCO₃⁻&lt;/td&gt;&lt;td&gt;↓ Pco₂ (ریه، ۶ تا ۱۲ ساعت)&lt;/td&gt;&lt;td&gt;اسهال، دیابت&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;آلکالوز متابولیک&lt;/td&gt;&lt;td&gt;↑ HCO₃⁻&lt;/td&gt;&lt;td&gt;↑ Pco₂ (محدود)&lt;/td&gt;&lt;td&gt;استفراغ معده، مدرها&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+  </div>
+</section>
+
+<section id="panel-flashcards" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
+  <div class="empty">
+    <p class="big">هنوز فلش‌کارتی از Claude اینجا نیست.</p>
+    <p>هر وقت فایل فلش‌کارت‌های Claude رو بفرستی، توی همین بخش قرار می‌گیره.</p>
+  </div>
+</section>
+
+<section id="panel-exams" role="tabpanel" aria-labelledby="tab-exams" hidden>
+  <div class="chapter-bar">
+    <span class="lbl">آزمون‌های جامع:</span>
+    <button class="chip exam-chip" data-exam="ch30" aria-current="true">فصل ۳۰ گایتون</button>
+    <button class="chip exam-chip" data-exam="ch2729" aria-current="false">فصل‌های ۲۷ تا ۲۹ گایتون</button>
+  </div>
+  <div class="exam-wrap" id="exam-ch30">
+    <iframe class="exam-frame" title="آزمون جامع فصل ۳۰ گایتون" srcdoc="&lt;!DOCTYPE html>
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;>
+&lt;head>
+&lt;meta charset=&quot;utf-8&quot;>
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;>
+&lt;title>آزمون جامع فصل ۳۰ گایتون&lt;/title>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap&quot;>
+&lt;style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#12343a;--mute:#5b7478;--line:#cfe0de;--accent:#0f6f6a;--ok:#177a55;--okbg:#dff3ea;--bad:#b3304f;--badbg:#fbe3e9;color-scheme:light dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#0d1b1d;--card:#142a2d;--ink:#e3f0ee;--mute:#93b0ae;--line:#274347;--accent:#4fc3b8;--ok:#5fd3a1;--okbg:#12382c;--bad:#f08aa3;--badbg:#3a1c26}}
+:root[data-theme=&quot;dark&quot;]{--bg:#0d1b1d;--card:#142a2d;--ink:#e3f0ee;--mute:#93b0ae;--line:#274347;--accent:#4fc3b8;--ok:#5fd3a1;--okbg:#12382c;--bad:#f08aa3;--badbg:#3a1c26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:&quot;Vazirmatn&quot;,Tahoma,&quot;Segoe UI&quot;,sans-serif;line-height:1.9;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:19px;font-weight:800;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.tube{display:flex;gap:3px;margin:0 0 6px}
+.tube i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.tube i.ok{background:var(--ok)}.tube i.bad{background:var(--bad)}.tube i.cur{background:var(--accent)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.q{font-size:17px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin:0 0 9px;cursor:pointer}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.exp{margin:12px 0 0;padding:11px 13px;border-radius:10px;background:var(--bg);font-size:15px}
+.exp b{color:var(--accent)}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.score{font-size:44px;font-weight:800;margin:4px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.rev{margin-top:16px}
+.rev h2{font-size:16px;margin:18px 0 6px}
+.rev .item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tab{flex:1;font:inherit;font-weight:600;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tab:focus-visible,.li:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.navrow{display:flex;gap:10px}.navrow .btn{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:12px 0 0}
+.li{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.li .n{font-weight:800;min-width:1.6em;color:var(--accent)}
+.li .t{flex:1;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .ch{font-size:12px;color:var(--mute)}
+.li .s{font-weight:800;min-width:1.2em;text-align:center;color:var(--mute)}
+.li .s.ok{color:var(--ok)}.li .s.bad{color:var(--bad)}
+.mark{display:inline-block;font:inherit;font-size:13px;font-weight:600;background:transparent;color:var(--mute);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;margin-top:12px;cursor:pointer}
+.mark.on{color:#8a6d00;border-color:#d9a400;background:#fdf3d0}
+@media (prefers-color-scheme:dark){.mark.on{color:#ffd94d;border-color:#8a6d1f;background:#3a3112}}
+.mark:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+&lt;/style>
+&lt;/head>
+&lt;body>
+&lt;main id=&quot;app&quot;>&lt;/main>
+&lt;script>
+var Q=[
+{c:&quot;پتاسیم&quot;,q:&quot;بخش عمده‌ی تنظیم روزانه‌ی دفع پتاسیم در کدام قسمت نفرون انجام می‌شود؟&quot;,o:[&quot;توبول دیستال انتهایی و جمع‌کننده‌ی قشری (ترشح سلول اصلی)&quot;,&quot;توبول پروگزیمال&quot;,&quot;شاخه‌ی نازک نزولی هنله&quot;,&quot;شاخه‌ی ضخیم صعودی هنله&quot;],a:0,e:&quot;پروگزیمال (≈ ۶۵٪) و قوس هنله (≈ ۲۵ تا ۳۰٪) سهم نسبتاً ثابتی را بازجذب می‌کنند؛ تغییرات روزانه از ترشح دیستال می‌آید.&quot;},
+{c:&quot;پتاسیم&quot;,q:&quot;ترشح K⁺ توسط سلول اصلی چگونه انجام می‌شود؟&quot;,o:[&quot;H⁺-K⁺ ATPase لومنی K⁺ را به لومن می‌فرستد&quot;,&quot;پمپ Na⁺-K⁺ قاعده‌ای K⁺ را وارد سلول می‌کند و سپس K⁺ از کانال‌های ROMK و BK به لومن منتشر می‌شود&quot;,&quot;هم‌ناقل NKCC2 آن را به لومن می‌راند&quot;,&quot;با اسمز آب همراه می‌شود&quot;],a:1,e:&quot;مرحله‌ی دوم غیرفعال است و شیب را غلظت بالای K⁺ داخل سلول می‌سازد.&quot;},
+{c:&quot;پتاسیم&quot;,q:&quot;کدام عامل ترشح K⁺ را کاهش می‌دهد؟&quot;,o:[&quot;افزایش آلدوسترون&quot;,&quot;افزایش جریان توبولی&quot;,&quot;اسیدوز حاد&quot;,&quot;افزایش K⁺ ECF&quot;],a:2,e:&quot;اسیدوز حاد فعالیت پمپ Na⁺-K⁺ را کم می‌کند؛ اما اسیدوز مزمن با افزایش جریان دیستال باعث اتلاف K⁺ می‌شود.&quot;},
+{c:&quot;پتاسیم&quot;,q:&quot;چرا دریافت زیاد Na⁺ دفع K⁺ را تقریباً ثابت می‌گذارد؟&quot;,o:[&quot;فقط آلدوسترون زیاد می‌شود&quot;,&quot;فقط جریان توبولی کم می‌شود&quot;,&quot;جذب روده‌ای K⁺ کم می‌شود&quot;,&quot;آلدوسترون ↓ (ترشح K⁺ ↓) و جریان دیستال ↑ (ترشح K⁺ ↑) همدیگر را خنثی می‌کنند&quot;],a:3,e:&quot;با دریافت کم Na⁺ هم دو اثر مخالف همدیگر را خنثی می‌کنند.&quot;},
+{c:&quot;پتاسیم&quot;,q:&quot;کمبود شدید K⁺ در سلول‌های نوع A چه می‌کند و نتیجه چیست؟&quot;,o:[&quot;H⁺-K⁺ ATPase زیاد می‌شود؛ K⁺ بازجذب، H⁺ ترشح و آلکالوز ایجاد می‌شود&quot;,&quot;H⁺-K⁺ ATPase کم می‌شود؛ اسیدوز&quot;,&quot;K⁺ ترشح و H⁺ بازجذب می‌شود؛ اسیدوز&quot;,&quot;هر دو یون ترشح می‌شوند؛ اسیدوز&quot;],a:0,e:&quot;هر H⁺ ترشح‌شده یک HCO₃⁻ جدید به خون اضافه می‌کند.&quot;},
+{c:&quot;پتاسیم&quot;,q:&quot;کدام جفت K⁺ را به داخل سلول می‌برند؟&quot;,o:[&quot;کمبود انسولین و اسیدوز&quot;,&quot;β-بلاکر و ورزش شدید&quot;,&quot;انسولین و تحریک β-آدرنرژیک&quot;,&quot;لیز سلولی و افزایش اسمولاریته‌ی ECF&quot;],a:2,e:&quot;انسولین و β₂ پمپ Na⁺-K⁺ را تحریک می‌کنند؛ آلکالوز و آلدوسترون هم K⁺ را به سلول می‌برند.&quot;},
+{c:&quot;پتاسیم&quot;,q:&quot;در سندرم کان چه ترکیبی دیده می‌شود؟&quot;,o:[&quot;هیپرکالمی و اسیدوز&quot;,&quot;هیپوکالمی و آلکالوز متابولیک&quot;,&quot;هیپوکالمی و اسیدوز&quot;,&quot;هیپرکالمی و آلکالوز&quot;],a:1,e:&quot;آلدوسترون زیاد ترشح K⁺ و H⁺ را زیاد می‌کند و هیپوکالمی هم پمپ نوع A را فعال‌تر می‌کند.&quot;},
+{c:&quot;کلسیم و فسفات و Mg&quot;,q:&quot;اثر pH بر کلسیم پلاسما کدام است؟&quot;,o:[&quot;آلکالوز Ca یونیزه را زیاد می‌کند&quot;,&quot;اسیدوز Ca یونیزه را کم می‌کند&quot;,&quot;pH اثری ندارد&quot;,&quot;اسیدوز اتصال Ca به پروتئین را کم و Ca یونیزه را زیاد می‌کند&quot;],a:3,e:&quot;آلکالوز Ca یونیزه را کم می‌کند و بیمار را مستعد تتانی هیپوکلسمیک می‌کند.&quot;},
+{c:&quot;کلسیم و فسفات و Mg&quot;,q:&quot;کاهش کلسیم ECF چه زنجیره‌ای را راه می‌اندازد؟&quot;,o:[&quot;فعالیت CSR پاراتیروئید ↓ ← PTH ↑ ← بازجذب استخوانی ↑&quot;,&quot;CSR ↑ ← PTH ↓ ← رسوب در استخوان&quot;,&quot;کلسی‌تونین ↑ ← بازجذب استخوانی ↑&quot;,&quot;آلدوسترون ↑ ← جذب روده‌ای ↑&quot;],a:0,e:&quot;PTH سه اثر دارد: بازجذب استخوانی، فعال‌سازی ویتامین D و افزایش بازجذب کلیوی Ca.&quot;},
+{c:&quot;کلسیم و فسفات و Mg&quot;,q:&quot;حدود چند درصد کلسیم فیلتر شده در پروگزیمال بازجذب می‌شود و عمدتاً از چه مسیری؟&quot;,o:[&quot;≈ ۶۵٪؛ فقط ترانس‌سلولی فعال&quot;,&quot;≈ ۶۵٪؛ پاراسلولی&quot;,&quot;≈ ۲۵٪؛ پاراسلولی&quot;,&quot;≈ ۹۹٪؛ ترانس‌سلولی&quot;],a:1,e:&quot;فقط حدود ۲۰٪ بازجذب پروگزیمالی ترانس‌سلولی است و پروگزیمال مستقل از PTH است.&quot;},
+{c:&quot;کلسیم و فسفات و Mg&quot;,q:&quot;کدام عامل دفع کلسیم را کم می‌کند؟&quot;,o:[&quot;افزایش حجم ECF&quot;,&quot;اسیدوز متابولیک&quot;,&quot;کاهش فسفات پلاسما&quot;,&quot;افزایش PTH&quot;],a:3,e:&quot;PTH بازجذب را در ضخیم صعودی و دیستال زیاد می‌کند؛ ↑ حجم ECF و اسیدوز دفع Ca را زیاد می‌کنند.&quot;},
+{c:&quot;کلسیم و فسفات و Mg&quot;,q:&quot;PTH بر دفع فسفات چه اثری دارد؟&quot;,o:[&quot;بازجذب فسفات را زیاد و دفع را کم می‌کند&quot;,&quot;اثری ندارد&quot;,&quot;هم‌انتقال‌دهنده‌های Na⁺-فسفات را کم می‌کند و دفع فسفات ↑&quot;,&quot;فقط جذب روده‌ای فسفات را زیاد می‌کند&quot;],a:2,e:&quot;PTH هم بازجذب استخوانی (آزاد شدن فسفات) و هم دفع کلیوی فسفات را زیاد می‌کند.&quot;},
+{c:&quot;کلسیم و فسفات و Mg&quot;,q:&quot;محل اصلی بازجذب منیزیم کدام است؟&quot;,o:[&quot;قوس هنله (≈ ۶۵٪)&quot;,&quot;پروگزیمال (≈ ۶۵٪)&quot;,&quot;جمع‌کننده (≈ ۶۵٪)&quot;,&quot;دیستال (≈ ۶۵٪)&quot;],a:0,e:&quot;پروگزیمال حدود ۲۵٪ و دیستال و جمع‌کننده کمتر از ۵٪ را بازجذب می‌کنند.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;کدام ویژگی ناتریورز فشاری حاد را توصیف می‌کند؟&quot;,o:[&quot;کاملاً وابسته به آلدوسترون است&quot;,&quot;فقط با ADH کار می‌کند&quot;,&quot;فقط در حالت مزمن دیده می‌شود&quot;,&quot;مستقل از سمپاتیک و هورمون‌هاست و در کلیه‌ی جداشده هم دیده می‌شود&quot;],a:3,e:&quot;افزایش حاد فشار ۳۰ تا ۵۰ mmHg دفع Na⁺ را ۲ تا ۳ برابر می‌کند؛ در حالت مزمن با کاهش رنین قوی‌تر هم می‌شود.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;ترتیب درست حلقه‌ی فیدبک کلیه-مایعات بدن پس از افزایش حجم خون کدام است؟&quot;,o:[&quot;فشار ↑ ← MCFP ↑ ← برون‌ده ↑ ← دفع ↑&quot;,&quot;MCFP ↑ ← بازگشت وریدی ↑ ← برون‌ده ↑ ← فشار ↑ ← دفع ↑&quot;,&quot;برون‌ده ↑ ← MCFP ↑ ← بازگشت وریدی ↑ ← فشار ↑&quot;,&quot;دفع ↑ ← حجم ↑ ← فشار ↑ ← MCFP ↑&quot;],a:1,e:&quot;سه بزرگ‌نمایی (حجم ← برون‌ده ← فشار ← ادرار) حجم خون را تقریباً ثابت نگه می‌دارند.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;وقتی ECF بیش از ۳۰ تا ۵۰٪ بالاتر از طبیعی برود، مایع اضافه عمدتاً کجا می‌رود و چرا؟&quot;,o:[&quot;به خون؛ چون MCFP کم می‌شود&quot;,&quot;به ICF؛ چون اسمولاریته کم می‌شود&quot;,&quot;به بینابین؛ چون Pif مثبت و بافت پرکمپلیانس می‌شود&quot;,&quot;به لنف؛ چون Pif منفی می‌شود&quot;],a:2,e:&quot;بینابین مخزن سرریز است (۱۰ تا ۳۰ لیتر) و ضریب اطمینان در برابر ادم از دست می‌رود.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;در ترشح مزمن زیاد آلدوسترون (کان) چرا کلیه از احتباس سدیم «فرار» می‌کند؟&quot;,o:[&quot;افزایش فشار خون ناتریورز و دیورز فشاری ایجاد می‌کند&quot;,&quot;آلدوسترون ناگهان کم می‌شود&quot;,&quot;GFR صفر می‌شود&quot;,&quot;ADH کم می‌شود&quot;],a:0,e:&quot;پس از ۱ تا ۳ روز ECF حدود ۱۰ تا ۱۵٪ بالا و فشار هم بالا می‌رود و دفع با دریافت برابر می‌شود.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;ADH زیاد (مثل SIADH) چه پیامد معمولی دارد؟&quot;,o:[&quot;هیپرناترمی شدید&quot;,&quot;هیپوناترمی شدید با افزایش اندک حجم ECF&quot;,&quot;هیپرتانسیون شدید و ادم عمومی&quot;,&quot;پلی‌یوری شدید&quot;],a:1,e:&quot;ECF حداکثر ۵ تا ۱۰٪ و فشار کمتر از ۱۰ mmHg بالا می‌رود، ولی Na⁺ رقیق می‌شود.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;کدام جمله درباره‌ی ANP درست است؟&quot;,o:[&quot;محرکش افت فشار است و رنین را زیاد می‌کند&quot;,&quot;بازجذب Na⁺ در جمع‌کننده را زیاد می‌کند&quot;,&quot;GFR را کم می‌کند&quot;,&quot;محرکش کشش دهلیز است و با کاهش رنین و بازجذب Na⁺ جمع‌کننده، دفع نمک و آب را زیاد می‌کند&quot;],a:3,e:&quot;مازاد یا نبود ANP تغییر بزرگی در حجم خون نمی‌دهد چون ناتریورز فشاری آن را جبران می‌کند.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;در سندرم نفروتیک چرا ادم و احتباس سدیم هم‌زمان رخ می‌دهد؟&quot;,o:[&quot;فشار پورت بالا می‌رود و آسیت ایجاد می‌شود&quot;,&quot;سنتز پروتئین کبد زیاد می‌شود&quot;,&quot;پروتئین ادراری ← πc ↓ ← نشت به بافت ← حجم پلاسما ↓ ← RAAS و سمپاتیک ← احتباس Na⁺ ← رقیق‌تر شدن پروتئین و نشت بیشتر&quot;,&quot;نفوذپذیری گلومرول کم می‌شود&quot;],a:2,e:&quot;یک چرخه‌ی معیوب است که بدون برگرداندن پروتئین پلاسما به ادم شدید می‌رسد.&quot;},
+{c:&quot;سدیم و حجم&quot;,q:&quot;در نارسایی قلب، حجم خون و ECF چقدر تغییر می‌کنند؟&quot;,o:[&quot;حجم خون ≈ ۱۵ تا ۲۰٪ و ECF گاهی ≥ ۲۰۰٪ زیاد می‌شود&quot;,&quot;هر دو دقیقاً به یک نسبت&quot;,&quot;حجم خون ۲۰۰٪ و ECF ۲۰٪&quot;,&quot;هر دو کم می‌شوند&quot;],a:0,e:&quot;افت برون‌ده ← فعال شدن RAAS و سمپاتیک و اثر فشار پایین ← احتباس؛ بیشتر مایع در بینابین می‌ماند.&quot;}
+];
+var STORE=&quot;claude-ch30-quiz-v1&quot;;
+var app=document.getElementById(&quot;app&quot;),cur=0,tab=&quot;q&quot;,sel=[],ord=[],fin=false,sub=false,mk=[];
+function hasMk(k){return mk.indexOf(k)>=0}
+function save(){try{var a=[];for(var k=0;k&lt;Q.length;k++)a.push(sel[k]===undefined?null:sel[k]);localStorage.setItem(STORE,JSON.stringify({answers:a,marks:mk.slice(),submitted:!!(sub||fin)}))}catch(e){}}
+function restore(){try{var r=localStorage.getItem(STORE);if(!r)return;var d=JSON.parse(r);if(!d)return;if(d.answers)d.answers.forEach(function(v,i){if(v!==null&amp;&amp;v!==undefined&amp;&amp;i&lt;Q.length)sel[i]=+v});if(d.marks)mk=d.marks.filter(function(x){return typeof x===&quot;number&quot;&amp;&amp;x>=0&amp;&amp;x&lt;Q.length});if(d.submitted)sub=true}catch(e){}}
+function markBtn(k){return '&lt;button class=&quot;mark'+(hasMk(k)?&quot; on&quot;:&quot;&quot;)+'&quot; data-mk=&quot;'+k+'&quot;>'+(hasMk(k)?&quot;★ نشان‌شده&quot;:&quot;☆ نشان مرور&quot;)+'&lt;/button>'}
+function bindMk(){[].forEach.call(app.querySelectorAll(&quot;.mark&quot;),function(b){b.onclick=function(){var k=+b.getAttribute(&quot;data-mk&quot;),i=mk.indexOf(k);if(i>=0)mk.splice(i,1);else mk.push(k);save();render()}})}
+function fa(n){try{return n.toLocaleString(&quot;fa-IR&quot;)}catch(e){return String(n)}}
+function shuf(n){var a=[],k,j,t;for(k=0;k&lt;n;k++)a.push(k);for(k=n-1;k>0;k--){j=Math.floor(Math.random()*(k+1));t=a[k];a[k]=a[j];a[j]=t}return a}
+function od(k){return [0,1,2,3]}
+function st(k){return sel[k]===undefined?&quot;&quot;:(sel[k]===Q[k].a?&quot;ok&quot;:&quot;bad&quot;)}
+function tube(){var h=&quot;&quot;;for(var k=0;k&lt;Q.length;k++){h+='&lt;i class=&quot;'+(st(k)||(k===cur&amp;&amp;tab===&quot;q&quot;&amp;&amp;!fin?&quot;cur&quot;:&quot;&quot;))+'&quot;>&lt;/i>'}return '&lt;div class=&quot;tube&quot; aria-hidden=&quot;true&quot;>'+h+'&lt;/div>'}
+function head(){return '&lt;h1>آزمون جامع فصل ۳۰ گایتون&lt;/h1>&lt;p class=&quot;sub&quot;>تنظیم کلیوی K⁺ و Ca²⁺ و فسفات و Mg²⁺ و حجم ECF، ۲۱ سؤال&lt;/p>'}
+function tabs(){return '&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;>&lt;button class=&quot;tab'+(tab===&quot;q&quot;?&quot; on&quot;:&quot;&quot;)+'&quot; data-t=&quot;q&quot; role=&quot;tab&quot;>آزمون&lt;/button>&lt;button class=&quot;tab'+(tab===&quot;l&quot;?&quot; on&quot;:&quot;&quot;)+'&quot; data-t=&quot;l&quot; role=&quot;tab&quot;>فهرست سؤال‌ها&lt;/button>&lt;/div>'}
+function quiz(){
+ var q=Q[cur],a=sel[cur]!==undefined,h='&lt;div class=&quot;meta&quot;>&lt;span>سؤال '+fa(cur+1)+' از '+fa(Q.length)+'&lt;/span>&lt;span>'+q.c+'&lt;/span>&lt;/div>&lt;div class=&quot;card&quot;>&lt;p class=&quot;q&quot;>'+q.q+'&lt;/p>';
+ od(cur).forEach(function(oi){var c=&quot;opt&quot;;if(a){if(oi===q.a)c+=&quot; ok&quot;;else if(oi===sel[cur])c+=&quot; bad&quot;}h+='&lt;button class=&quot;'+c+'&quot; data-o=&quot;'+oi+'&quot;'+(a?&quot; disabled&quot;:&quot;&quot;)+'>'+q.o[oi]+'&lt;/button>'});
+ if(a)h+='&lt;div class=&quot;exp&quot;>&lt;b>'+(sel[cur]===q.a?&quot;درست&quot;:&quot;نادرست&quot;)+'.&lt;/b> '+q.e+'&lt;/div>';
+ h+=markBtn(cur)+'&lt;/div>&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;>&lt;button class=&quot;btn alt&quot; id=&quot;pv&quot; style=&quot;margin:0&quot;'+(cur?&quot;&quot;:&quot; disabled&quot;)+'>قبلی&lt;/button>&lt;button class=&quot;btn&quot; id=&quot;nx&quot; style=&quot;margin:0&quot;>'+(cur===Q.length-1?&quot;پایان آزمون&quot;:(a?&quot;بعدی&quot;:&quot;رد کردن&quot;))+'&lt;/button>&lt;/div>&lt;p class=&quot;hint&quot;>برای دیدن فهرست سؤال‌ها، صفحه را به راست بکشید.&lt;/p>';
+ return h}
+function list(){
+ var n=sel.filter(function(x){return x!==undefined}).length,h='&lt;div class=&quot;meta&quot;>&lt;span>پاسخ‌داده‌شده: '+fa(n)+' از '+fa(Q.length)+'&lt;/span>&lt;span>برای رفتن به سؤال، آن را بزنید&lt;/span>&lt;/div>';
+ Q.forEach(function(q,k){var s=st(k);h+='&lt;button class=&quot;li&quot; data-k=&quot;'+k+'&quot;>&lt;span class=&quot;n&quot;>'+fa(k+1)+'&lt;/span>&lt;span class=&quot;t&quot;>'+q.q+'&lt;/span>&lt;span class=&quot;ch&quot;>'+q.c+'&lt;/span>&lt;span class=&quot;s&quot; style=&quot;color:#c79400;min-width:1em&quot;>'+(hasMk(k)?&quot;★&quot;:&quot;&quot;)+'&lt;/span>&lt;span class=&quot;s '+s+'&quot;>'+(s===&quot;ok&quot;?&quot;✓&quot;:s===&quot;bad&quot;?&quot;✗&quot;:&quot;○&quot;)+'&lt;/span>&lt;/button>'});
+ return h+'&lt;button class=&quot;btn&quot; id=&quot;fn&quot;>پایان و دیدن نتیجه&lt;/button>'}
+function render(){if(fin)return result();app.innerHTML=head()+tube()+tabs()+(tab===&quot;q&quot;?quiz():list());bind()}
+function bind(){
+ bindMk();
+ [].forEach.call(app.querySelectorAll(&quot;.tab&quot;),function(b){b.onclick=function(){tab=b.getAttribute(&quot;data-t&quot;);render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.opt&quot;),function(b){b.onclick=function(){sel[cur]=+b.getAttribute(&quot;data-o&quot;);save();render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.li&quot;),function(b){b.onclick=function(){cur=+b.getAttribute(&quot;data-k&quot;);tab=&quot;q&quot;;render();window.scrollTo(0,0)}});
+ var p=document.getElementById(&quot;pv&quot;),x=document.getElementById(&quot;nx&quot;),f=document.getElementById(&quot;fn&quot;);
+ if(p)p.onclick=function(){cur--;render();window.scrollTo(0,0)};
+ if(x)x.onclick=function(){if(cur===Q.length-1){fin=true;sub=true;save();result()}else{cur++;render();window.scrollTo(0,0)}};
+ if(f)f.onclick=function(){fin=true;sub=true;save();result()};
+}
+function result(){
+ var tot=0,un=0;Q.forEach(function(q,k){if(sel[k]===undefined)un++;else if(sel[k]===q.a)tot++});
+ var h=head()+tube()+'&lt;div class=&quot;card&quot;>&lt;div class=&quot;meta&quot;>&lt;span>نتیجه‌ی نهایی&lt;/span>&lt;/div>&lt;div class=&quot;score&quot;>'+fa(tot)+' از '+fa(Q.length)+'&lt;/div>'+(un?'&lt;p class=&quot;sub&quot;>'+fa(un)+' سؤال بدون پاسخ ماند.&lt;/p>':&quot;&quot;);
+ ['پتاسیم','کلسیم و فسفات و Mg','سدیم و حجم'].forEach(function(c){var n=0,s=0;Q.forEach(function(q,k){if(q.c===c){n++;if(sel[k]===q.a)s++}});h+='&lt;div class=&quot;row&quot;>&lt;span>'+c+'&lt;/span>&lt;span>'+fa(s)+' از '+fa(n)+'&lt;/span>&lt;/div>'});
+ var w=[];Q.forEach(function(q,k){if(sel[k]!==q.a)w.push(k)});
+ h+='&lt;div class=&quot;rev&quot;>';
+ if(w.length){h+='&lt;h2>مرور سؤال‌های نادرست یا بدون پاسخ&lt;/h2>';w.forEach(function(k){var q=Q[k];h+='&lt;div class=&quot;item&quot;>&lt;p class=&quot;q&quot; style=&quot;font-size:15px;margin:0 0 6px&quot;>'+q.q+'&lt;/p>&lt;div>&lt;b>'+(sel[k]===undefined?&quot;بدون پاسخ&quot;:&quot;پاسخ شما نادرست بود&quot;)+'&lt;/b>&lt;/div>&lt;div>&lt;b>پاسخ درست:&lt;/b> '+q.o[q.a]+'&lt;/div>&lt;div class=&quot;exp&quot;>'+q.e+'&lt;/div>'+markBtn(k)+'&lt;/div>'})}
+ else h+='&lt;p>همه‌ی پاسخ‌ها درست بود.&lt;/p>';
+ h+='&lt;/div>&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;>&lt;button class=&quot;btn alt&quot; id=&quot;bk&quot; style=&quot;margin:0&quot;>بازگشت به آزمون&lt;/button>&lt;button class=&quot;btn&quot; id=&quot;rs&quot; style=&quot;margin:0&quot;>شروع دوباره&lt;/button>&lt;/div>&lt;/div>';
+ app.innerHTML=h;window.scrollTo(0,0);
+ bindMk();
+ document.getElementById(&quot;bk&quot;).onclick=function(){fin=false;tab=&quot;l&quot;;render()};
+ document.getElementById(&quot;rs&quot;).onclick=function(){cur=0;sel=[];ord=[];mk=[];sub=false;tab=&quot;q&quot;;fin=false;try{localStorage.removeItem(STORE)}catch(e){}render()};
+}
+var tx=0,ty=0;
+document.addEventListener(&quot;touchstart&quot;,function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener(&quot;touchend&quot;,function(e){
+ if(fin)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+ if(Math.abs(dx)&lt;70||Math.abs(dx)&lt;Math.abs(dy)*1.5)return;
+ if(dx>0&amp;&amp;tab===&quot;q&quot;){tab=&quot;l&quot;;render()}else if(dx&lt;0&amp;&amp;tab===&quot;l&quot;){tab=&quot;q&quot;;render()}
+},{passive:true});
+restore();
+render();
+&lt;/script>
+&lt;/body>
+&lt;/html>
+"></iframe>
+  </div>
+  <div class="exam-wrap" id="exam-ch2729" hidden>
+    <iframe class="exam-frame" title="آزمون فیزیولوژی کلیه: فصل‌های ۲۷ تا ۲۹ گایتون" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;آزمون فیزیولوژی کلیه: فصل‌های ۲۷ تا ۲۹ گایتون&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap&quot;&gt;
+&lt;style&gt;
+:root{--bg:#eef4f3;--card:#fff;--ink:#12343a;--mute:#5b7478;--line:#cfe0de;--accent:#0f6f6a;--ok:#177a55;--okbg:#dff3ea;--bad:#b3304f;--badbg:#fbe3e9;color-scheme:light dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#0d1b1d;--card:#142a2d;--ink:#e3f0ee;--mute:#93b0ae;--line:#274347;--accent:#4fc3b8;--ok:#5fd3a1;--okbg:#12382c;--bad:#f08aa3;--badbg:#3a1c26}}
+:root[data-theme=&quot;dark&quot;]{--bg:#0d1b1d;--card:#142a2d;--ink:#e3f0ee;--mute:#93b0ae;--line:#274347;--accent:#4fc3b8;--ok:#5fd3a1;--okbg:#12382c;--bad:#f08aa3;--badbg:#3a1c26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:&quot;Vazirmatn&quot;,Tahoma,&quot;Segoe UI&quot;,sans-serif;line-height:1.9;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:19px;font-weight:800;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.tube{display:flex;gap:3px;margin:0 0 6px}
+.tube i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.tube i.ok{background:var(--ok)}.tube i.bad{background:var(--bad)}.tube i.cur{background:var(--accent)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.q{font-size:17px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin:0 0 9px;cursor:pointer}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.exp{margin:12px 0 0;padding:11px 13px;border-radius:10px;background:var(--bg);font-size:15px}
+.exp b{color:var(--accent)}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.score{font-size:44px;font-weight:800;margin:4px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.rev{margin-top:16px}
+.rev h2{font-size:16px;margin:18px 0 6px}
+.rev .item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tab{flex:1;font:inherit;font-weight:600;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tab:focus-visible,.li:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.navrow{display:flex;gap:10px}.navrow .btn{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:12px 0 0}
+.li{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.li .n{font-weight:800;min-width:1.6em;color:var(--accent)}
+.li .t{flex:1;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .ch{font-size:12px;color:var(--mute)}
+.li .s{font-weight:800;min-width:1.2em;text-align:center;color:var(--mute)}
+.li .s.ok{color:var(--ok)}.li .s.bad{color:var(--bad)}
+.mark{display:inline-block;font:inherit;font-size:13px;font-weight:600;background:transparent;color:var(--mute);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;margin-top:12px;cursor:pointer}
+.mark.on{color:#8a6d00;border-color:#d9a400;background:#fdf3d0}
+@media (prefers-color-scheme:dark){.mark.on{color:#ffd94d;border-color:#8a6d1f;background:#3a3112}}
+.mark:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;app&quot;&gt;&lt;/main&gt;
+&lt;script&gt;
+var Q=[
+{c:27,q:&quot;کسر فیلتراسیون (FF) در حالت طبیعی تقریباً چقدر است؟&quot;,o:[&quot;حدود ۰٫۲&quot;,&quot;حدود ۰٫۰۲&quot;,&quot;حدود ۰٫۵&quot;,&quot;حدود ۰٫۹۹&quot;],a:0,e:&quot;FF = GFR ÷ جریان پلاسمای کلیه؛ یعنی حدود ۲۰٪ پلاسمای ورودی فیلتر می‌شود (۱۲۵ ÷ ۶۲۵).&quot;},
+{c:27,q:&quot;کدام ویژگی مانع عبور پروتئین‌های پلاسما از غشای گلومرول می‌شود؟&quot;,o:[&quot;بار مثبت پودوسیت‌ها&quot;,&quot;بار منفی لایه‌ها، علاوه بر سد اندازه‌ای&quot;,&quot;نبود منفذ (fenestrae) در اندوتلیوم&quot;,&quot;نفوذناپذیری غشای پایه به آب&quot;],a:1,e:&quot;هر سه لایه (اندوتلیوم، غشای پایه، پودوسیت) بار منفی دارند و پروتئین‌های دارای بار منفی را دفع می‌کنند.&quot;},
+{c:27,q:&quot;اگر PG = ۶۰، PB = ۱۸ و πG = ۳۲ mmHg باشد، فشار خالص فیلتراسیون چقدر است؟&quot;,o:[&quot;+۴۲ mmHg&quot;,&quot;+۲۲ mmHg&quot;,&quot;+۱۰ mmHg&quot;,&quot;+۷۴ mmHg&quot;],a:2,e:&quot;&lt;span class='ltr'&gt;60 − 18 − 32 = +10 mmHg&lt;/span&gt;؛ با Kf حدود ۱۲٫۵ همین GFR ≈ ۱۲۵ mL/min را می‌دهد.&quot;},
+{c:27,q:&quot;سنگ حالب باعث کاهش GFR می‌شود. کدام نیرو بالا می‌رود؟&quot;,o:[&quot;فشار کلوئید اسمزی کپسول بومن&quot;,&quot;PG (فشار هیدروستاتیک گلومرول)&quot;,&quot;Kf&quot;,&quot;PB (فشار کپسول بومن)&quot;],a:3,e:&quot;انسداد مسیر ادراری ← PB بالا ← فشار خالص فیلتراسیون کم ← GFR پایین. ادامه‌اش هیدرونفروز است.&quot;},
+{c:27,q:&quot;چرا انقباض خیلی شدید آرتریول وابران (بیش از حدود ۳ برابر) GFR را کم می‌کند؟&quot;,o:[&quot;افزایش πG بیشتر از افزایش PG می‌شود&quot;,&quot;Kf کم می‌شود&quot;,&quot;PB بالا می‌رود&quot;,&quot;آرتریول آوران گشاد می‌شود&quot;],a:0,e:&quot;جریان خون کلیه کم و FF زیاد می‌شود؛ πG به‌صورت غیرخطی (اثر دونان) بالا می‌رود و بر افزایش PG غلبه می‌کند.&quot;},
+{c:27,q:&quot;آنژیوتانسین II در بیشتر شرایط فیزیولوژیک کدام را منقبض می‌کند و نتیجه چیست؟&quot;,o:[&quot;وابران؛ PG کم و جریان خون زیاد می‌شود&quot;,&quot;آوران؛ PG کم می‌شود&quot;,&quot;وابران؛ PG بالا می‌رود و جریان خون کلیه کم می‌شود&quot;,&quot;هر دو به یک اندازه؛ GFR دو برابر می‌شود&quot;],a:2,e:&quot;آوران با NO و پروستاگلاندین‌ها محافظت می‌شود و وابران بسیار حساس است؛ این‌طور GFR در کاهش حجم یا فشار حفظ می‌شود.&quot;},
+{c:27,q:&quot;در بازخورد توبولوگلومرولی، کاهش NaCl در ماکولادنسا چه می‌کند؟&quot;,o:[&quot;آوران را منقبض و رنین را کم می‌کند&quot;,&quot;آوران را گشاد و ترشح رنین را زیاد می‌کند&quot;,&quot;وابران را گشاد می‌کند&quot;,&quot;فقط Kf را زیاد می‌کند&quot;],a:1,e:&quot;اتساع آوران و رنین ← آنژیوتانسین II ← انقباض وابران؛ هر دو شاخه PG را بالا می‌برند و GFR برمی‌گردد.&quot;},
+{c:28,q:&quot;بازجذب از مایع بینابین به مویرگ دور توبولی با کدام مکانیسم انجام می‌شود؟&quot;,o:[&quot;هم‌انتقالی Na⁺-K⁺-2Cl⁻&quot;,&quot;انتقال فعال اولیه&quot;,&quot;انتقال فعال ثانویه&quot;,&quot;اولترافیلتراسیون (جریان توده‌ای) با نیروهای هیدروستاتیک و کلوئید اسمزی&quot;],a:3,e:&quot;مویرگ دور توبولی مثل انتهای وریدی مویرگ‌ها نیروی خالص بازجذبی دارد.&quot;},
+{c:28,q:&quot;در بازجذب Na⁺ در پروگزیمال، کدام مرحله مستقیماً از ATP استفاده می‌کند؟&quot;,o:[&quot;خروج از غشای قاعده‌ای-جانبی با Na⁺-K⁺ ATPase&quot;,&quot;ورود از غشای لومنی&quot;,&quot;عبور از دیواره‌ی مویرگ دور توبولی&quot;,&quot;حرکت آب با اسمز&quot;],a:0,e:&quot;ورود لومنی غیرفعال است؛ پمپ قاعده‌ای شیب Na⁺ و پتانسیل منفی را می‌سازد.&quot;},
+{c:28,q:&quot;چرا Na⁺ لومن به‌راحتی وارد سلول پروگزیمال می‌شود؟&quot;,o:[&quot;پمپ ATPase روی غشای لومنی&quot;,&quot;شیب غلظتی (۱۴۰ در برابر حدود ۱۲) و پتانسیل منفی حدود ۷۰− mV داخل سلول&quot;,&quot;بار مثبت داخل سلول&quot;,&quot;اسمز آب&quot;],a:1,e:&quot;هم غلظت Na⁺ بیرون بسیار بیشتر است و هم داخل سلول منفی است و کاتیون را می‌کشد.&quot;},
+{c:28,q:&quot;تقریباً چند درصد گلوکز فیلترشده با SGLT2 و در کدام بخش بازجذب می‌شود؟&quot;,o:[&quot;حدود ۵۰٪؛ قوس هنله&quot;,&quot;حدود ۱۰٪؛ ابتدای پروگزیمال&quot;,&quot;حدود ۹۰٪؛ انتهای پروگزیمال (S3)&quot;,&quot;حدود ۹۰٪؛ ابتدای پروگزیمال (S1)&quot;],a:3,e:&quot;بقیه (حدود ۱۰٪) را SGLT1 در بخش‌های بعدی برمی‌دارد؛ خروج قاعده‌ای با GLUT2 (S1) و GLUT1 (S3) است.&quot;},
+{c:28,q:&quot;چرا بازجذب گلوکز «انتقال فعال ثانویه» نامیده می‌شود؟&quot;,o:[&quot;با انتشار ساده وارد می‌شود&quot;,&quot;گلوکز مستقیماً ATP می‌شکند&quot;,&quot;گلوکز برخلاف شیب و با انرژی شیب Na⁺ (حاصل پمپ Na⁺-K⁺) وارد می‌شود&quot;,&quot;فقط با اسمز آب جابه‌جا می‌شود&quot;],a:2,e:&quot;ATP مستقیم برای گلوکز مصرف نمی‌شود، اما بازجذبش به انرژی پمپ Na⁺-K⁺ وابسته است.&quot;},
+{c:28,q:&quot;تقریباً چند درصد آب فیلترشده در قوس هنله بازجذب می‌شود و بیشتر در کدام بخش؟&quot;,o:[&quot;حدود ۲۰٪؛ نازک نزولی&quot;,&quot;حدود ۶۵٪؛ ضخیم صعودی&quot;,&quot;حدود ۲۰٪؛ ضخیم صعودی&quot;,&quot;حدود ۵٪؛ نازک صعودی&quot;],a:0,e:&quot;صعودی (نازک و ضخیم) تقریباً به آب بی‌نفوذ است؛ پروگزیمال حدود ۶۵٪ را بازجذب می‌کند.&quot;},
+{c:28,q:&quot;هم‌ناقل NKCC2 در ضخیم صعودی کدام نسبت را جابه‌جا می‌کند؟&quot;,o:[&quot;۳ Na⁺ : ۲ K⁺&quot;,&quot;۲ Na⁺ : ۱ Cl⁻ : ۱ K⁺&quot;,&quot;۱ Na⁺ : ۱ Cl⁻ : ۲ K⁺&quot;,&quot;۱ Na⁺ : ۲ Cl⁻ : ۱ K⁺&quot;],a:3,e:&quot;فوروزماید، اتاکرینیک‌اسید و بومتانید همین ناقل را مهار می‌کنند.&quot;},
+{c:28,q:&quot;علت مثبت بودن لومن (حدود ۸+ mV) در ضخیم صعودی و پیامدش چیست؟&quot;,o:[&quot;ترشح بی‌کربنات؛ دفع Ca²⁺&quot;,&quot;بازگشت K⁺ به لومن؛ بازجذب پاراسلولی Ca²⁺ و Mg²⁺&quot;,&quot;ورود Cl⁻ بدون Na⁺؛ بازجذب آب&quot;,&quot;فعالیت پمپ Ca²⁺؛ ترشح Mg²⁺&quot;],a:1,e:&quot;NKCC2 خودش خنثی است، اما نشت برگشتی K⁺ لومن را مثبت می‌کند و کاتیون‌ها را از مسیر پاراسلولی می‌راند.&quot;},
+{c:29,q:&quot;چه ترکیبی ضرب‌کننده‌ی جریان‌متقابل را ممکن می‌کند؟&quot;,o:[&quot;هر دو شاخه نفوذپذیر به آب&quot;,&quot;نزولی با پمپ NaCl و صعودی نفوذپذیر به آب&quot;,&quot;صعودی ضخیم بی‌نفوذ به آب با پمپ NaCl، و نزولی نفوذپذیر به آب&quot;,&quot;هر دو شاخه فقط به آب بی‌نفوذ&quot;],a:2,e:&quot;صعودی املاح را بدون آب به بینابین می‌اندازد و نزولی با بینابین هم‌اسمولار می‌شود.&quot;},
+{c:29,q:&quot;اثر تکی پمپ صعودی ضخیم (گرادیان افقی بین لومن و بینابین) تقریباً چقدر است؟&quot;,o:[&quot;حدود ۲۰۰ mOsm/L&quot;,&quot;حدود ۵۰ mOsm/L&quot;,&quot;حدود ۱۲۰۰ mOsm/L&quot;,&quot;حدود ۳۰۰ mOsm/L&quot;],a:0,e:&quot;بیش‌تر از این نمی‌شود، چون بازگشت پاراسلولی یون‌ها آن را متعادل می‌کند.&quot;},
+{c:29,q:&quot;با تکرار مراحل ضرب‌کننده، اسمولاریته‌ی بینابین مدولا به چقدر می‌رسد؟&quot;,o:[&quot;حدود ۴۰۰ mOsm/L&quot;,&quot;۱۲۰۰ تا ۱۴۰۰ mOsm/L&quot;,&quot;حدود ۵۰۰ mOsm/L&quot;,&quot;حدود ۳۰۰ mOsm/L&quot;],a:1,e:&quot;از ۳۰۰ شروع می‌شود و با هر چرخه (۴۰۰، ۵۰۰، …) بالاتر می‌رود تا ۱۲۰۰ تا ۱۴۰۰.&quot;},
+{c:29,q:&quot;در قدم ۴ ضرب‌کننده چه اتفاقی می‌افتد؟&quot;,o:[&quot;نزولی دیگر با بینابین هم‌اسمولار نمی‌شود&quot;,&quot;پمپ صعودی خاموش می‌شود&quot;,&quot;آب از صعودی ضخیم خارج می‌شود&quot;,&quot;مایع تازه از پروگزیمال وارد می‌شود و مایع هیپراسموتیک نزولی را به صعودی می‌راند&quot;],a:3,e:&quot;قدم‌های ۱ تا ۳ یک عکس ساکن‌اند؛ جریان از قدم ۴ شروع می‌شود و چرخه را ادامه می‌دهد.&quot;},
+{c:29,q:&quot;چرا مایع در صعودی ضخیم رقیق می‌شود؟&quot;,o:[&quot;املاح به لومن ترشح می‌شوند&quot;,&quot;آب بیشتر از املاح بازجذب می‌شود&quot;,&quot;املاح بازجذب می‌شوند ولی آب به‌دلیل بی‌نفوذی همراهشان نمی‌رود&quot;,&quot;اوره به لومن اضافه می‌شود&quot;],a:2,e:&quot;همین رقیق‌شدن پایه‌ی توانایی کلیه برای رقیق یا غلیظ کردن ادرار است.&quot;}
+];
+var STORE=&quot;claude-ch27-29-quiz-v1&quot;;
+var app=document.getElementById(&quot;app&quot;),cur=0,tab=&quot;q&quot;,sel=[],ord=[],fin=false,sub=false,mk=[];
+function hasMk(k){return mk.indexOf(k)&gt;=0}
+function save(){try{var a=[];for(var k=0;k&lt;Q.length;k++)a.push(sel[k]===undefined?null:sel[k]);localStorage.setItem(STORE,JSON.stringify({answers:a,marks:mk.slice(),submitted:!!(sub||fin)}))}catch(e){}}
+function restore(){try{var r=localStorage.getItem(STORE);if(!r)return;var d=JSON.parse(r);if(!d)return;if(d.answers)d.answers.forEach(function(v,i){if(v!==null&amp;&amp;v!==undefined&amp;&amp;i&lt;Q.length)sel[i]=+v});if(d.marks)mk=d.marks.filter(function(x){return typeof x===&quot;number&quot;&amp;&amp;x&gt;=0&amp;&amp;x&lt;Q.length});if(d.submitted)sub=true}catch(e){}}
+function markBtn(k){return '&lt;button class=&quot;mark'+(hasMk(k)?&quot; on&quot;:&quot;&quot;)+'&quot; data-mk=&quot;'+k+'&quot;&gt;'+(hasMk(k)?&quot;★ نشان‌شده&quot;:&quot;☆ نشان مرور&quot;)+'&lt;/button&gt;'}
+function bindMk(){[].forEach.call(app.querySelectorAll(&quot;.mark&quot;),function(b){b.onclick=function(){var k=+b.getAttribute(&quot;data-mk&quot;),i=mk.indexOf(k);if(i&gt;=0)mk.splice(i,1);else mk.push(k);save();render()}})}
+function fa(n){try{return n.toLocaleString(&quot;fa-IR&quot;)}catch(e){return String(n)}}
+function shuf(n){var a=[],k,j,t;for(k=0;k&lt;n;k++)a.push(k);for(k=n-1;k&gt;0;k--){j=Math.floor(Math.random()*(k+1));t=a[k];a[k]=a[j];a[j]=t}return a}
+function od(k){return [0,1,2,3]}
+function st(k){return sel[k]===undefined?&quot;&quot;:(sel[k]===Q[k].a?&quot;ok&quot;:&quot;bad&quot;)}
+function tube(){var h=&quot;&quot;;for(var k=0;k&lt;Q.length;k++){h+='&lt;i class=&quot;'+(st(k)||(k===cur&amp;&amp;tab===&quot;q&quot;&amp;&amp;!fin?&quot;cur&quot;:&quot;&quot;))+'&quot;&gt;&lt;/i&gt;'}return '&lt;div class=&quot;tube&quot; aria-hidden=&quot;true&quot;&gt;'+h+'&lt;/div&gt;'}
+function head(){return '&lt;h1&gt;آزمون فیزیولوژی کلیه&lt;/h1&gt;&lt;p class=&quot;sub&quot;&gt;فصل‌های ۲۷ تا ۲۹ گایتون و هال، ۲۰ سؤال&lt;/p&gt;'}
+function tabs(){return '&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;&lt;button class=&quot;tab'+(tab===&quot;q&quot;?&quot; on&quot;:&quot;&quot;)+'&quot; data-t=&quot;q&quot; role=&quot;tab&quot;&gt;آزمون&lt;/button&gt;&lt;button class=&quot;tab'+(tab===&quot;l&quot;?&quot; on&quot;:&quot;&quot;)+'&quot; data-t=&quot;l&quot; role=&quot;tab&quot;&gt;فهرست سؤال‌ها&lt;/button&gt;&lt;/div&gt;'}
+function quiz(){
+ var q=Q[cur],a=sel[cur]!==undefined,h='&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;سؤال '+fa(cur+1)+' از '+fa(Q.length)+'&lt;/span&gt;&lt;span&gt;فصل '+fa(q.c)+'&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;q&quot;&gt;'+q.q+'&lt;/p&gt;';
+ od(cur).forEach(function(oi){var c=&quot;opt&quot;;if(a){if(oi===q.a)c+=&quot; ok&quot;;else if(oi===sel[cur])c+=&quot; bad&quot;}h+='&lt;button class=&quot;'+c+'&quot; data-o=&quot;'+oi+'&quot;'+(a?&quot; disabled&quot;:&quot;&quot;)+'&gt;'+q.o[oi]+'&lt;/button&gt;'});
+ if(a)h+='&lt;div class=&quot;exp&quot;&gt;&lt;b&gt;'+(sel[cur]===q.a?&quot;درست&quot;:&quot;نادرست&quot;)+'.&lt;/b&gt; '+q.e+'&lt;/div&gt;';
+ h+=markBtn(cur)+'&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;pv&quot; style=&quot;margin:0&quot;'+(cur?&quot;&quot;:&quot; disabled&quot;)+'&gt;قبلی&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;nx&quot; style=&quot;margin:0&quot;&gt;'+(cur===Q.length-1?&quot;پایان آزمون&quot;:(a?&quot;بعدی&quot;:&quot;رد کردن&quot;))+'&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;برای دیدن فهرست سؤال‌ها، صفحه را به راست بکشید.&lt;/p&gt;';
+ return h}
+function list(){
+ var n=sel.filter(function(x){return x!==undefined}).length,h='&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;پاسخ‌داده‌شده: '+fa(n)+' از '+fa(Q.length)+'&lt;/span&gt;&lt;span&gt;برای رفتن به سؤال، آن را بزنید&lt;/span&gt;&lt;/div&gt;';
+ Q.forEach(function(q,k){var s=st(k);h+='&lt;button class=&quot;li&quot; data-k=&quot;'+k+'&quot;&gt;&lt;span class=&quot;n&quot;&gt;'+fa(k+1)+'&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;'+q.q+'&lt;/span&gt;&lt;span class=&quot;ch&quot;&gt;ف'+fa(q.c)+'&lt;/span&gt;&lt;span class=&quot;s&quot; style=&quot;color:#c79400;min-width:1em&quot;&gt;'+(hasMk(k)?&quot;★&quot;:&quot;&quot;)+'&lt;/span&gt;&lt;span class=&quot;s '+s+'&quot;&gt;'+(s===&quot;ok&quot;?&quot;✓&quot;:s===&quot;bad&quot;?&quot;✗&quot;:&quot;○&quot;)+'&lt;/span&gt;&lt;/button&gt;'});
+ return h+'&lt;button class=&quot;btn&quot; id=&quot;fn&quot;&gt;پایان و دیدن نتیجه&lt;/button&gt;'}
+function render(){if(fin)return result();app.innerHTML=head()+tube()+tabs()+(tab===&quot;q&quot;?quiz():list());bind()}
+function bind(){
+ bindMk();
+ [].forEach.call(app.querySelectorAll(&quot;.tab&quot;),function(b){b.onclick=function(){tab=b.getAttribute(&quot;data-t&quot;);render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.opt&quot;),function(b){b.onclick=function(){sel[cur]=+b.getAttribute(&quot;data-o&quot;);save();render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.li&quot;),function(b){b.onclick=function(){cur=+b.getAttribute(&quot;data-k&quot;);tab=&quot;q&quot;;render();window.scrollTo(0,0)}});
+ var p=document.getElementById(&quot;pv&quot;),x=document.getElementById(&quot;nx&quot;),f=document.getElementById(&quot;fn&quot;);
+ if(p)p.onclick=function(){cur--;render();window.scrollTo(0,0)};
+ if(x)x.onclick=function(){if(cur===Q.length-1){fin=true;sub=true;save();result()}else{cur++;render();window.scrollTo(0,0)}};
+ if(f)f.onclick=function(){fin=true;sub=true;save();result()};
+}
+function result(){
+ var tot=0,un=0;Q.forEach(function(q,k){if(sel[k]===undefined)un++;else if(sel[k]===q.a)tot++});
+ var h=head()+tube()+'&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;نتیجه‌ی نهایی&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;score&quot;&gt;'+fa(tot)+' از '+fa(Q.length)+'&lt;/div&gt;'+(un?'&lt;p class=&quot;sub&quot;&gt;'+fa(un)+' سؤال بدون پاسخ ماند.&lt;/p&gt;':&quot;&quot;);
+ [27,28,29].forEach(function(c){var n=0,s=0;Q.forEach(function(q,k){if(q.c===c){n++;if(sel[k]===q.a)s++}});h+='&lt;div class=&quot;row&quot;&gt;&lt;span&gt;فصل '+fa(c)+'&lt;/span&gt;&lt;span&gt;'+fa(s)+' از '+fa(n)+'&lt;/span&gt;&lt;/div&gt;'});
+ var w=[];Q.forEach(function(q,k){if(sel[k]!==q.a)w.push(k)});
+ h+='&lt;div class=&quot;rev&quot;&gt;';
+ if(w.length){h+='&lt;h2&gt;مرور سؤال‌های نادرست یا بدون پاسخ&lt;/h2&gt;';w.forEach(function(k){var q=Q[k];h+='&lt;div class=&quot;item&quot;&gt;&lt;p class=&quot;q&quot; style=&quot;font-size:15px;margin:0 0 6px&quot;&gt;'+q.q+'&lt;/p&gt;&lt;div&gt;&lt;b&gt;'+(sel[k]===undefined?&quot;بدون پاسخ&quot;:&quot;پاسخ شما نادرست بود&quot;)+'&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;پاسخ درست:&lt;/b&gt; '+q.o[q.a]+'&lt;/div&gt;&lt;div class=&quot;exp&quot;&gt;'+q.e+'&lt;/div&gt;'+markBtn(k)+'&lt;/div&gt;'})}
+ else h+='&lt;p&gt;همه‌ی پاسخ‌ها درست بود.&lt;/p&gt;';
+ h+='&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;bk&quot; style=&quot;margin:0&quot;&gt;بازگشت به آزمون&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;rs&quot; style=&quot;margin:0&quot;&gt;شروع دوباره&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;';
+ app.innerHTML=h;window.scrollTo(0,0);
+ bindMk();
+ document.getElementById(&quot;bk&quot;).onclick=function(){fin=false;tab=&quot;l&quot;;render()};
+ document.getElementById(&quot;rs&quot;).onclick=function(){cur=0;sel=[];ord=[];mk=[];sub=false;tab=&quot;q&quot;;fin=false;try{localStorage.removeItem(STORE)}catch(e){}render()};
+}
+var tx=0,ty=0;
+document.addEventListener(&quot;touchstart&quot;,function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener(&quot;touchend&quot;,function(e){
+ if(fin)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+ if(Math.abs(dx)&lt;70||Math.abs(dx)&lt;Math.abs(dy)*1.5)return;
+ if(dx&gt;0&amp;&amp;tab===&quot;q&quot;){tab=&quot;l&quot;;render()}else if(dx&lt;0&amp;&amp;tab===&quot;l&quot;){tab=&quot;q&quot;;render()}
+},{passive:true});
+restore();
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</section>
+
+<section id="panel-challenging" role="tabpanel" aria-labelledby="tab-challenging" hidden>
+  <div class="chall-wrap">
+    <h2 class="chall-h">سوالات چالشی</h2>
+    <p class="chall-intro">اینجا سؤال‌هایی از آزمون‌های همین اسپیس جمع می‌شوند که با دکمه‌ی «☆ نشان مرور» نشان کرده‌ای، اشتباه جواب داده‌ای یا بعد از تحویل آزمون بی‌پاسخ مانده‌اند. مجموع: <span class="chall-count" id="challCount">۰</span></p>
+    <div id="challList"></div>
+    <p class="chall-empty" id="challEmpty">هنوز سؤال چالشی‌ای نداری؛ از بخش آزمون‌ها یک سؤال را نشان کن، اشتباه جواب بده یا بعد از تحویل آزمون بی‌پاسخ بگذار تا اینجا بیاید.</p>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll(".hub-tab"));
+  var panels={
+    "tab-summaries":document.getElementById("panel-summaries"),
+    "tab-flashcards":document.getElementById("panel-flashcards"),
+    "tab-exams":document.getElementById("panel-exams"),
+    "tab-challenging":document.getElementById("panel-challenging")
+  };
+  var examChips=[].slice.call(document.querySelectorAll(".exam-chip"));
+  var examWraps={"ch30":document.getElementById("exam-ch30"),"ch2729":document.getElementById("exam-ch2729")};
+  examChips.forEach(function(ch){
+    ch.addEventListener("click",function(){
+      examChips.forEach(function(x){x.setAttribute("aria-current",x===ch?"true":"false")});
+      Object.keys(examWraps).forEach(function(k){examWraps[k].hidden=(k!==ch.getAttribute("data-exam"))});
+      window.scrollTo(0,0);
+    });
+  });
+  var sumChips=[].slice.call(document.querySelectorAll(".sum-chip"));
+  var sumWraps={"ch30":document.getElementById("sum-ch30"),"ch31":document.getElementById("sum-ch31")};
+  sumChips.forEach(function(ch){
+    ch.addEventListener("click",function(){
+      sumChips.forEach(function(x){x.setAttribute("aria-current",x===ch?"true":"false")});
+      Object.keys(sumWraps).forEach(function(k){sumWraps[k].hidden=(k!==ch.getAttribute("data-sum"))});
+      window.scrollTo(0,0);
+    });
+  });
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      tabs.forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")});
+      Object.keys(panels).forEach(function(k){panels[k].hidden=(k!==t.id)});
+      if(t.id==="tab-challenging"&&typeof renderChallenging==="function")renderChallenging();
+      window.scrollTo(0,0);
+    });
+  });
+  
+  /* ===== Challenging questions: collects marked / wrong / unanswered-after-submit
+     questions from this space's own exams, mirroring the ChatGPT space tab ===== */
+  var CHALL_LAB=["الف","ب","ج","د"];
+  var CHALL_EXAMS=[{"id": "ch30", "title": "آزمون جامع فصل ۳۰ گایتون", "store": "claude-ch30-quiz-v1", "Q": [{"c": "پتاسیم", "q": "بخش عمده‌ی تنظیم روزانه‌ی دفع پتاسیم در کدام قسمت نفرون انجام می‌شود؟", "o": ["توبول دیستال انتهایی و جمع‌کننده‌ی قشری (ترشح سلول اصلی)", "توبول پروگزیمال", "شاخه‌ی نازک نزولی هنله", "شاخه‌ی ضخیم صعودی هنله"], "a": 0, "e": "پروگزیمال (≈ ۶۵٪) و قوس هنله (≈ ۲۵ تا ۳۰٪) سهم نسبتاً ثابتی را بازجذب می‌کنند؛ تغییرات روزانه از ترشح دیستال می‌آید."}, {"c": "پتاسیم", "q": "ترشح K⁺ توسط سلول اصلی چگونه انجام می‌شود؟", "o": ["H⁺-K⁺ ATPase لومنی K⁺ را به لومن می‌فرستد", "پمپ Na⁺-K⁺ قاعده‌ای K⁺ را وارد سلول می‌کند و سپس K⁺ از کانال‌های ROMK و BK به لومن منتشر می‌شود", "هم‌ناقل NKCC2 آن را به لومن می‌راند", "با اسمز آب همراه می‌شود"], "a": 1, "e": "مرحله‌ی دوم غیرفعال است و شیب را غلظت بالای K⁺ داخل سلول می‌سازد."}, {"c": "پتاسیم", "q": "کدام عامل ترشح K⁺ را کاهش می‌دهد؟", "o": ["افزایش آلدوسترون", "افزایش جریان توبولی", "اسیدوز حاد", "افزایش K⁺ ECF"], "a": 2, "e": "اسیدوز حاد فعالیت پمپ Na⁺-K⁺ را کم می‌کند؛ اما اسیدوز مزمن با افزایش جریان دیستال باعث اتلاف K⁺ می‌شود."}, {"c": "پتاسیم", "q": "چرا دریافت زیاد Na⁺ دفع K⁺ را تقریباً ثابت می‌گذارد؟", "o": ["فقط آلدوسترون زیاد می‌شود", "فقط جریان توبولی کم می‌شود", "جذب روده‌ای K⁺ کم می‌شود", "آلدوسترون ↓ (ترشح K⁺ ↓) و جریان دیستال ↑ (ترشح K⁺ ↑) همدیگر را خنثی می‌کنند"], "a": 3, "e": "با دریافت کم Na⁺ هم دو اثر مخالف همدیگر را خنثی می‌کنند."}, {"c": "پتاسیم", "q": "کمبود شدید K⁺ در سلول‌های نوع A چه می‌کند و نتیجه چیست؟", "o": ["H⁺-K⁺ ATPase زیاد می‌شود؛ K⁺ بازجذب، H⁺ ترشح و آلکالوز ایجاد می‌شود", "H⁺-K⁺ ATPase کم می‌شود؛ اسیدوز", "K⁺ ترشح و H⁺ بازجذب می‌شود؛ اسیدوز", "هر دو یون ترشح می‌شوند؛ اسیدوز"], "a": 0, "e": "هر H⁺ ترشح‌شده یک HCO₃⁻ جدید به خون اضافه می‌کند."}, {"c": "پتاسیم", "q": "کدام جفت K⁺ را به داخل سلول می‌برند؟", "o": ["کمبود انسولین و اسیدوز", "β-بلاکر و ورزش شدید", "انسولین و تحریک β-آدرنرژیک", "لیز سلولی و افزایش اسمولاریته‌ی ECF"], "a": 2, "e": "انسولین و β₂ پمپ Na⁺-K⁺ را تحریک می‌کنند؛ آلکالوز و آلدوسترون هم K⁺ را به سلول می‌برند."}, {"c": "پتاسیم", "q": "در سندرم کان چه ترکیبی دیده می‌شود؟", "o": ["هیپرکالمی و اسیدوز", "هیپوکالمی و آلکالوز متابولیک", "هیپوکالمی و اسیدوز", "هیپرکالمی و آلکالوز"], "a": 1, "e": "آلدوسترون زیاد ترشح K⁺ و H⁺ را زیاد می‌کند و هیپوکالمی هم پمپ نوع A را فعال‌تر می‌کند."}, {"c": "کلسیم و فسفات و Mg", "q": "اثر pH بر کلسیم پلاسما کدام است؟", "o": ["آلکالوز Ca یونیزه را زیاد می‌کند", "اسیدوز Ca یونیزه را کم می‌کند", "pH اثری ندارد", "اسیدوز اتصال Ca به پروتئین را کم و Ca یونیزه را زیاد می‌کند"], "a": 3, "e": "آلکالوز Ca یونیزه را کم می‌کند و بیمار را مستعد تتانی هیپوکلسمیک می‌کند."}, {"c": "کلسیم و فسفات و Mg", "q": "کاهش کلسیم ECF چه زنجیره‌ای را راه می‌اندازد؟", "o": ["فعالیت CSR پاراتیروئید ↓ ← PTH ↑ ← بازجذب استخوانی ↑", "CSR ↑ ← PTH ↓ ← رسوب در استخوان", "کلسی‌تونین ↑ ← بازجذب استخوانی ↑", "آلدوسترون ↑ ← جذب روده‌ای ↑"], "a": 0, "e": "PTH سه اثر دارد: بازجذب استخوانی، فعال‌سازی ویتامین D و افزایش بازجذب کلیوی Ca."}, {"c": "کلسیم و فسفات و Mg", "q": "حدود چند درصد کلسیم فیلتر شده در پروگزیمال بازجذب می‌شود و عمدتاً از چه مسیری؟", "o": ["≈ ۶۵٪؛ فقط ترانس‌سلولی فعال", "≈ ۶۵٪؛ پاراسلولی", "≈ ۲۵٪؛ پاراسلولی", "≈ ۹۹٪؛ ترانس‌سلولی"], "a": 1, "e": "فقط حدود ۲۰٪ بازجذب پروگزیمالی ترانس‌سلولی است و پروگزیمال مستقل از PTH است."}, {"c": "کلسیم و فسفات و Mg", "q": "کدام عامل دفع کلسیم را کم می‌کند؟", "o": ["افزایش حجم ECF", "اسیدوز متابولیک", "کاهش فسفات پلاسما", "افزایش PTH"], "a": 3, "e": "PTH بازجذب را در ضخیم صعودی و دیستال زیاد می‌کند؛ ↑ حجم ECF و اسیدوز دفع Ca را زیاد می‌کنند."}, {"c": "کلسیم و فسفات و Mg", "q": "PTH بر دفع فسفات چه اثری دارد؟", "o": ["بازجذب فسفات را زیاد و دفع را کم می‌کند", "اثری ندارد", "هم‌انتقال‌دهنده‌های Na⁺-فسفات را کم می‌کند و دفع فسفات ↑", "فقط جذب روده‌ای فسفات را زیاد می‌کند"], "a": 2, "e": "PTH هم بازجذب استخوانی (آزاد شدن فسفات) و هم دفع کلیوی فسفات را زیاد می‌کند."}, {"c": "کلسیم و فسفات و Mg", "q": "محل اصلی بازجذب منیزیم کدام است؟", "o": ["قوس هنله (≈ ۶۵٪)", "پروگزیمال (≈ ۶۵٪)", "جمع‌کننده (≈ ۶۵٪)", "دیستال (≈ ۶۵٪)"], "a": 0, "e": "پروگزیمال حدود ۲۵٪ و دیستال و جمع‌کننده کمتر از ۵٪ را بازجذب می‌کنند."}, {"c": "سدیم و حجم", "q": "کدام ویژگی ناتریورز فشاری حاد را توصیف می‌کند؟", "o": ["کاملاً وابسته به آلدوسترون است", "فقط با ADH کار می‌کند", "فقط در حالت مزمن دیده می‌شود", "مستقل از سمپاتیک و هورمون‌هاست و در کلیه‌ی جداشده هم دیده می‌شود"], "a": 3, "e": "افزایش حاد فشار ۳۰ تا ۵۰ mmHg دفع Na⁺ را ۲ تا ۳ برابر می‌کند؛ در حالت مزمن با کاهش رنین قوی‌تر هم می‌شود."}, {"c": "سدیم و حجم", "q": "ترتیب درست حلقه‌ی فیدبک کلیه-مایعات بدن پس از افزایش حجم خون کدام است؟", "o": ["فشار ↑ ← MCFP ↑ ← برون‌ده ↑ ← دفع ↑", "MCFP ↑ ← بازگشت وریدی ↑ ← برون‌ده ↑ ← فشار ↑ ← دفع ↑", "برون‌ده ↑ ← MCFP ↑ ← بازگشت وریدی ↑ ← فشار ↑", "دفع ↑ ← حجم ↑ ← فشار ↑ ← MCFP ↑"], "a": 1, "e": "سه بزرگ‌نمایی (حجم ← برون‌ده ← فشار ← ادرار) حجم خون را تقریباً ثابت نگه می‌دارند."}, {"c": "سدیم و حجم", "q": "وقتی ECF بیش از ۳۰ تا ۵۰٪ بالاتر از طبیعی برود، مایع اضافه عمدتاً کجا می‌رود و چرا؟", "o": ["به خون؛ چون MCFP کم می‌شود", "به ICF؛ چون اسمولاریته کم می‌شود", "به بینابین؛ چون Pif مثبت و بافت پرکمپلیانس می‌شود", "به لنف؛ چون Pif منفی می‌شود"], "a": 2, "e": "بینابین مخزن سرریز است (۱۰ تا ۳۰ لیتر) و ضریب اطمینان در برابر ادم از دست می‌رود."}, {"c": "سدیم و حجم", "q": "در ترشح مزمن زیاد آلدوسترون (کان) چرا کلیه از احتباس سدیم «فرار» می‌کند؟", "o": ["افزایش فشار خون ناتریورز و دیورز فشاری ایجاد می‌کند", "آلدوسترون ناگهان کم می‌شود", "GFR صفر می‌شود", "ADH کم می‌شود"], "a": 0, "e": "پس از ۱ تا ۳ روز ECF حدود ۱۰ تا ۱۵٪ بالا و فشار هم بالا می‌رود و دفع با دریافت برابر می‌شود."}, {"c": "سدیم و حجم", "q": "ADH زیاد (مثل SIADH) چه پیامد معمولی دارد؟", "o": ["هیپرناترمی شدید", "هیپوناترمی شدید با افزایش اندک حجم ECF", "هیپرتانسیون شدید و ادم عمومی", "پلی‌یوری شدید"], "a": 1, "e": "ECF حداکثر ۵ تا ۱۰٪ و فشار کمتر از ۱۰ mmHg بالا می‌رود، ولی Na⁺ رقیق می‌شود."}, {"c": "سدیم و حجم", "q": "کدام جمله درباره‌ی ANP درست است؟", "o": ["محرکش افت فشار است و رنین را زیاد می‌کند", "بازجذب Na⁺ در جمع‌کننده را زیاد می‌کند", "GFR را کم می‌کند", "محرکش کشش دهلیز است و با کاهش رنین و بازجذب Na⁺ جمع‌کننده، دفع نمک و آب را زیاد می‌کند"], "a": 3, "e": "مازاد یا نبود ANP تغییر بزرگی در حجم خون نمی‌دهد چون ناتریورز فشاری آن را جبران می‌کند."}, {"c": "سدیم و حجم", "q": "در سندرم نفروتیک چرا ادم و احتباس سدیم هم‌زمان رخ می‌دهد؟", "o": ["فشار پورت بالا می‌رود و آسیت ایجاد می‌شود", "سنتز پروتئین کبد زیاد می‌شود", "پروتئین ادراری ← πc ↓ ← نشت به بافت ← حجم پلاسما ↓ ← RAAS و سمپاتیک ← احتباس Na⁺ ← رقیق‌تر شدن پروتئین و نشت بیشتر", "نفوذپذیری گلومرول کم می‌شود"], "a": 2, "e": "یک چرخه‌ی معیوب است که بدون برگرداندن پروتئین پلاسما به ادم شدید می‌رسد."}, {"c": "سدیم و حجم", "q": "در نارسایی قلب، حجم خون و ECF چقدر تغییر می‌کنند؟", "o": ["حجم خون ≈ ۱۵ تا ۲۰٪ و ECF گاهی ≥ ۲۰۰٪ زیاد می‌شود", "هر دو دقیقاً به یک نسبت", "حجم خون ۲۰۰٪ و ECF ۲۰٪", "هر دو کم می‌شوند"], "a": 0, "e": "افت برون‌ده ← فعال شدن RAAS و سمپاتیک و اثر فشار پایین ← احتباس؛ بیشتر مایع در بینابین می‌ماند."}]}, {"id": "ch2729", "title": "آزمون فصل‌های ۲۷ تا ۲۹ گایتون", "store": "claude-ch27-29-quiz-v1", "Q": [{"c": 27, "q": "کسر فیلتراسیون (FF) در حالت طبیعی تقریباً چقدر است؟", "o": ["حدود ۰٫۲", "حدود ۰٫۰۲", "حدود ۰٫۵", "حدود ۰٫۹۹"], "a": 0, "e": "FF = GFR ÷ جریان پلاسمای کلیه؛ یعنی حدود ۲۰٪ پلاسمای ورودی فیلتر می‌شود (۱۲۵ ÷ ۶۲۵)."}, {"c": 27, "q": "کدام ویژگی مانع عبور پروتئین‌های پلاسما از غشای گلومرول می‌شود؟", "o": ["بار مثبت پودوسیت‌ها", "بار منفی لایه‌ها، علاوه بر سد اندازه‌ای", "نبود منفذ (fenestrae) در اندوتلیوم", "نفوذناپذیری غشای پایه به آب"], "a": 1, "e": "هر سه لایه (اندوتلیوم، غشای پایه، پودوسیت) بار منفی دارند و پروتئین‌های دارای بار منفی را دفع می‌کنند."}, {"c": 27, "q": "اگر PG = ۶۰، PB = ۱۸ و πG = ۳۲ mmHg باشد، فشار خالص فیلتراسیون چقدر است؟", "o": ["+۴۲ mmHg", "+۲۲ mmHg", "+۱۰ mmHg", "+۷۴ mmHg"], "a": 2, "e": "<span class='ltr'>60 − 18 − 32 = +10 mmHg</span>؛ با Kf حدود ۱۲٫۵ همین GFR ≈ ۱۲۵ mL/min را می‌دهد."}, {"c": 27, "q": "سنگ حالب باعث کاهش GFR می‌شود. کدام نیرو بالا می‌رود؟", "o": ["فشار کلوئید اسمزی کپسول بومن", "PG (فشار هیدروستاتیک گلومرول)", "Kf", "PB (فشار کپسول بومن)"], "a": 3, "e": "انسداد مسیر ادراری ← PB بالا ← فشار خالص فیلتراسیون کم ← GFR پایین. ادامه‌اش هیدرونفروز است."}, {"c": 27, "q": "چرا انقباض خیلی شدید آرتریول وابران (بیش از حدود ۳ برابر) GFR را کم می‌کند؟", "o": ["افزایش πG بیشتر از افزایش PG می‌شود", "Kf کم می‌شود", "PB بالا می‌رود", "آرتریول آوران گشاد می‌شود"], "a": 0, "e": "جریان خون کلیه کم و FF زیاد می‌شود؛ πG به‌صورت غیرخطی (اثر دونان) بالا می‌رود و بر افزایش PG غلبه می‌کند."}, {"c": 27, "q": "آنژیوتانسین II در بیشتر شرایط فیزیولوژیک کدام را منقبض می‌کند و نتیجه چیست؟", "o": ["وابران؛ PG کم و جریان خون زیاد می‌شود", "آوران؛ PG کم می‌شود", "وابران؛ PG بالا می‌رود و جریان خون کلیه کم می‌شود", "هر دو به یک اندازه؛ GFR دو برابر می‌شود"], "a": 2, "e": "آوران با NO و پروستاگلاندین‌ها محافظت می‌شود و وابران بسیار حساس است؛ این‌طور GFR در کاهش حجم یا فشار حفظ می‌شود."}, {"c": 27, "q": "در بازخورد توبولوگلومرولی، کاهش NaCl در ماکولادنسا چه می‌کند؟", "o": ["آوران را منقبض و رنین را کم می‌کند", "آوران را گشاد و ترشح رنین را زیاد می‌کند", "وابران را گشاد می‌کند", "فقط Kf را زیاد می‌کند"], "a": 1, "e": "اتساع آوران و رنین ← آنژیوتانسین II ← انقباض وابران؛ هر دو شاخه PG را بالا می‌برند و GFR برمی‌گردد."}, {"c": 28, "q": "بازجذب از مایع بینابین به مویرگ دور توبولی با کدام مکانیسم انجام می‌شود؟", "o": ["هم‌انتقالی Na⁺-K⁺-2Cl⁻", "انتقال فعال اولیه", "انتقال فعال ثانویه", "اولترافیلتراسیون (جریان توده‌ای) با نیروهای هیدروستاتیک و کلوئید اسمزی"], "a": 3, "e": "مویرگ دور توبولی مثل انتهای وریدی مویرگ‌ها نیروی خالص بازجذبی دارد."}, {"c": 28, "q": "در بازجذب Na⁺ در پروگزیمال، کدام مرحله مستقیماً از ATP استفاده می‌کند؟", "o": ["خروج از غشای قاعده‌ای-جانبی با Na⁺-K⁺ ATPase", "ورود از غشای لومنی", "عبور از دیواره‌ی مویرگ دور توبولی", "حرکت آب با اسمز"], "a": 0, "e": "ورود لومنی غیرفعال است؛ پمپ قاعده‌ای شیب Na⁺ و پتانسیل منفی را می‌سازد."}, {"c": 28, "q": "چرا Na⁺ لومن به‌راحتی وارد سلول پروگزیمال می‌شود؟", "o": ["پمپ ATPase روی غشای لومنی", "شیب غلظتی (۱۴۰ در برابر حدود ۱۲) و پتانسیل منفی حدود ۷۰− mV داخل سلول", "بار مثبت داخل سلول", "اسمز آب"], "a": 1, "e": "هم غلظت Na⁺ بیرون بسیار بیشتر است و هم داخل سلول منفی است و کاتیون را می‌کشد."}, {"c": 28, "q": "تقریباً چند درصد گلوکز فیلترشده با SGLT2 و در کدام بخش بازجذب می‌شود؟", "o": ["حدود ۵۰٪؛ قوس هنله", "حدود ۱۰٪؛ ابتدای پروگزیمال", "حدود ۹۰٪؛ انتهای پروگزیمال (S3)", "حدود ۹۰٪؛ ابتدای پروگزیمال (S1)"], "a": 3, "e": "بقیه (حدود ۱۰٪) را SGLT1 در بخش‌های بعدی برمی‌دارد؛ خروج قاعده‌ای با GLUT2 (S1) و GLUT1 (S3) است."}, {"c": 28, "q": "چرا بازجذب گلوکز «انتقال فعال ثانویه» نامیده می‌شود؟", "o": ["با انتشار ساده وارد می‌شود", "گلوکز مستقیماً ATP می‌شکند", "گلوکز برخلاف شیب و با انرژی شیب Na⁺ (حاصل پمپ Na⁺-K⁺) وارد می‌شود", "فقط با اسمز آب جابه‌جا می‌شود"], "a": 2, "e": "ATP مستقیم برای گلوکز مصرف نمی‌شود، اما بازجذبش به انرژی پمپ Na⁺-K⁺ وابسته است."}, {"c": 28, "q": "تقریباً چند درصد آب فیلترشده در قوس هنله بازجذب می‌شود و بیشتر در کدام بخش؟", "o": ["حدود ۲۰٪؛ نازک نزولی", "حدود ۶۵٪؛ ضخیم صعودی", "حدود ۲۰٪؛ ضخیم صعودی", "حدود ۵٪؛ نازک صعودی"], "a": 0, "e": "صعودی (نازک و ضخیم) تقریباً به آب بی‌نفوذ است؛ پروگزیمال حدود ۶۵٪ را بازجذب می‌کند."}, {"c": 28, "q": "هم‌ناقل NKCC2 در ضخیم صعودی کدام نسبت را جابه‌جا می‌کند؟", "o": ["۳ Na⁺ : ۲ K⁺", "۲ Na⁺ : ۱ Cl⁻ : ۱ K⁺", "۱ Na⁺ : ۱ Cl⁻ : ۲ K⁺", "۱ Na⁺ : ۲ Cl⁻ : ۱ K⁺"], "a": 3, "e": "فوروزماید، اتاکرینیک‌اسید و بومتانید همین ناقل را مهار می‌کنند."}, {"c": 28, "q": "علت مثبت بودن لومن (حدود ۸+ mV) در ضخیم صعودی و پیامدش چیست؟", "o": ["ترشح بی‌کربنات؛ دفع Ca²⁺", "بازگشت K⁺ به لومن؛ بازجذب پاراسلولی Ca²⁺ و Mg²⁺", "ورود Cl⁻ بدون Na⁺؛ بازجذب آب", "فعالیت پمپ Ca²⁺؛ ترشح Mg²⁺"], "a": 1, "e": "NKCC2 خودش خنثی است، اما نشت برگشتی K⁺ لومن را مثبت می‌کند و کاتیون‌ها را از مسیر پاراسلولی می‌راند."}, {"c": 29, "q": "چه ترکیبی ضرب‌کننده‌ی جریان‌متقابل را ممکن می‌کند؟", "o": ["هر دو شاخه نفوذپذیر به آب", "نزولی با پمپ NaCl و صعودی نفوذپذیر به آب", "صعودی ضخیم بی‌نفوذ به آب با پمپ NaCl، و نزولی نفوذپذیر به آب", "هر دو شاخه فقط به آب بی‌نفوذ"], "a": 2, "e": "صعودی املاح را بدون آب به بینابین می‌اندازد و نزولی با بینابین هم‌اسمولار می‌شود."}, {"c": 29, "q": "اثر تکی پمپ صعودی ضخیم (گرادیان افقی بین لومن و بینابین) تقریباً چقدر است؟", "o": ["حدود ۲۰۰ mOsm/L", "حدود ۵۰ mOsm/L", "حدود ۱۲۰۰ mOsm/L", "حدود ۳۰۰ mOsm/L"], "a": 0, "e": "بیش‌تر از این نمی‌شود، چون بازگشت پاراسلولی یون‌ها آن را متعادل می‌کند."}, {"c": 29, "q": "با تکرار مراحل ضرب‌کننده، اسمولاریته‌ی بینابین مدولا به چقدر می‌رسد؟", "o": ["حدود ۴۰۰ mOsm/L", "۱۲۰۰ تا ۱۴۰۰ mOsm/L", "حدود ۵۰۰ mOsm/L", "حدود ۳۰۰ mOsm/L"], "a": 1, "e": "از ۳۰۰ شروع می‌شود و با هر چرخه (۴۰۰، ۵۰۰، …) بالاتر می‌رود تا ۱۲۰۰ تا ۱۴۰۰."}, {"c": 29, "q": "در قدم ۴ ضرب‌کننده چه اتفاقی می‌افتد؟", "o": ["نزولی دیگر با بینابین هم‌اسمولار نمی‌شود", "پمپ صعودی خاموش می‌شود", "آب از صعودی ضخیم خارج می‌شود", "مایع تازه از پروگزیمال وارد می‌شود و مایع هیپراسموتیک نزولی را به صعودی می‌راند"], "a": 3, "e": "قدم‌های ۱ تا ۳ یک عکس ساکن‌اند؛ جریان از قدم ۴ شروع می‌شود و چرخه را ادامه می‌دهد."}, {"c": 29, "q": "چرا مایع در صعودی ضخیم رقیق می‌شود؟", "o": ["املاح به لومن ترشح می‌شوند", "آب بیشتر از املاح بازجذب می‌شود", "املاح بازجذب می‌شوند ولی آب به‌دلیل بی‌نفوذی همراهشان نمی‌رود", "اوره به لومن اضافه می‌شود"], "a": 2, "e": "همین رقیق‌شدن پایه‌ی توانایی کلیه برای رقیق یا غلیظ کردن ادرار است."}]}];
+  var challListEl=document.getElementById("challList");
+  var challEmptyEl=document.getElementById("challEmpty");
+  var challCountEl=document.getElementById("challCount");
+  var origSrcdoc={};
+  CHALL_EXAMS.forEach(function(ex){
+    var wrap=examWraps[ex.id];
+    var fr=wrap?wrap.querySelector("iframe"):null;
+    if(fr)origSrcdoc[ex.id]=fr.getAttribute("srcdoc");
+  });
+  function faN(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[+d]});}
+  function readJSON(key){try{var r=localStorage.getItem(key);return r?JSON.parse(r):null;}catch(e){return null;}}
+  function dismissedKey(ex){return ex.store+"-chall-dismissed";}
+  function getDismissed(ex){var d=readJSON(dismissedKey(ex));return Array.isArray(d)?d:[];}
+  function setDismissed(ex,arr){try{localStorage.setItem(dismissedKey(ex),JSON.stringify(arr));}catch(e){}}
+  function collectChall(){
+    var groups=[],total=0;
+    CHALL_EXAMS.forEach(function(ex){
+      var d=readJSON(ex.store)||{};
+      var answers=Array.isArray(d.answers)?d.answers:[];
+      var marks=Array.isArray(d.marks)?d.marks:[];
+      var submitted=!!d.submitted;
+      var dismissed=getDismissed(ex);
+      var items=[];
+      ex.Q.forEach(function(q,k){
+        var hasAns=answers[k]!==null&&answers[k]!==undefined;
+        var ans=hasAns?+answers[k]:null;
+        var marked=marks.indexOf(k)>=0;
+        var wrong=hasAns&&ans!==q.a;
+        var unans=!hasAns&&submitted;
+        if(!marked&&!wrong&&!unans)return;
+        if(!marked&&dismissed.indexOf(k)>=0)return;
+        items.push({k:k,q:q,ans:ans,hasAns:hasAns,marked:marked,wrong:wrong,unans:unans});
+      });
+      if(items.length){groups.push({ex:ex,items:items});total+=items.length;}
+    });
+    return {groups:groups,total:total};
+  }
+  function renderChallenging(){
+    if(!challListEl)return;
+    var data=collectChall(),n=0;
+    challListEl.innerHTML="";
+    data.groups.forEach(function(g){
+      var h=document.createElement("h3");
+      h.className="chall-group";
+      h.textContent=g.ex.title+" — "+faN(g.items.length)+" سؤال";
+      challListEl.appendChild(h);
+      g.items.forEach(function(it){
+        n++;
+        var box=document.createElement("article");box.className="cq-card";
+        var status=document.createElement("p");
+        if(it.wrong){status.className="cq-status bad";status.textContent="✗ اشتباه جواب دادی"+(it.marked?" — نشان‌شده":"");}
+        else if(it.hasAns){status.className="cq-status ok";status.textContent="✓ درست جواب دادی — نشان‌شده";}
+        else if(it.marked&&it.unans){status.className="cq-status na";status.textContent="نشان‌شده — بدون پاسخ ماند";}
+        else if(it.marked){status.className="cq-status na";status.textContent="نشان‌شده — هنوز جواب ندادی";}
+        else{status.className="cq-status na";status.textContent="بدون پاسخ — آزمون تحویل داده شده";}
+        box.appendChild(status);
+        var stem=document.createElement("p");stem.className="cq-stem";
+        stem.textContent=faN(n)+") "+it.q.q;
+        box.appendChild(stem);
+        var meta=document.createElement("p");meta.className="cq-meta";
+        meta.textContent=(typeof it.q.c==="number")?("فصل "+faN(it.q.c)):it.q.c;
+        box.appendChild(meta);
+        var opts=document.createElement("div");opts.className="cq-opts";
+        it.q.o.forEach(function(txt,oi){
+          var o=document.createElement("div");o.className="cq-opt";
+          if(oi===it.q.a)o.classList.add("is-correct");
+          if(it.hasAns&&oi===it.ans&&it.wrong)o.classList.add("is-wrong");
+          var lab=document.createElement("span");lab.className="lab";lab.textContent=CHALL_LAB[oi]+")";
+          o.appendChild(lab);o.appendChild(document.createTextNode(txt));
+          if(oi===it.q.a){var tg=document.createElement("span");tg.className="opt-tag";tg.textContent="پاسخ درست";o.appendChild(tg);}
+          else if(it.hasAns&&oi===it.ans){var tg2=document.createElement("span");tg2.className="opt-tag";tg2.textContent="پاسخ شما";o.appendChild(tg2);}
+          opts.appendChild(o);
+        });
+        box.appendChild(opts);
+        var note=document.createElement("div");note.className="cq-note";
+        note.innerHTML="<b>نکته:</b> "+it.q.e;
+        box.appendChild(note);
+        var actions=document.createElement("div");actions.className="cq-actions";
+        var jump=document.createElement("button");jump.type="button";jump.textContent="رفتن به سؤال";
+        jump.addEventListener("click",function(){jumpToQuestion(g.ex,it.k);});
+        var remove=document.createElement("button");remove.type="button";remove.textContent="حذف از سوالات چالشی";
+        remove.addEventListener("click",function(){removeChallenging(g.ex,it.k);});
+        actions.appendChild(jump);actions.appendChild(remove);
+        box.appendChild(actions);
+        challListEl.appendChild(box);
+      });
+    });
+    challCountEl.textContent=faN(data.total);
+    challEmptyEl.style.display=data.total===0?"":"none";
+  }
+  function syncExamFrame(ex){
+    var wrap=examWraps[ex.id];if(!wrap)return;
+    var fr=wrap.querySelector("iframe");if(!fr)return;
+    try{
+      var w=fr.contentWindow;
+      if(w&&Array.isArray(w.mk)){
+        var d=readJSON(ex.store)||{};
+        var marks=Array.isArray(d.marks)?d.marks:[];
+        w.mk.length=0;marks.forEach(function(x){w.mk.push(x);});
+        if(typeof w.render==="function")w.render();
+        return;
+      }
+    }catch(e){}
+    if(origSrcdoc[ex.id])fr.setAttribute("srcdoc",origSrcdoc[ex.id]);
+  }
+  function removeChallenging(ex,k){
+    var d=readJSON(ex.store);
+    if(d&&Array.isArray(d.marks)){
+      var i=d.marks.indexOf(k);
+      if(i>=0){d.marks.splice(i,1);try{localStorage.setItem(ex.store,JSON.stringify(d));}catch(e){}}
+    }
+    var dis=getDismissed(ex);
+    if(dis.indexOf(k)<0){dis.push(k);setDismissed(ex,dis);}
+    syncExamFrame(ex);
+    renderChallenging();
+  }
+  function jumpToQuestion(ex,k){
+    var examsTab=document.getElementById("tab-exams");
+    if(examsTab)examsTab.click();
+    examChips.forEach(function(ch){if(ch.getAttribute("data-exam")===ex.id)ch.click();});
+    var wrap=examWraps[ex.id];if(!wrap)return;
+    var fr=wrap.querySelector("iframe");if(!fr)return;
+    var done=false;
+    try{
+      var w=fr.contentWindow;
+      if(w&&w.Q&&typeof w.render==="function"){
+        w.cur=k;w.tab="q";w.fin=false;w.render();w.scrollTo(0,0);done=true;
+      }
+    }catch(e){}
+    if(!done&&origSrcdoc[ex.id]){
+      var inj='<'+'script>try{cur='+k+';tab="q";fin=false;render();window.scrollTo(0,0);}catch(e){}</'+'script>';
+      fr.setAttribute("srcdoc",origSrcdoc[ex.id].replace("</body>",inj+"</body>"));
+    }
+    setTimeout(function(){fr.scrollIntoView({block:"start"});},60);
+  }
+
+})();
+</script>
+</body>
+</html>
