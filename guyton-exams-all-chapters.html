@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آزمون‌های جامع گایتون — فصل‌های ۲ تا ۳۱</title>
+<title>آزمون‌های جامع گایتون — فصل‌های ۲ تا ۳۳</title>
 <style>
 
 body { font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; direction: rtl; text-align: right; color: #111; margin: 0; background: #f6f2ec; }
@@ -42,6 +42,10 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .src-note { color: #0b3b5e; font-size: 10.5pt; font-weight: 700; margin: 4px 0 10px; }
 .src-empty { color: #555; text-align: center; padding: 26px 12px; font-size: 11pt; background: #faf7f1; border: 1px dashed #ddd3c2; border-radius: 12px; margin: 6px 0; }
 .exam-frame { display: block; width: 100%; height: calc(100dvh - 92px); min-height: 480px; border: 1px solid #d8cfc0; border-radius: 14px; background: transparent; }
+.srcpane[data-pane="claude"] .exam-frame{width:calc(100% + 228px);margin-inline:-114px}
+@media (max-width:1061px){.srcpane[data-pane="claude"] .exam-frame{width:calc(100% + 160px);margin-inline:-80px}}
+@media (max-width:993px){.srcpane[data-pane="claude"] .exam-frame{width:calc(100% + 80px);margin-inline:-40px}}
+@media (max-width:919px){.srcpane[data-pane="claude"] .exam-frame{width:calc(100% + 64px);margin-inline:-32px}}
 .cg31-wrap { --cg-surface:#ffffff; --cg-surface2:#f0ede6; --cg-ink:#1c2420; --cg-muted:#5b6660; --cg-line:#ddd8cc; --cg-accent:#0f6b4f; --cg-accent-soft:#e3efe9; --cg-gold:#8a6d1f; --cg-gold-bg:#faf3da; --cg-danger:#9c2b2b; line-height: 1.9; color: var(--cg-ink); }
 @media (prefers-color-scheme: dark) { .cg31-wrap { --cg-surface:#1e2421; --cg-surface2:#262d29; --cg-ink:#e8ece9; --cg-muted:#a7b3ac; --cg-line:#39423d; --cg-accent:#4cc79a; --cg-accent-soft:#1d332b; --cg-gold:#e3c766; --cg-gold-bg:#2e2a18; --cg-danger:#f09292; } }
 .cg31-wrap .scorebar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:var(--cg-surface2); border-radius:10px; padding:10px 14px; margin:12px 0; font-weight:700; }
@@ -104,7 +108,7 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 <body id="top">
 <header class="topbar">
 <h1>آزمون‌های جامع گایتون</h1>
-<div class="sub">۲۶ فصل · هر فصل ۳۰ سؤال · ۷۸۰ سؤال · سطح لیسانس به پزشکی</div>
+<div class="sub">۲۷ فصل · ۸۰۰ سؤال · سطح لیسانس به پزشکی</div>
 <nav><a href="#challenging">سوالات چالشی</a> <a href="#ch02">فصل ۲</a> <a href="#ch04">فصل ۴</a> <a href="#ch05">فصل ۵</a> <a href="#ch06">فصل ۶</a> <a href="#ch07">فصل ۷</a> <a href="#ch08">فصل ۸</a> <a href="#ch09">فصل ۹</a> <a href="#ch10">فصل ۱۰</a> <a href="#ch11">فصل ۱۱</a> <a href="#ch12">فصل ۱۲</a> <a href="#ch14">فصل ۱۴</a> <a href="#ch15">فصل ۱۵</a> <a href="#ch16">فصل ۱۶</a> <a href="#ch17">فصل ۱۷</a> <a href="#ch18">فصل ۱۸</a> <a href="#ch19">فصل ۱۹</a> <a href="#ch20">فصل ۲۰</a> <a href="#ch21">فصل ۲۱</a> <a href="#ch24">فصل ۲۴</a> <a href="#ch25">فصل ۲۵</a> <a href="#ch26">فصل ۲۶</a> <a href="#ch27">فصل ۲۷</a> <a href="#ch28">فصل ۲۸</a> <a href="#ch29">فصل ۲۹</a> <a href="#ch30">فصل ۳۰</a> <a href="#ch31">فصل ۳۱</a> <a href="#ch33">فصل ۳۳</a></nav>
 <div class="chapbar"><span class="cb-tag">فصل جاری:</span> <span class="cb-name" id="nowChapter">فصل ۲ — سلول و عملکردهای آن</span></div>
 </header>
@@ -28707,6 +28711,10 @@ h1{font-size:19px;font-weight:800;margin:6px 0 2px}
 .li .ch{font-size:12px;color:var(--mute)}
 .li .s{font-weight:800;min-width:1.2em;text-align:center;color:var(--mute)}
 .li .s.ok{color:var(--ok)}.li .s.bad{color:var(--bad)}
+.mark{display:inline-block;font:inherit;font-size:13px;font-weight:600;background:transparent;color:var(--mute);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;margin-top:12px;cursor:pointer}
+.mark.on{color:#8a6d00;border-color:#d9a400;background:#fdf3d0}
+@media (prefers-color-scheme:dark){.mark.on{color:#ffd94d;border-color:#8a6d1f;background:#3a3112}}
+.mark:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -28734,7 +28742,13 @@ var Q=[
 {c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;پلی‌سیتمی ورا با پلی‌سیتمی ثانویه چه فرقی دارد؟&quot;,o:[&quot;ورا: نقص ژنتیکی سلول‌های خونساز با هماتوکریت ۶۰ تا ۷۰٪؛ ثانویه: پاسخ به هیپوکسی&quot;,&quot;ورا: ناشی از ارتفاع؛ ثانویه: ژنتیکی&quot;,&quot;هر دو یکی‌اند&quot;,&quot;ورا هماتوکریت پایین‌تر از طبیعی دارد&quot;],a:0,e:&quot;در ثانویه RBC ≈ ۶ تا ۷ میلیون و در ورا ≈ ۷ تا ۸ میلیون در mm³ است.&quot;},
 {c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;در پلی‌سیتمی ورا چرا برون‌ده قلبی تقریباً طبیعی می‌ماند؟&quot;,o:[&quot;ویسکوزیته ↑ بازگشت وریدی را کم و حجم خون ↑ آن را زیاد می‌کند و دو اثر تقریباً خنثی می‌شوند&quot;,&quot;چون ویسکوزیته کم می‌شود&quot;,&quot;چون فشار شریانی همیشه بالا است&quot;,&quot;چون RBC کم می‌شود&quot;],a:0,e:&quot;ویسکوزیته تا ≈ ۱۰ برابر آب و حجم خون گاهی ≈ ۲ برابر می‌شود؛ رنگ چهره برافروخته با تن آبی است.&quot;}
 ];
-var app=document.getElementById(&quot;app&quot;),cur=0,tab=&quot;q&quot;,sel=[],ord=[],fin=false;
+var STORE=&quot;claude-ch33-quiz-v1&quot;;
+var app=document.getElementById(&quot;app&quot;),cur=0,tab=&quot;q&quot;,sel=[],ord=[],fin=false,sub=false,mk=[];
+function hasMk(k){return mk.indexOf(k)&gt;=0}
+function save(){try{var a=[];for(var k=0;k&lt;Q.length;k++)a.push(sel[k]===undefined?null:sel[k]);localStorage.setItem(STORE,JSON.stringify({answers:a,marks:mk.slice(),submitted:!!(sub||fin)}))}catch(e){}}
+function restore(){try{var r=localStorage.getItem(STORE);if(!r)return;var d=JSON.parse(r);if(!d)return;if(d.answers)d.answers.forEach(function(v,i){if(v!==null&amp;&amp;v!==undefined&amp;&amp;i&lt;Q.length)sel[i]=+v});if(d.marks)mk=d.marks.filter(function(x){return typeof x===&quot;number&quot;&amp;&amp;x&gt;=0&amp;&amp;x&lt;Q.length});if(d.submitted)sub=true}catch(e){}}
+function markBtn(k){return '&lt;button class=&quot;mark'+(hasMk(k)?&quot; on&quot;:&quot;&quot;)+'&quot; data-mk=&quot;'+k+'&quot;&gt;'+(hasMk(k)?&quot;★ نشان‌شده&quot;:&quot;☆ نشان مرور&quot;)+'&lt;/button&gt;'}
+function bindMk(){[].forEach.call(app.querySelectorAll(&quot;.mark&quot;),function(b){b.onclick=function(){var k=+b.getAttribute(&quot;data-mk&quot;),i=mk.indexOf(k);if(i&gt;=0)mk.splice(i,1);else mk.push(k);save();render()}})}
 function fa(n){try{return n.toLocaleString(&quot;fa-IR&quot;)}catch(e){return String(n)}}
 function shuf(n){var a=[],k,j,t;for(k=0;k&lt;n;k++)a.push(k);for(k=n-1;k&gt;0;k--){j=Math.floor(Math.random()*(k+1));t=a[k];a[k]=a[j];a[j]=t}return a}
 function od(k){if(!ord[k])ord[k]=shuf(Q[k].o.length);return ord[k]}
@@ -28746,21 +28760,22 @@ function quiz(){
  var q=Q[cur],a=sel[cur]!==undefined,h='&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;سؤال '+fa(cur+1)+' از '+fa(Q.length)+'&lt;/span&gt;&lt;span&gt;'+q.c+'&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;q&quot;&gt;'+q.q+'&lt;/p&gt;';
  od(cur).forEach(function(oi){var c=&quot;opt&quot;;if(a){if(oi===q.a)c+=&quot; ok&quot;;else if(oi===sel[cur])c+=&quot; bad&quot;}h+='&lt;button class=&quot;'+c+'&quot; data-o=&quot;'+oi+'&quot;'+(a?&quot; disabled&quot;:&quot;&quot;)+'&gt;'+q.o[oi]+'&lt;/button&gt;'});
  if(a)h+='&lt;div class=&quot;exp&quot;&gt;&lt;b&gt;'+(sel[cur]===q.a?&quot;درست&quot;:&quot;نادرست&quot;)+'.&lt;/b&gt; '+q.e+'&lt;/div&gt;';
- h+='&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;pv&quot; style=&quot;margin:0&quot;'+(cur?&quot;&quot;:&quot; disabled&quot;)+'&gt;قبلی&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;nx&quot; style=&quot;margin:0&quot;&gt;'+(cur===Q.length-1?&quot;پایان آزمون&quot;:(a?&quot;بعدی&quot;:&quot;رد کردن&quot;))+'&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;برای دیدن فهرست سؤال‌ها، صفحه را به راست بکشید.&lt;/p&gt;';
+ h+=markBtn(cur)+'&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;pv&quot; style=&quot;margin:0&quot;'+(cur?&quot;&quot;:&quot; disabled&quot;)+'&gt;قبلی&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;nx&quot; style=&quot;margin:0&quot;&gt;'+(cur===Q.length-1?&quot;پایان آزمون&quot;:(a?&quot;بعدی&quot;:&quot;رد کردن&quot;))+'&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;برای دیدن فهرست سؤال‌ها، صفحه را به راست بکشید.&lt;/p&gt;';
  return h}
 function list(){
  var n=sel.filter(function(x){return x!==undefined}).length,h='&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;پاسخ‌داده‌شده: '+fa(n)+' از '+fa(Q.length)+'&lt;/span&gt;&lt;span&gt;برای رفتن به سؤال، آن را بزنید&lt;/span&gt;&lt;/div&gt;';
- Q.forEach(function(q,k){var s=st(k);h+='&lt;button class=&quot;li&quot; data-k=&quot;'+k+'&quot;&gt;&lt;span class=&quot;n&quot;&gt;'+fa(k+1)+'&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;'+q.q+'&lt;/span&gt;&lt;span class=&quot;ch&quot;&gt;'+q.c+'&lt;/span&gt;&lt;span class=&quot;s '+s+'&quot;&gt;'+(s===&quot;ok&quot;?&quot;✓&quot;:s===&quot;bad&quot;?&quot;✗&quot;:&quot;○&quot;)+'&lt;/span&gt;&lt;/button&gt;'});
+ Q.forEach(function(q,k){var s=st(k);h+='&lt;button class=&quot;li&quot; data-k=&quot;'+k+'&quot;&gt;&lt;span class=&quot;n&quot;&gt;'+fa(k+1)+'&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;'+q.q+'&lt;/span&gt;&lt;span class=&quot;ch&quot;&gt;'+q.c+'&lt;/span&gt;&lt;span class=&quot;s&quot; style=&quot;color:#c79400;min-width:1em&quot;&gt;'+(hasMk(k)?&quot;★&quot;:&quot;&quot;)+'&lt;/span&gt;&lt;span class=&quot;s '+s+'&quot;&gt;'+(s===&quot;ok&quot;?&quot;✓&quot;:s===&quot;bad&quot;?&quot;✗&quot;:&quot;○&quot;)+'&lt;/span&gt;&lt;/button&gt;'});
  return h+'&lt;button class=&quot;btn&quot; id=&quot;fn&quot;&gt;پایان و دیدن نتیجه&lt;/button&gt;'}
 function render(){if(fin)return result();app.innerHTML=head()+tube()+tabs()+(tab===&quot;q&quot;?quiz():list());bind()}
 function bind(){
+ bindMk();
  [].forEach.call(app.querySelectorAll(&quot;.tab&quot;),function(b){b.onclick=function(){tab=b.getAttribute(&quot;data-t&quot;);render()}});
- [].forEach.call(app.querySelectorAll(&quot;.opt&quot;),function(b){b.onclick=function(){sel[cur]=+b.getAttribute(&quot;data-o&quot;);render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.opt&quot;),function(b){b.onclick=function(){sel[cur]=+b.getAttribute(&quot;data-o&quot;);save();render()}});
  [].forEach.call(app.querySelectorAll(&quot;.li&quot;),function(b){b.onclick=function(){cur=+b.getAttribute(&quot;data-k&quot;);tab=&quot;q&quot;;render();window.scrollTo(0,0)}});
  var p=document.getElementById(&quot;pv&quot;),x=document.getElementById(&quot;nx&quot;),f=document.getElementById(&quot;fn&quot;);
  if(p)p.onclick=function(){cur--;render();window.scrollTo(0,0)};
- if(x)x.onclick=function(){if(cur===Q.length-1){fin=true;result()}else{cur++;render();window.scrollTo(0,0)}};
- if(f)f.onclick=function(){fin=true;result()};
+ if(x)x.onclick=function(){if(cur===Q.length-1){fin=true;sub=true;save();result()}else{cur++;render();window.scrollTo(0,0)}};
+ if(f)f.onclick=function(){fin=true;sub=true;save();result()};
 }
 function result(){
  var tot=0,un=0;Q.forEach(function(q,k){if(sel[k]===undefined)un++;else if(sel[k]===q.a)tot++});
@@ -28768,12 +28783,13 @@ function result(){
  ['تولید و تنظیم RBC','هموگلوبین، آهن و عمر RBC','کم‌خونی و پلی‌سیتمی'].forEach(function(c){var n=0,s=0;Q.forEach(function(q,k){if(q.c===c){n++;if(sel[k]===q.a)s++}});h+='&lt;div class=&quot;row&quot;&gt;&lt;span&gt;'+c+'&lt;/span&gt;&lt;span&gt;'+fa(s)+' از '+fa(n)+'&lt;/span&gt;&lt;/div&gt;'});
  var w=[];Q.forEach(function(q,k){if(sel[k]!==q.a)w.push(k)});
  h+='&lt;div class=&quot;rev&quot;&gt;';
- if(w.length){h+='&lt;h2&gt;مرور سؤال‌های نادرست یا بدون پاسخ&lt;/h2&gt;';w.forEach(function(k){var q=Q[k];h+='&lt;div class=&quot;item&quot;&gt;&lt;p class=&quot;q&quot; style=&quot;font-size:15px;margin:0 0 6px&quot;&gt;'+q.q+'&lt;/p&gt;&lt;div&gt;&lt;b&gt;'+(sel[k]===undefined?&quot;بدون پاسخ&quot;:&quot;پاسخ شما نادرست بود&quot;)+'&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;پاسخ درست:&lt;/b&gt; '+q.o[q.a]+'&lt;/div&gt;&lt;div class=&quot;exp&quot;&gt;'+q.e+'&lt;/div&gt;&lt;/div&gt;'})}
+ if(w.length){h+='&lt;h2&gt;مرور سؤال‌های نادرست یا بدون پاسخ&lt;/h2&gt;';w.forEach(function(k){var q=Q[k];h+='&lt;div class=&quot;item&quot;&gt;&lt;p class=&quot;q&quot; style=&quot;font-size:15px;margin:0 0 6px&quot;&gt;'+q.q+'&lt;/p&gt;&lt;div&gt;&lt;b&gt;'+(sel[k]===undefined?&quot;بدون پاسخ&quot;:&quot;پاسخ شما نادرست بود&quot;)+'&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;پاسخ درست:&lt;/b&gt; '+q.o[q.a]+'&lt;/div&gt;&lt;div class=&quot;exp&quot;&gt;'+q.e+'&lt;/div&gt;'+markBtn(k)+'&lt;/div&gt;'})}
  else h+='&lt;p&gt;همه‌ی پاسخ‌ها درست بود.&lt;/p&gt;';
  h+='&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;bk&quot; style=&quot;margin:0&quot;&gt;بازگشت به آزمون&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;rs&quot; style=&quot;margin:0&quot;&gt;شروع دوباره&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;';
  app.innerHTML=h;window.scrollTo(0,0);
+ bindMk();
  document.getElementById(&quot;bk&quot;).onclick=function(){fin=false;tab=&quot;l&quot;;render()};
- document.getElementById(&quot;rs&quot;).onclick=function(){cur=0;sel=[];ord=[];tab=&quot;q&quot;;fin=false;render()};
+ document.getElementById(&quot;rs&quot;).onclick=function(){cur=0;sel=[];ord=[];mk=[];sub=false;tab=&quot;q&quot;;fin=false;try{localStorage.removeItem(STORE)}catch(e){}render()};
 }
 var tx=0,ty=0;
 document.addEventListener(&quot;touchstart&quot;,function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
@@ -28782,6 +28798,7 @@ document.addEventListener(&quot;touchend&quot;,function(e){
  if(Math.abs(dx)&lt;70||Math.abs(dx)&lt;Math.abs(dy)*1.5)return;
  if(dx&gt;0&amp;&amp;tab===&quot;q&quot;){tab=&quot;l&quot;;render()}else if(dx&lt;0&amp;&amp;tab===&quot;l&quot;){tab=&quot;q&quot;;render()}
 },{passive:true});
+restore();
 render();
 &lt;/script&gt;
 &lt;/body&gt;
@@ -28791,7 +28808,7 @@ render();
 </section>
 <section class="chapter" id="challenging">
 <h2>سوالات چالشی</h2>
-<p class="count">سؤال‌های نشان‌شده (★)، بی‌پاسخ و اشتباه از هر ۲۶ فصل آزمون — یکجا، با فصل و دلیل چالشی بودن هر سؤال</p>
+<p class="count">سؤال‌های نشان‌شده (★)، بی‌پاسخ و اشتباه از هر ۲۷ فصل آزمون — یکجا، با فصل و دلیل چالشی بودن هر سؤال</p>
 <div class="cq-toolbar"><span>مجموع سؤال‌های چالشی: <span class="cnt" id="cqTotal">۰</span></span><button class="cq-btn" id="cqRefresh" type="button">به‌روزرسانی</button></div>
 <div id="cqList"></div>
 <div class="cq-empty" id="cqEmpty">هنوز سؤال چالشی‌ای اینجا نیست.<br>تو هر فصل، سؤال‌ها را با دکمهٔ «نشان مرور» علامت بزن یا آزمون را تصحیح کن تا سؤال‌های اشتباه و بی‌پاسخ اینجا جمع شوند. اگر سؤالی را درست جواب بدهی یا نشانش را برداری، از اینجا می‌رود.</div>
@@ -29165,7 +29182,7 @@ render();
 (function () {
   "use strict";
   // «سوالات چالشی»: gathers every flagged (★), wrong and — once an exam
-  // has been graded — unanswered question from all 26 chapter exams into
+  // has been graded — unanswered question from all 27 chapter exams into
   // the #challenging section. Exam state lives in each exam iframe's
   // localStorage record ({answers, marks}); question text, options, the
   // answer key and explanations are read from the loaded exam DOMs.
@@ -29201,7 +29218,46 @@ render();
   chapters.sort(function (a, b) { return a.num - b.num; });
   if (!chapters.length) return;
 
+  // Claude exams embedded in three of the chapters are additional
+  // sources: ch33 and ch30 have their own exams, and one combined exam
+  // covers ch27–29 (registered once, under ch27, so its questions are
+  // not gathered three times). Their state lives under their own
+  // claude-* storage keys ({answers, marks, submitted}) and their
+  // question data is read from the Q array inside the frame.
+  var CLAUDE_KEYS = { 27: "claude-ch27-29-quiz-v1", 30: "claude-ch30-quiz-v1", 33: "claude-ch33-quiz-v1" };
+  var sources = chapters.slice();
+  Array.prototype.forEach.call(document.querySelectorAll("section.chapter"), function (sec) {
+    var m = /^ch(\d+)$/.exec(sec.id || "");
+    if (!m) return;
+    var num = parseInt(m[1], 10);
+    var key = CLAUDE_KEYS[num];
+    if (!key) return;
+    var pane = sec.querySelector('.srcpane[data-pane="claude"]');
+    var frame = pane ? pane.querySelector("iframe") : null;
+    if (!frame) return;
+    var h = sec.querySelector("h2");
+    var combined = num === 27;
+    sources.push({
+      id: sec.id + ":claude",
+      num: num,
+      section: sec,
+      frame: frame,
+      title: combined ? "فصل‌های ۲۷ تا ۲۹" : (h ? h.textContent.replace(/\s+/g, " ").trim() : ("فصل " + fa(num))),
+      label: combined ? "فصل‌های ۲۷ تا ۲۹" : ("فصل " + fa(num)),
+      src: "claude",
+      storeKey: key,
+      meta: null
+    });
+  });
+  sources.sort(function (a, b) {
+    if (a.num !== b.num) return a.num - b.num;
+    return (a.src === "claude" ? 1 : 0) - (b.src === "claude" ? 1 : 0);
+  });
+
   function storeRaw(ch) {
+    if (ch.src === "claude") {
+      try { return localStorage.getItem(ch.storeKey); } catch (e) { return null; }
+    }
     var base = "guyton-ch" + (ch.num < 10 ? "0" : "") + ch.num + "-quiz-";
     try {
       return localStorage.getItem(base + "v1") || localStorage.getItem(base + "v2");
@@ -29223,6 +29279,7 @@ render();
   }
 
   function extractMeta(ch) {
+    if (ch.src === "claude") return extractClaudeMeta(ch);
     if (ch.meta) return ch.meta;
     try {
       var doc = ch.frame.contentDocument;
@@ -29257,7 +29314,25 @@ render();
     } catch (e) { return null; }
   }
 
+  function extractClaudeMeta(ch) {
+    if (ch.meta) return ch.meta;
+    try {
+      var w = ch.frame.contentWindow;
+      if (!w || !w.Q || !w.Q.length) return null;
+      var qs = [];
+      for (var i = 0; i < w.Q.length; i++) {
+        var q = w.Q[i];
+        qs.push({ topic: q.c, q: q.q, options: q.o.slice(), answer: q.a, explain: q.e });
+      }
+      ch.meta = qs;
+      return qs;
+    } catch (e) { return null; }
+  }
+
   function liveSubmitted(ch) {
+    if (ch.src === "claude") {
+      try { return !!(ch.frame.contentWindow && ch.frame.contentWindow.fin === true); } catch (e) { return false; }
+    }
     try {
       var doc = ch.frame.contentDocument;
       if (!doc) return false;
@@ -29270,7 +29345,7 @@ render();
   function collect() {
     var items = [];
     var recordChanged = false;
-    chapters.forEach(function (ch) {
+    sources.forEach(function (ch) {
       var raw = storeRaw(ch);
       if (!raw) {
         var ix = submittedSeen.indexOf(ch.id);
@@ -29309,6 +29384,21 @@ render();
   }
 
   function jumpTo(ch, idx) {
+    if (ch.src === "claude") {
+      var claudeBtn = ch.section.querySelector('.srcsel-btn[data-src="claude"]');
+      if (claudeBtn) claudeBtn.click();
+      try { ch.section.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { ch.section.scrollIntoView(); }
+      setTimeout(function () {
+        try {
+          var w = ch.frame.contentWindow;
+          if (!w) return;
+          w.fin = false; w.tab = "q"; w.cur = idx;
+          if (typeof w.render === "function") w.render();
+        } catch (e) {}
+      }, 350);
+      return;
+    }
     var museBtn = ch.section.querySelector('.srcsel-btn[data-src="muse"]');
     if (museBtn && ch.frame.style.display === "none") museBtn.click();
     try { ch.section.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -29330,7 +29420,7 @@ render();
     var byChapter = {};
     items.forEach(function (it) { (byChapter[it.ch.id] = byChapter[it.ch.id] || []).push(it); });
     var n = 0;
-    chapters.forEach(function (ch) {
+    sources.forEach(function (ch) {
       var group = byChapter[ch.id];
       if (!group || !group.length) return;
       var g = el("div", "cq-group");
@@ -29345,8 +29435,8 @@ render();
         var card = el("article", "cq-card " + cls);
         var head = el("div", "cq-head");
         head.appendChild(el("span", "cq-qnum", fa(n)));
-        head.appendChild(el("span", "cq-chap", "فصل " + fa(ch.num) + " · سؤال " + fa(it.index + 1)));
-        if (q.topic) head.appendChild(el("span", "cq-topic", q.topic));
+        head.appendChild(el("span", "cq-chap", (ch.label || ("فصل " + fa(ch.num))) + " · سؤال " + fa(it.index + 1)));
+        if (q.topic) head.appendChild(el("span", "cq-topic", typeof q.topic === "number" ? ("فصل " + fa(q.topic)) : q.topic));
         if (it.marked) head.appendChild(el("span", "cq-badge star", "★ نشان‌شده"));
         if (it.wrong) head.appendChild(el("span", "cq-badge bad", "✗ غلط"));
         if (it.unanswered) head.appendChild(el("span", "cq-badge skip", "بی‌پاسخ"));
@@ -29386,7 +29476,7 @@ render();
   var lastSig = null;
   function signature() {
     var parts = [];
-    chapters.forEach(function (ch) {
+    sources.forEach(function (ch) {
       parts.push(storeRaw(ch) || "");
       parts.push(liveSubmitted(ch) ? "1" : "0");
       parts.push(extractMeta(ch) ? "m" : "-");
@@ -29398,11 +29488,11 @@ render();
     try { sig = signature(); } catch (e) {}
     if (sig !== lastSig) { lastSig = sig; render(); }
   }
-  chapters.forEach(function (ch) {
+  sources.forEach(function (ch) {
     ch.frame.addEventListener("load", function () { lastSig = null; tick(); });
   });
   window.addEventListener("storage", function (e) {
-    if (e.key && /^guyton-ch\d+-quiz-v\d+$/.test(e.key)) { lastSig = null; tick(); }
+    if (e.key && /^(guyton|claude)-ch[\d-]+-quiz-v\d+$/.test(e.key)) { lastSig = null; tick(); }
   });
   window.addEventListener("focus", tick);
   if (refreshBtn) refreshBtn.addEventListener("click", function () { lastSig = null; tick(); });
