@@ -1160,6 +1160,7 @@ th{background:#d9ecea}
     <span class="lbl">آزمون‌های جامع:</span>
     <button class="chip exam-chip" data-exam="ch30" aria-current="true">فصل ۳۰ گایتون</button>
     <button class="chip exam-chip" data-exam="ch2729" aria-current="false">فصل‌های ۲۷ تا ۲۹ گایتون</button>
+    <button class="chip exam-chip" data-exam="ch33" aria-current="false">فصل ۳۳ گایتون</button>
   </div>
   <div class="exam-wrap" id="exam-ch30">
     <iframe class="exam-frame" title="آزمون جامع فصل ۳۰ گایتون" srcdoc="&lt;!DOCTYPE html>
@@ -1458,6 +1459,141 @@ render();
 &lt;/html&gt;
 "></iframe>
   </div>
+  <div class="exam-wrap" id="exam-ch33" hidden>
+    <iframe class="exam-frame" title="آزمون جامع فصل ۳۳ گایتون" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;آزمون جامع فصل ۳۳ گایتون&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap&quot;&gt;
+&lt;style&gt;
+:root{--bg:#eef4f3;--card:#fff;--ink:#12343a;--mute:#5b7478;--line:#cfe0de;--accent:#0f6f6a;--ok:#177a55;--okbg:#dff3ea;--bad:#b3304f;--badbg:#fbe3e9;color-scheme:light dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#0d1b1d;--card:#142a2d;--ink:#e3f0ee;--mute:#93b0ae;--line:#274347;--accent:#4fc3b8;--ok:#5fd3a1;--okbg:#12382c;--bad:#f08aa3;--badbg:#3a1c26}}
+:root[data-theme=&quot;dark&quot;]{--bg:#0d1b1d;--card:#142a2d;--ink:#e3f0ee;--mute:#93b0ae;--line:#274347;--accent:#4fc3b8;--ok:#5fd3a1;--okbg:#12382c;--bad:#f08aa3;--badbg:#3a1c26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:&quot;Vazirmatn&quot;,Tahoma,&quot;Segoe UI&quot;,sans-serif;line-height:1.9;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:19px;font-weight:800;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.tube{display:flex;gap:3px;margin:0 0 6px}
+.tube i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.tube i.ok{background:var(--ok)}.tube i.bad{background:var(--bad)}.tube i.cur{background:var(--accent)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.q{font-size:17px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin:0 0 9px;cursor:pointer}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.exp{margin:12px 0 0;padding:11px 13px;border-radius:10px;background:var(--bg);font-size:15px}
+.exp b{color:var(--accent)}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.score{font-size:44px;font-weight:800;margin:4px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.rev{margin-top:16px}
+.rev h2{font-size:16px;margin:18px 0 6px}
+.rev .item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tab{flex:1;font:inherit;font-weight:600;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tab:focus-visible,.li:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.navrow{display:flex;gap:10px}.navrow .btn{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:12px 0 0}
+.li{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.li .n{font-weight:800;min-width:1.6em;color:var(--accent)}
+.li .t{flex:1;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .ch{font-size:12px;color:var(--mute)}
+.li .s{font-weight:800;min-width:1.2em;text-align:center;color:var(--mute)}
+.li .s.ok{color:var(--ok)}.li .s.bad{color:var(--bad)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;app&quot;&gt;&lt;/main&gt;
+&lt;script&gt;
+var Q=[
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;غلظت هموگلوبین درون RBC تا چه حد بالا می‌رود و چرا بیشتر نمی‌شود؟&quot;,o:[&quot;≈ ۳۴ g/100 mL سلول؛ حد متابولیک سازوکار ساخت Hb&quot;,&quot;≈ ۱۵ g/100 mL سلول؛ حد جذب آهن&quot;,&quot;≈ ۵۰ g/100 mL سلول؛ حد کربنیک انیدراز&quot;,&quot;≈ ۱۴ g/100 mL سلول؛ حد هماتوکریت&quot;],a:0,e:&quot;۱۵ و ۱۴ g/100 mL مقدار Hb خون کامل در مردان و زنان است، نه غلظت درون سلول.&quot;},
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;بعد از حدود ۲۰ سالگی بیشتر RBC در کدام استخوان‌ها ساخته می‌شود؟&quot;,o:[&quot;استخوان‌های غشایی (مهره، جناغ، دنده، ایلیاک)&quot;,&quot;استخوان‌های بلند (فمور و تیبیا)&quot;,&quot;کبد&quot;,&quot;طحال&quot;],a:0,e:&quot;مغز استخوان‌های بلند (جز بخش پروگزیمال هومروس و تیبیا) چرب می‌شود و RBC نمی‌سازد.&quot;},
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;Hb برای اولین بار در کدام مرحله‌ی رده‌ی RBC دیده می‌شود؟&quot;,o:[&quot;اریتروبلاست پلی‌کروماتوفیل&quot;,&quot;پروارتروبلاست&quot;,&quot;اریتروبلاست بازوفیل&quot;,&quot;RBC بالغ&quot;],a:0,e:&quot;ساخت Hb تا مرحله‌ی رتیکولوسیت و حدود یک روز بعد از ورود به خون ادامه دارد.&quot;},
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;کدام جمله درباره‌ی رتیکولوسیت درست است؟&quot;,o:[&quot;بدون هسته است، با دیاپدز از مغز استخوان به خون می‌آید و کمتر از ۱٪ RBCها را تشکیل می‌دهد&quot;,&quot;هسته‌دار است و هنوز Hb ندارد&quot;,&quot;همان RBC بالغ است&quot;,&quot;حدود ۲۰٪ RBCها رتیکولوسیت‌اند&quot;],a:0,e:&quot;باقی‌مانده‌ی اندامک‌هایش ظرف ۱ تا ۲ روز از بین می‌رود و RBC بالغ می‌شود.&quot;},
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;محرک اصلی تولید RBC کدام است؟&quot;,o:[&quot;کم بودن اکسیژن رسیده به بافت نسبت به نیاز آن&quot;,&quot;کم بودن غلظت RBC در خون&quot;,&quot;زیاد بودن آهن پلاسما&quot;,&quot;بالا بودن pH خون&quot;],a:0,e:&quot;کنترل با «اکسیژن حمل‌شده به بافت» است، نه با غلظت RBC؛ مثلاً ارتفاع، نارسایی قلب و بیماری ریه RBC را زیاد می‌کنند.&quot;},
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;اثر EPO چیست و RBC جدید چه مدت بعد در خون دیده می‌شود؟&quot;,o:[&quot;پروارتروبلاست‌ها را زیاد و عبورشان از مراحل را تند می‌کند؛ حدود ۵ روز بعد&quot;,&quot;RBC بالغ را مستقیم آزاد می‌کند؛ فوراً&quot;,&quot;هسته را از اریتروبلاست خارج می‌کند؛ حدود ۱ ساعت&quot;,&quot;آهن را جذب می‌کند؛ ۲۴ ساعت&quot;],a:0,e:&quot;EPO ظرف ساعات و حداکثر تا ۲۴ ساعت به اوج می‌رسد؛ با آهن کافی تولید تا ≈ ۱۰ برابر می‌شود.&quot;},
+{c:&quot;تولید و تنظیم RBC&quot;,q:&quot;چرا در نارسایی شدید کلیه یا بعد از برداشتن کلیه‌ها کم‌خونی ایجاد می‌شود؟&quot;,o:[&quot;حدود ۹۰٪ EPO در کلیه ساخته می‌شود و ۱۰٪ باقی‌مانده فقط ⅓ تا ½ نیاز را می‌دهد&quot;,&quot;کلیه آهن را ذخیره می‌کند&quot;,&quot;کلیه Hb می‌سازد&quot;,&quot;کلیه RBC پیر را از بین می‌برد&quot;],a:0,e:&quot;HIF-1 در هیپوکسی کلیه ژن EPO را فعال می‌کند.&quot;},
+{c:&quot;هموگلوبین، آهن و عمر RBC&quot;,q:&quot;کمبود ویتامین B₁₂ یا فولیک‌اسید چه می‌کند؟&quot;,o:[&quot;ساخت DNA را مختل و ماکروسیت شکننده با عمر ⅓ تا ½ طبیعی ایجاد می‌کند&quot;,&quot;ساخت هِم را مختل و میکروسیت می‌سازد&quot;,&quot;EPO را کم می‌کند&quot;,&quot;هسته را زودتر خارج می‌کند&quot;],a:0,e:&quot;این سلول‌ها O₂ را درست حمل می‌کنند ولی بلوغ هسته و تقسیم دچار شکست می‌شود (maturation failure).&quot;},
+{c:&quot;هموگلوبین، آهن و عمر RBC&quot;,q:&quot;اختلال اصلی در کم‌خونی پرنیشیوز چیست؟&quot;,o:[&quot;آتروفی مخاط معده و نبود فاکتور داخلی، یعنی جذب ناقص B₁₂ در ایلئوم&quot;,&quot;نبود EPO&quot;,&quot;کمبود آهن رژیمی&quot;,&quot;نقص زنجیره‌ی β&quot;],a:0,e:&quot;نیاز روزانه ۱ تا ۳ µg و ذخیره‌ی بدن ≈ ۱۰۰۰ برابر آن است؛ پس ۳ تا ۴ سال جذب ناقص لازم است.&quot;},
+{c:&quot;هموگلوبین، آهن و عمر RBC&quot;,q:&quot;Hb A از کدام زنجیره‌ها ساخته شده و چند اتم آهن دارد؟&quot;,o:[&quot;دو زنجیره‌ی α و دو زنجیره‌ی β؛ ۴ اتم آهن&quot;,&quot;چهار زنجیره‌ی α؛ ۱ اتم آهن&quot;,&quot;دو γ و دو δ؛ ۸ اتم آهن&quot;,&quot;یک زنجیره‌ی β؛ ۲ اتم آهن&quot;],a:0,e:&quot;هر آهن یک مولکول O₂ می‌گیرد، یعنی ۴ مولکول (۸ اتم) O₂ در هر Hb.&quot;},
+{c:&quot;هموگلوبین، آهن و عمر RBC&quot;,q:&quot;بیشترین سهم آهن بدن (کل ≈ ۴ تا ۵ g) در کدام شکل است؟&quot;,o:[&quot;هموگلوبین (≈ ۶۵٪)&quot;,&quot;میوگلوبین (≈ ۶۵٪)&quot;,&quot;ترانسفرین پلاسما (≈ ۶۵٪)&quot;,&quot;فریتین ذخیره (≈ ۶۵٪)&quot;],a:0,e:&quot;فریتین ≈ ۱۵ تا ۳۰٪، میوگلوبین ≈ ۴٪ و ترانسفرین پلاسما فقط ≈ ۰٫۱٪ است.&quot;},
+{c:&quot;هموگلوبین، آهن و عمر RBC&quot;,q:&quot;ترانسفرین آهن را چگونه به اریتروبلاست تحویل می‌دهد؟&quot;,o:[&quot;به گیرنده‌های غشا می‌چسبد، با اندوسیتوز وارد می‌شود و آهن را به میتوکندری می‌دهد&quot;,&quot;آهن را در خون آزاد می‌کند تا منتشر شود&quot;,&quot;با فاکتور داخلی وارد سلول می‌شود&quot;,&quot;آهن را در شبکه‌ی آندوپلاسمی آزاد می‌کند&quot;],a:0,e:&quot;کمبود ترانسفرین ← آهن به اریتروبلاست نمی‌رسد ← کم‌خونی هیپوکروم.&quot;},
+{c:&quot;هموگلوبین، آهن و عمر RBC&quot;,q:&quot;آهن کل بدن عمدتاً چگونه تنظیم می‌شود؟&quot;,o:[&quot;با تغییر نرخ جذب روده‌ای؛ در کمبود ذخایر ≥ ۵ برابر می‌شود&quot;,&quot;با تغییر دفع ادراری&quot;,&quot;با تغییر ساخت ترانسفرین در کلیه&quot;,&quot;با تخریب RBC در طحال&quot;],a:0,e:&quot;وقتی بدن اشباع باشد (آپوفریتین پر) جذب به‌شدت کم می‌شود.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;عمر RBC و محل اصلی تخریب آن چیست؟&quot;,o:[&quot;≈ ۱۲۰ روز؛ طحال (فضای پالپ قرمز ≈ ۳ µm در برابر قطر RBC ≈ ۸ µm)&quot;,&quot;≈ ۱۲ روز؛ کبد&quot;,&quot;≈ ۱۲۰ روز؛ کلیه&quot;,&quot;≈ ۳۰ روز؛ مغز استخوان&quot;],a:0,e:&quot;ماکروفاژها Hb آزادشده را می‌بلعند؛ آهن بازیافت و پورفیرین به بیلی‌روبین تبدیل می‌شود.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;کم‌خونی میکروسیتیک هیپوکروم معمولاً در چه وضعیتی ایجاد می‌شود؟&quot;,o:[&quot;خونریزی مزمن (جذب آهن کمتر از اتلاف)&quot;,&quot;کمبود B₁₂&quot;,&quot;آپلازی مغز استخوان&quot;,&quot;اریتروبلاستوز جنینی&quot;],a:0,e:&quot;در خونریزی حاد، پلاسما ۱ تا ۳ روز و RBC ظرف ۳ تا ۶ هفته جبران می‌شود.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;کدام جمله درباره‌ی کم‌خونی آپلاستیک درست است؟&quot;,o:[&quot;نقص مغز استخوان (پرتو، شیمی‌درمانی، بنزن، خودایمنی) و درمان با تزریق خون یا پیوند مغز استخوان&quot;,&quot;ناشی از نبود فاکتور داخلی است&quot;,&quot;با RBC کروی شکننده مشخص می‌شود&quot;,&quot;با بحران داسی‌شکل همراه است&quot;],a:0,e:&quot;≈ نیمی از موارد ایدیوپاتیک است.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;در کم‌خونی داسی‌شکل چه جایگزینی رخ می‌دهد و بحران چگونه ایجاد می‌شود؟&quot;,o:[&quot;والین به‌جای گلوتامیک‌اسید در β؛ O₂ کم ← داسی شدن ← پاره شدن RBC ← O₂ کمتر (چرخه‌ی معیوب)&quot;,&quot;گلوتامیک‌اسید به‌جای والین در α؛ O₂ زیاد&quot;,&quot;والین به‌جای گلیسین در α؛ حرارت زیاد&quot;,&quot;لیزین به‌جای والین در β؛ pH بالا&quot;],a:0,e:&quot;کریستال‌های Hb S تا ≈ ۱۵ µm می‌شوند و از مویرگ‌های کوچک نمی‌گذرند.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;چرا در کم‌خونی شدید برون‌ده قلبی بالا می‌رود؟&quot;,o:[&quot;ویسکوزیته ↓ (≈ ۳ به ≈ ۱٫۵ برابر آب) و هیپوکسی ← اتساع عروق ← بازگشت وریدی ↑&quot;,&quot;ویسکوزیته ↑ و مقاومت ↑&quot;,&quot;حجم خون زیاد می‌شود&quot;,&quot;EPO مستقیماً قلب را تحریک می‌کند&quot;],a:0,e:&quot;برون‌ده گاهی ۳ تا ۴ برابر می‌شود؛ ولی در ورزش قلب نمی‌تواند بیشتر شود و نارسایی حاد قلب ممکن است.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;پلی‌سیتمی ورا با پلی‌سیتمی ثانویه چه فرقی دارد؟&quot;,o:[&quot;ورا: نقص ژنتیکی سلول‌های خونساز با هماتوکریت ۶۰ تا ۷۰٪؛ ثانویه: پاسخ به هیپوکسی&quot;,&quot;ورا: ناشی از ارتفاع؛ ثانویه: ژنتیکی&quot;,&quot;هر دو یکی‌اند&quot;,&quot;ورا هماتوکریت پایین‌تر از طبیعی دارد&quot;],a:0,e:&quot;در ثانویه RBC ≈ ۶ تا ۷ میلیون و در ورا ≈ ۷ تا ۸ میلیون در mm³ است.&quot;},
+{c:&quot;کم‌خونی و پلی‌سیتمی&quot;,q:&quot;در پلی‌سیتمی ورا چرا برون‌ده قلبی تقریباً طبیعی می‌ماند؟&quot;,o:[&quot;ویسکوزیته ↑ بازگشت وریدی را کم و حجم خون ↑ آن را زیاد می‌کند و دو اثر تقریباً خنثی می‌شوند&quot;,&quot;چون ویسکوزیته کم می‌شود&quot;,&quot;چون فشار شریانی همیشه بالا است&quot;,&quot;چون RBC کم می‌شود&quot;],a:0,e:&quot;ویسکوزیته تا ≈ ۱۰ برابر آب و حجم خون گاهی ≈ ۲ برابر می‌شود؛ رنگ چهره برافروخته با تن آبی است.&quot;}
+];
+var app=document.getElementById(&quot;app&quot;),cur=0,tab=&quot;q&quot;,sel=[],ord=[],fin=false;
+function fa(n){try{return n.toLocaleString(&quot;fa-IR&quot;)}catch(e){return String(n)}}
+function shuf(n){var a=[],k,j,t;for(k=0;k&lt;n;k++)a.push(k);for(k=n-1;k&gt;0;k--){j=Math.floor(Math.random()*(k+1));t=a[k];a[k]=a[j];a[j]=t}return a}
+function od(k){if(!ord[k])ord[k]=shuf(Q[k].o.length);return ord[k]}
+function st(k){return sel[k]===undefined?&quot;&quot;:(sel[k]===Q[k].a?&quot;ok&quot;:&quot;bad&quot;)}
+function tube(){var h=&quot;&quot;;for(var k=0;k&lt;Q.length;k++){h+='&lt;i class=&quot;'+(st(k)||(k===cur&amp;&amp;tab===&quot;q&quot;&amp;&amp;!fin?&quot;cur&quot;:&quot;&quot;))+'&quot;&gt;&lt;/i&gt;'}return '&lt;div class=&quot;tube&quot; aria-hidden=&quot;true&quot;&gt;'+h+'&lt;/div&gt;'}
+function head(){return '&lt;h1&gt;آزمون جامع فصل ۳۳ گایتون&lt;/h1&gt;&lt;p class=&quot;sub&quot;&gt;گلبول‌های قرمز، کم‌خونی و پلی‌سیتمی، ۲۰ سؤال&lt;/p&gt;'}
+function tabs(){return '&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;&lt;button class=&quot;tab'+(tab===&quot;q&quot;?&quot; on&quot;:&quot;&quot;)+'&quot; data-t=&quot;q&quot; role=&quot;tab&quot;&gt;آزمون&lt;/button&gt;&lt;button class=&quot;tab'+(tab===&quot;l&quot;?&quot; on&quot;:&quot;&quot;)+'&quot; data-t=&quot;l&quot; role=&quot;tab&quot;&gt;فهرست سؤال‌ها&lt;/button&gt;&lt;/div&gt;'}
+function quiz(){
+ var q=Q[cur],a=sel[cur]!==undefined,h='&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;سؤال '+fa(cur+1)+' از '+fa(Q.length)+'&lt;/span&gt;&lt;span&gt;'+q.c+'&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;q&quot;&gt;'+q.q+'&lt;/p&gt;';
+ od(cur).forEach(function(oi){var c=&quot;opt&quot;;if(a){if(oi===q.a)c+=&quot; ok&quot;;else if(oi===sel[cur])c+=&quot; bad&quot;}h+='&lt;button class=&quot;'+c+'&quot; data-o=&quot;'+oi+'&quot;'+(a?&quot; disabled&quot;:&quot;&quot;)+'&gt;'+q.o[oi]+'&lt;/button&gt;'});
+ if(a)h+='&lt;div class=&quot;exp&quot;&gt;&lt;b&gt;'+(sel[cur]===q.a?&quot;درست&quot;:&quot;نادرست&quot;)+'.&lt;/b&gt; '+q.e+'&lt;/div&gt;';
+ h+='&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;pv&quot; style=&quot;margin:0&quot;'+(cur?&quot;&quot;:&quot; disabled&quot;)+'&gt;قبلی&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;nx&quot; style=&quot;margin:0&quot;&gt;'+(cur===Q.length-1?&quot;پایان آزمون&quot;:(a?&quot;بعدی&quot;:&quot;رد کردن&quot;))+'&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;برای دیدن فهرست سؤال‌ها، صفحه را به راست بکشید.&lt;/p&gt;';
+ return h}
+function list(){
+ var n=sel.filter(function(x){return x!==undefined}).length,h='&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;پاسخ‌داده‌شده: '+fa(n)+' از '+fa(Q.length)+'&lt;/span&gt;&lt;span&gt;برای رفتن به سؤال، آن را بزنید&lt;/span&gt;&lt;/div&gt;';
+ Q.forEach(function(q,k){var s=st(k);h+='&lt;button class=&quot;li&quot; data-k=&quot;'+k+'&quot;&gt;&lt;span class=&quot;n&quot;&gt;'+fa(k+1)+'&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;'+q.q+'&lt;/span&gt;&lt;span class=&quot;ch&quot;&gt;'+q.c+'&lt;/span&gt;&lt;span class=&quot;s '+s+'&quot;&gt;'+(s===&quot;ok&quot;?&quot;✓&quot;:s===&quot;bad&quot;?&quot;✗&quot;:&quot;○&quot;)+'&lt;/span&gt;&lt;/button&gt;'});
+ return h+'&lt;button class=&quot;btn&quot; id=&quot;fn&quot;&gt;پایان و دیدن نتیجه&lt;/button&gt;'}
+function render(){if(fin)return result();app.innerHTML=head()+tube()+tabs()+(tab===&quot;q&quot;?quiz():list());bind()}
+function bind(){
+ [].forEach.call(app.querySelectorAll(&quot;.tab&quot;),function(b){b.onclick=function(){tab=b.getAttribute(&quot;data-t&quot;);render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.opt&quot;),function(b){b.onclick=function(){sel[cur]=+b.getAttribute(&quot;data-o&quot;);render()}});
+ [].forEach.call(app.querySelectorAll(&quot;.li&quot;),function(b){b.onclick=function(){cur=+b.getAttribute(&quot;data-k&quot;);tab=&quot;q&quot;;render();window.scrollTo(0,0)}});
+ var p=document.getElementById(&quot;pv&quot;),x=document.getElementById(&quot;nx&quot;),f=document.getElementById(&quot;fn&quot;);
+ if(p)p.onclick=function(){cur--;render();window.scrollTo(0,0)};
+ if(x)x.onclick=function(){if(cur===Q.length-1){fin=true;result()}else{cur++;render();window.scrollTo(0,0)}};
+ if(f)f.onclick=function(){fin=true;result()};
+}
+function result(){
+ var tot=0,un=0;Q.forEach(function(q,k){if(sel[k]===undefined)un++;else if(sel[k]===q.a)tot++});
+ var h=head()+tube()+'&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;نتیجه‌ی نهایی&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;score&quot;&gt;'+fa(tot)+' از '+fa(Q.length)+'&lt;/div&gt;'+(un?'&lt;p class=&quot;sub&quot;&gt;'+fa(un)+' سؤال بدون پاسخ ماند.&lt;/p&gt;':&quot;&quot;);
+ ['تولید و تنظیم RBC','هموگلوبین، آهن و عمر RBC','کم‌خونی و پلی‌سیتمی'].forEach(function(c){var n=0,s=0;Q.forEach(function(q,k){if(q.c===c){n++;if(sel[k]===q.a)s++}});h+='&lt;div class=&quot;row&quot;&gt;&lt;span&gt;'+c+'&lt;/span&gt;&lt;span&gt;'+fa(s)+' از '+fa(n)+'&lt;/span&gt;&lt;/div&gt;'});
+ var w=[];Q.forEach(function(q,k){if(sel[k]!==q.a)w.push(k)});
+ h+='&lt;div class=&quot;rev&quot;&gt;';
+ if(w.length){h+='&lt;h2&gt;مرور سؤال‌های نادرست یا بدون پاسخ&lt;/h2&gt;';w.forEach(function(k){var q=Q[k];h+='&lt;div class=&quot;item&quot;&gt;&lt;p class=&quot;q&quot; style=&quot;font-size:15px;margin:0 0 6px&quot;&gt;'+q.q+'&lt;/p&gt;&lt;div&gt;&lt;b&gt;'+(sel[k]===undefined?&quot;بدون پاسخ&quot;:&quot;پاسخ شما نادرست بود&quot;)+'&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;پاسخ درست:&lt;/b&gt; '+q.o[q.a]+'&lt;/div&gt;&lt;div class=&quot;exp&quot;&gt;'+q.e+'&lt;/div&gt;&lt;/div&gt;'})}
+ else h+='&lt;p&gt;همه‌ی پاسخ‌ها درست بود.&lt;/p&gt;';
+ h+='&lt;/div&gt;&lt;div class=&quot;navrow&quot; style=&quot;margin-top:14px&quot;&gt;&lt;button class=&quot;btn alt&quot; id=&quot;bk&quot; style=&quot;margin:0&quot;&gt;بازگشت به آزمون&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;rs&quot; style=&quot;margin:0&quot;&gt;شروع دوباره&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;';
+ app.innerHTML=h;window.scrollTo(0,0);
+ document.getElementById(&quot;bk&quot;).onclick=function(){fin=false;tab=&quot;l&quot;;render()};
+ document.getElementById(&quot;rs&quot;).onclick=function(){cur=0;sel=[];ord=[];tab=&quot;q&quot;;fin=false;render()};
+}
+var tx=0,ty=0;
+document.addEventListener(&quot;touchstart&quot;,function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener(&quot;touchend&quot;,function(e){
+ if(fin)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+ if(Math.abs(dx)&lt;70||Math.abs(dx)&lt;Math.abs(dy)*1.5)return;
+ if(dx&gt;0&amp;&amp;tab===&quot;q&quot;){tab=&quot;l&quot;;render()}else if(dx&lt;0&amp;&amp;tab===&quot;l&quot;){tab=&quot;q&quot;;render()}
+},{passive:true});
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
 </section>
 
 <section id="panel-challenging" role="tabpanel" aria-labelledby="tab-challenging" hidden>
@@ -1488,7 +1624,7 @@ render();
     "tab-challenging":document.getElementById("panel-challenging")
   };
   var examChips=[].slice.call(document.querySelectorAll(".exam-chip"));
-  var examWraps={"ch30":document.getElementById("exam-ch30"),"ch2729":document.getElementById("exam-ch2729")};
+  var examWraps={"ch30":document.getElementById("exam-ch30"),"ch2729":document.getElementById("exam-ch2729"),"ch33":document.getElementById("exam-ch33")};
   examChips.forEach(function(ch){
     ch.addEventListener("click",function(){
       examChips.forEach(function(x){x.setAttribute("aria-current",x===ch?"true":"false")});
