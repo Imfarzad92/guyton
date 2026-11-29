@@ -801,6 +801,36 @@ section.chapter.src-alt>*:not(.srcsel):not(.srcpanel){display:none!important}
 #ch33 .srcview-cd .cd-doc .cd-sum{background:#eef7ef;border:1.5px solid #7fb98b;border-radius:6px;padding:4px 12px;margin-top:8px}
 #ch33 .srcview-cd .cd-doc .cd-sum h3{margin-top:4px;color:#1d6a35}
 @media (max-width:560px){#ch33 .srcview-cd .cd-doc .cd-page{margin:4px auto;padding:12px 10px}}
+#ch33 .srcview-mn{--bg:#f7f5f0;--surface:#ffffff;--surface2:#f0ede6;--ink:#1c2420;--muted:#5b6660;--line:#ddd8cc;--accent:#0f6b4f;--accent-soft:#e3efe9;--gold:#8a6d1f;--gold-bg:#faf3da;--formula-bg:#eef3f6;--danger:#9c2b2b;--radius:14px;color:var(--ink);font-family:"Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.95}
+#ch33 .srcview-mn .mn-map{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0 8px}
+#ch33 .srcview-mn .mn-map h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent)}
+#ch33 .srcview-mn .mn-map p{margin:0;font-size:.95rem;color:var(--ink)}
+#ch33 .srcview-mn nav.mn-toc{background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+#ch33 .srcview-mn nav.mn-toc .mn-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+#ch33 .srcview-mn nav.mn-toc .mn-row::-webkit-scrollbar{display:none}
+#ch33 .srcview-mn nav.mn-toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;min-height:2.25rem;display:inline-flex;align-items:center}
+#ch33 .srcview-mn nav.mn-toc a:active,#ch33 .srcview-mn nav.mn-toc a:hover{border-color:var(--accent);color:var(--accent)}
+#ch33 .srcview-mn section.mn-page{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:18px 0;scroll-margin-top:calc(var(--topbar-h,132px) + 58px)}
+#ch33 .srcview-mn section.mn-page>h2{font-size:1.22rem;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);font-weight:800}
+#ch33 .srcview-mn section.mn-page h3{font-size:1.05rem;margin:20px 0 6px;color:var(--accent);font-weight:700}
+#ch33 .srcview-mn section.mn-page h3:first-of-type{margin-top:4px}
+#ch33 .srcview-mn section.mn-page p{margin:6px 0}
+#ch33 .srcview-mn ul,#ch33 .srcview-mn ol{margin:6px 0;padding-inline-start:22px}
+#ch33 .srcview-mn li{margin:3px 0}
+#ch33 .srcview-mn .mn-formula{background:var(--formula-bg);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:center;font-weight:700;direction:ltr;unicode-bidi:isolate;font-size:1.02rem;overflow-x:auto}
+#ch33 .srcview-mn .mn-formula.mn-rtl{direction:rtl;text-align:center}
+#ch33 .srcview-mn .mn-chain{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600;text-align:center}
+#ch33 .srcview-mn .mn-gold{background:var(--gold-bg);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:12px 0}
+#ch33 .srcview-mn .mn-gold .mn-t{font-weight:800;color:var(--gold);display:block;margin-bottom:2px}
+#ch33 .srcview-mn .mn-note{background:var(--surface2);border-radius:10px;padding:12px 16px;margin:12px 0}
+#ch33 .srcview-mn .mn-note .mn-t{font-weight:800;display:block;margin-bottom:2px}
+#ch33 .srcview-mn .mn-tblwrap{overflow-x:auto;margin:12px 0}
+#ch33 .srcview-mn table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:420px}
+#ch33 .srcview-mn th,#ch33 .srcview-mn td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+#ch33 .srcview-mn th{background:var(--surface2);font-weight:700}
+#ch33 .srcview-mn .mn-num{font-weight:700}
+#ch33 .srcview-mn .mn-ok{color:var(--accent);font-weight:800}
+@media (max-width:560px){#ch33 .srcview-mn section.mn-page{padding:18px 14px}#ch33 .srcview-mn table{min-width:0}}
 </style>
 </head>
 <body id="top">
@@ -9673,7 +9703,208 @@ section.chapter.src-alt>*:not(.srcsel):not(.srcpanel){display:none!important}
 <div class="srcsel" role="group" aria-label="انتخاب منبع خلاصه فصل ۳۳"><span class="srcsel-label">منبع خلاصه:</span><button type="button" class="srcsel-btn active" data-src="muse"><img class="src-logo src-logo-round" src="data:image/jpeg;base64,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" alt=""><span dir="ltr" lang="en">Muse</span></button><button type="button" class="srcsel-btn" data-src="manus"><img class="src-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABvBAMAAACEDSqhAAAAD1BMVEX///80Mi3Pzs5bWVWRkI4wyDyYAAAACXBIWXMAABYlAAAWJQFJUiTwAAADVElEQVRYw5VX68GrIAxFdIBSHMCqA2j7DSBt95/pqkBegOXmTykek5MnqBSV+a1qZTJmq8WuxvRxPQ6XUG12CWuHb5WxXl1nftA5AAHx2Fe3S8UHdgkUjLn/8s1rO9lcY0FbhxZKcrDs48JkgwahbHaEjVibg07GBnAbA7yW6O4PLEb1MK1LdM8H/QDLDX/zGTBPCPAWuAxFrFezettNyTXtsTYGeCGxy2Yr+OK8gUcxaxMqbj3Pi8qZQLFeT33NRYY9+EDpMbgQ05OKM9ybyZabtDNFz1Mpe54P8laJ3d1LKehxzIOTbf0xV+FgUJ/OKrDzCaqhFnKZ1uZJzfyR3cAgbX14gOgWoLyQiQ4bmTjEMhIT2TdvSA3IllULjedf/xtn0dCt4fIcSN3BhEupBQ812ObzUptE+gmSkMP+jeOH8/Y0ObYFh3xGeKg434aEcCaqezCKcWBzQ6OjT8BuDEvYfxiFjhhVyTzSZLKQgYxYVh44LJIh2IiUB/CQM5oZDRNsiFGg0WuQOcZJjo2Vgfdm2s3PQ9Zxf5aFE2M+Q/Z602fU8Vg8+7iDqo/NlDieFKXhhxgl3GWw9BDLRF+2B9pk0c+x8NloJQlaXih3IMEzJcqcKHa8ekKqjGymBUgMAtxiqIIV7IxNYB+0XXxkziXvIiwLy/55dc4kZ6jowpPRLWLFCSU6Cy9dsSzJLG9FMp0hV6r78R9LvBExb6JzZwkPHbUqscDpjI911BuJ1QxLWlulVxzIAWJBVZLLFGsZP0piDdguxWojwBGLxS2y2qccsLgR+wBX5+/A6ouPQyB884v9SGQ5H3MEl2jgtbK4lLCu0vFFwZWRJqrjf/HIQb1QAK3ExqLGRAFdv3XjWEsT1bNHrOvOij0KOo6sjecpPe8PgJ8V2Adavht2zpuJ/rxe5PLZCfoYrCfdIxYZNl46kvtsiAzdwsuMfQ/pPv8wIDPbEiatDCFXzJisIuMZcETHnN84ll02DvT3+4WdRWDVyMFUNonNnwZJeEH1KwvNfkvt6Jzu4hdFBn3xRZEwWdSFiPht6lJmqntQP8QB1P6C+r765VqQ7j+wuta1Q9Zq13Cw1HwHRsLPCqyqpxBJ1H2Kdr+LAcVVJc3L0a9bJVbpb3TsH18epRUeyiFUAAAAAElFTkSuQmCC" alt=""><span dir="ltr" lang="en">Manus</span></button><button type="button" class="srcsel-btn" data-src="claude"><img class="src-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjI0OCIgdmlld0JveD0iMCAwIDI0OCAyNDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01Mi40Mjg1IDE2Mi44NzNMOTguNzg0NCAxMzYuODc5TDk5LjU0ODUgMTM0LjYwMkw5OC43ODQ0IDEzMy4zMzRIOTYuNDkyMUw4OC43MjM3IDEzMi44NjJMNjIuMjM0NiAxMzIuMTUzTDM5LjMxMTMgMTMxLjIwN0wxNy4wMjQ5IDEzMC4wMjZMMTEuNDIxNCAxMjguODQ0TDYuMiAxMjEuODczTDYuNzA5NCAxMTguNDQ3TDExLjQyMTQgMTE1LjI1N0wxOC4xNzEgMTE1Ljg0N0wzMy4wNzExIDExNi45MTFMNTUuNDg1IDExOC40NDdMNzEuNjU4NiAxMTkuMzkyTDk1LjcyOCAxMjEuODczSDk5LjU0ODVMMTAwLjA1OCAxMjAuMzM3TDk4Ljc4NDQgMTE5LjM5Mkw5Ny43NjU2IDExOC40NDdMNzQuNTg3NyAxMDIuNzMyTDQ5LjQ5OTUgODYuMTkwNUwzNi4zODIzIDc2LjYyTDI5LjM3NzkgNzEuNzc1N0wyNS44MTIxIDY3LjI4NThMMjQuMjgzOSA1Ny4zNjA4TDMwLjY1MTUgNTAuMjcxNkwzOS4zMTEzIDUwLjg2MjNMNDEuNDc2MyA1MS40NTMxTDUwLjI2MzYgNTguMTg3OUw2OC45ODQyIDcyLjcyMDlMOTMuNDM1NyA5MC42ODA0TDk3LjAwMTUgOTMuNjM0M0w5OC40Mzc0IDkyLjY2NTJMOTguNjU3MSA5MS45ODAxTDk3LjAwMTUgODkuMjYyNUw4My43NTcgNjUuMjc3Mkw2OS42MjEgNDAuODE5Mkw2My4yNTM0IDMwLjY1NzlMNjEuNTk3OCAyNC42MzJDNjAuOTU2NSAyMi4xMDMyIDYwLjU3OSAyMC4wMTExIDYwLjU3OSAxNy40MjQ2TDY3LjgzODEgNy40OTk2NUw3MS45MTMzIDYuMTk5OTVMODEuNzE5MyA3LjQ5OTY1TDg1Ljc5NDYgMTEuMDQ0M0w5MS45MDc0IDI0Ljk4NjVMMTAxLjcxNCA0Ni44NDUxTDExNi45OTYgNzYuNjJMMTIxLjQ1MyA4NS40ODE2TDEyMy44NzMgOTMuNjM0M0wxMjQuNzY0IDk2LjExNTVIMTI2LjI5MlY5NC42OTc2TDEyNy41NjYgNzcuOTE5N0wxMjkuODU4IDU3LjM2MDhMMTMyLjE1IDMwLjg5NDJMMTMyLjkxNSAyMy40NTA1TDEzNi42MDggMTQuNDcwOEwxNDMuOTk0IDkuNjI2NDNMMTQ5LjcyNSAxMi4zNDRMMTU0LjQzNyAxOS4wNzg4TDE1My44IDIzLjQ1MDVMMTUwLjk5OCA0MS42NDYzTDE0NS41MjIgNzAuMTIxNUwxNDEuOTU3IDg5LjI2MjVIMTQzLjk5NEwxNDYuNDE0IDg2Ljc4MTNMMTU2LjA5MyA3NC4wMjA2TDE3Mi4yNjYgNTMuNjk4TDE3OS4zOTggNDUuNjYzNUwxODcuODAzIDM2LjgwMkwxOTMuMTUyIDMyLjU0ODRIMjAzLjM0TDIxMC43MjYgNDMuNjU0OUwyMDcuNDE1IDU1LjExNTlMMTk2Ljk3MiA2OC4zNDkyTDE4OC4zMTIgNzkuNTczOUwxNzUuODk2IDk2LjIwOTVMMTY4LjE5MSAxMDkuNTg1TDE2OC44ODIgMTEwLjY4OUwxNzAuNzM4IDExMC41M0wxOTguNzU1IDEwNC41MDRMMjEzLjkxIDEwMS43ODdMMjMxLjk5NCA5OC43MTQ5TDI0MC4xNDQgMTAyLjQ5NkwyNDEuMDM2IDEwNi4zOTVMMjM3Ljg1MiAxMTQuMzExTDIxOC40OTUgMTE5LjAzN0wxOTUuODI2IDEyMy42NDVMMTYyLjA3IDEzMS41OTJMMTYxLjY5NiAxMzEuODkzTDE2Mi4xMzcgMTMyLjU0N0wxNzcuMzYgMTMzLjkyNUwxODMuODU1IDEzNC4yNzlIMTk5Ljc3NEwyMjkuNDQ3IDEzNi41MjRMMjM3LjIxNSAxNDEuNjA1TDI0MS44IDE0Ny44NjdMMjQxLjAzNiAxNTIuNzExTDIyOS4wNjUgMTU4LjczN0wyMTMuMDE5IDE1NC45NTZMMTc1LjQ1IDE0NS45NzdMMTYyLjU4NyAxNDIuNzg3SDE2MC44MDVWMTQzLjg1TDE3MS41MDIgMTU0LjM2NkwxOTEuMjQyIDE3Mi4wODlMMjE1LjgyIDE5NS4wMTFMMjE3LjA5NCAyMDAuNjgyTDIxMy45MSAyMDUuMTcyTDIxMC41OTkgMjA0LjY5OUwxODguOTQ5IDE4OC4zOTRMMTgwLjU0NCAxODEuMDY5TDE2MS42OTYgMTY1LjExOEgxNjAuNDIyVjE2Ni43NzJMMTY0Ljc1MiAxNzMuMTUyTDE4Ny44MDMgMjA3Ljc3MUwxODguOTQ5IDIxOC40MDVMMTg3LjI5NCAyMjEuODMyTDE4MS4zMDggMjIzLjk1OUwxNzQuODEzIDIyMi43NzdMMTYxLjE4NyAyMDMuNzU0TDE0Ny4zMDUgMTgyLjQ4NkwxMzYuMDk4IDE2My4zNDVMMTM0Ljc0NSAxNjQuMkwxMjguMDc1IDIzNS40MkwxMjUuMDE5IDIzOS4wODJMMTE3Ljg4NyAyNDEuOEwxMTEuOTAyIDIzNy4zMUwxMDguNzE4IDIyOS45ODRMMTExLjkwMiAyMTUuNDUyTDExNS43MjIgMTk2LjU0N0wxMTguNzc5IDE4MS41NDFMMTIxLjU4IDE2Mi44NzNMMTIzLjI5MSAxNTYuNjM2TDEyMy4xNCAxNTYuMjE5TDEyMS43NzMgMTU2LjQ0OUwxMDcuNjk5IDE3NS43NTJMODYuMzA0IDIwNC42OTlMNjkuMzY2MyAyMjIuNzc3TDY1LjI5MSAyMjQuNDMxTDU4LjI4NjcgMjIwLjc2OEw1OC45MjM1IDIxNC4yN0w2Mi44NzEzIDIwOC40OEw4Ni4zMDQgMTc4LjcwNUwxMDAuNDQgMTYwLjE1NUwxMDkuNTUxIDE0OS41MDdMMTA5LjQ2MiAxNDcuOTY3TDEwOC45NTkgMTQ3LjkyNEw0Ni42OTc3IDE4OC41MTJMMzUuNjE4MiAxODkuOTNMMzAuNzc4OCAxODUuNDRMMzEuNDE1NiAxNzguMTE1TDMzLjcwNzkgMTc1Ljc1Mkw1Mi40Mjg1IDE2Mi44NzNaIiBmaWxsPSIjRDk3NzU3Ii8+Cjwvc3ZnPgo=" alt=""><span dir="ltr" lang="en">Claude</span></button><button type="button" class="srcsel-btn" data-src="chatgpt"><img class="src-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIj4KICA8c3R5bGU+CiAgICA6cm9vdCB7CiAgICAgIC0tcHJpbWFyeS1maWxsOiAjZmZmOwogICAgICAtLXNlY29uZGFyeS1maWxsOiAjMDAwOwogICAgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICA6cm9vdCB7CiAgICAgICAgLS1wcmltYXJ5LWZpbGw6ICMwMDA7CiAgICAgICAgLS1zZWNvbmRhcnktZmlsbDogI2ZmZjsKICAgICAgfQogICAgfQogIDwvc3R5bGU+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj4KICAgIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJ2YXIoLS1wcmltYXJ5LWZpbGwpIiByeD0iOTAiIC8+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjYikiPgogICAgICA8cGF0aAogICAgICAgIGZpbGw9InZhcigtLXNlY29uZGFyeS1maWxsKSIKICAgICAgICBkPSJNNzUuOTEgNzMuNjI4VjYyLjIzMmMwLS45Ni4zNi0xLjY4IDEuMTk5LTIuMTZsMjIuOTEyLTEzLjE5NGMzLjExOS0xLjggNi44MzgtMi42MzkgMTAuNjc2LTIuNjM5IDE0LjM5NCAwIDIzLjUxMSAxMS4xNTcgMjMuNTExIDIzLjAzMiAwIC44MzkgMCAxLjc5OS0uMTIgMi43NThsLTIzLjc1Mi0xMy45MTRjLTEuNDM5LS44NC0yLjg3OS0uODQtNC4zMTggMEw3NS45MSA3My42MjdabTUzLjQ5OSA0NC4zODN2LTI3LjIzYzAtMS42OC0uNzItMi44OC0yLjE1OS0zLjcxOUw5Ny4xNDIgNjkuNTVsOS44MzYtNS42MzhjLjgzOS0uNDggMS41NTktLjQ4IDIuMzk5IDBsMjIuOTEyIDEzLjE5NWM2LjU5OCAzLjgzOSAxMS4wMzUgMTEuOTk1IDExLjAzNSAxOS45MTIgMCA5LjExNi01LjM5NyAxNy41MTMtMTMuOTE1IDIwLjk5MnYuMDAxWm0tNjAuNTc3LTIzLjk5LTkuODM2LTUuNzU4Yy0uODQtLjQ4LTEuMi0xLjItMS4yLTIuMTZ2LTI2LjM5YzAtMTIuODM0IDkuODM3LTIyLjU1IDIzLjE1Mi0yMi41NSA1LjAzOSAwIDkuNzE2IDEuNjc5IDEzLjY3NiA0LjY3OEw3MC45OTMgNTUuNTE2Yy0xLjQ0Ljg0LTIuMTYgMi4wMzktMi4xNiAzLjcxOXYzNC43ODctLjAwMlptMjEuMTczIDEyLjIzNEw3NS45MSA5OC4zMzlWODEuNTQ2bDE0LjA5NS03LjkxNyAxNC4wOTQgNy45MTd2MTYuNzkzbC0xNC4wOTQgNy45MTZabTkuMDU2IDM2LjQ2N2MtNS4wMzggMC05LjcxNi0xLjY4LTEzLjY3NS00LjY3OGwyMy42MzEtMTMuNjc2YzEuNDM5LS44MzkgMi4xNTktMi4wMzggMi4xNTktMy43MThWODUuODYzbDkuOTU2IDUuNzU3Yy44NC40OCAxLjIgMS4yIDEuMiAyLjE2djI2LjM4OWMwIDEyLjgzNS05Ljk1NyAyMi41NTItMjMuMjcgMjIuNTUydi4wMDFabS0yOC40My0yNi43NUw0Ny43MiAxMDIuNzc4Yy02LjU5OS0zLjg0LTExLjAzNi0xMS45OTYtMTEuMDM2LTE5LjkxMyAwLTkuMjM2IDUuNTE4LTE3LjUxMyAxNC4wMzQtMjAuOTkydjI3LjM1YzAgMS42OC43MiAyLjg3OSAyLjE2IDMuNzE4bDI5Ljk4OSAxNy4zOTMtOS44MzcgNS42MzhjLS44NC40OC0xLjU2LjQ4LTIuMzk5IDBabS0xLjMxOCAxOS42NzNjLTEzLjU1NSAwLTIzLjUxMi0xMC4xOTYtMjMuNTEyLTIyLjc5MiAwLS45NTkuMTItMS45MTkuMjQtMi44NzlsMjMuNjMgMTMuNjc1YzEuNDQuODQgMi44OC44NCA0LjMyIDBsMzAuMTA4LTE3LjM5MnYxMS4zOTVjMCAuOTYtLjM2MSAxLjY4LTEuMiAyLjE2bC0yMi45MTIgMTMuMTk0Yy0zLjExOSAxLjgtNi44MzcgMi42MzktMTAuNjc1IDIuNjM5Wm0yOS43NDggMTQuMjc0YzE0LjUxNSAwIDI2LjYzLTEwLjMxNiAyOS4zOS0yMy45OTEgMTMuNDM0LTMuNDc5IDIyLjA3MS0xNi4wNzQgMjIuMDcxLTI4LjkxIDAtOC4zOTYtMy41OTgtMTYuNTUzLTEwLjA3Ni0yMi40My42LTIuNTIuOTYtNS4wMzkuOTYtNy41NTcgMC0xNy4xNTMtMTMuOTE1LTI5Ljk5LTI5Ljk4OS0yOS45OS0zLjIzOSAwLTYuMzU4LjQ4LTkuNDc3IDEuNTYtNS4zOTgtNS4yNzgtMTIuODM1LTguNjM3LTIwLjk5Mi04LjYzNy0xNC41MTUgMC0yNi42MyAxMC4zMTYtMjkuMzkgMjMuOTkxLTEzLjQzNCAzLjQ4LTIyLjA3IDE2LjA3NC0yMi4wNyAyOC45MSAwIDguMzk2IDMuNTk4IDE2LjU1MyAxMC4wNzUgMjIuNDMxLS42IDIuNTE5LS45NiA1LjAzOC0uOTYgNy41NTYgMCAxNy4xNTQgMTMuOTE1IDI5Ljk4OSAyOS45OSAyOS45ODkgMy4yMzggMCA2LjM1Ny0uNDc5IDkuNDc2LTEuNTU5IDUuMzk3IDUuMjc4IDEyLjgzNSA4LjYzNyAyMC45OTIgOC42MzdaIgogICAgICAvPgogICAgPC9nPgogIDwvZz4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYSI+CiAgICAgIDxwYXRoIGQ9Ik0wIDBoMTgwdjE4MEgweiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImIiPgogICAgICA8cGF0aCBkPSJNMjkuNDg3IDI5Ljk2NGgxMjEuMDM1djExOS45NTRIMjkuNDg3eiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgo8L3N2Zz4K" alt=""><span dir="ltr" lang="en">ChatGPT</span></button></div>
 <h1 class="ch33-title">خلاصه جامع فصل ۳۳<br>گلبول‌های قرمز، کم‌خونی و پلی‌سیتمی</h1>
 <p class="src-empty">هنوز خلاصه‌ای از Muse برای این فصل اینجا نیست</p>
-<div class="srcpanel" data-panel="manus" hidden><p class="src-empty">هنوز خلاصه‌ای از Manus برای این فصل اینجا نیست</p></div>
+<div class="srcpanel srcview-mn" data-panel="manus" hidden>
+<div class="mn-map">
+  <h2>نقشه‌ی یک‌خطی فصل</h2>
+  <p>گلبول قرمز هموگلوبین را حمل می‌کند و CO₂ را جابه‌جا می‌کند؛ تولیدش با اریتروپویتین و هیپوکسی تنظیم می‌شود؛ بلوغ آن به B₁₂ و فولات و آهن نیاز دارد؛ عمرش حدود ۱۲۰ روز است و آهنش بازیافت می‌شود؛ کم‌خونی یعنی کمبود ظرفیت حمل اکسیژن و پلی‌سیتمی یعنی افزایش RBC و گرانروی — و در هر دو، هم ظرفیت حمل و هم جریان خون تعیین‌کننده‌اند.</p>
+</div>
+
+<nav class="mn-toc" aria-label="فهرست صفحات">
+  <div class="mn-row">
+    <a href="#manus-p33-1">۱ · نقش و ساختار</a><a href="#manus-p33-2">۲ · خون‌سازی</a><a href="#manus-p33-3">۳ · تنظیم تولید</a><a href="#manus-p33-4">۴ · بلوغ و هموگلوبین</a><a href="#manus-p33-5">۵ · متابولیسم آهن</a><a href="#manus-p33-6">۶ · عمر و تخریب</a><a href="#manus-p33-7">۷ · کم‌خونی</a><a href="#manus-p33-8">۸ · بلوغ و همولیز</a><a href="#manus-p33-9">۹ · گردش خون</a><a href="#manus-p33-10">۱۰ · پلی‌سیتمی</a><a href="#manus-p33-11">۱۱ · گرانروی</a><a href="#manus-p33-12">۱۲ · مرور جزوه‌ای</a>
+  </div>
+</nav>
+
+
+<section class="mn-page" id="manus-p33-1">
+<h2>صفحه ۱ — نقش و ساختار — از هموگلوبین تا اکسیژن‌رسانی</h2>
+<p>مهم‌ترین کار گلبول قرمز، حمل هموگلوبین است؛ هموگلوبین در ریه اکسیژن را می‌گیرد و در مویرگ‌های بافتی آن را آزاد می‌کند. در انسان هموگلوبین باید درون گلبول قرمز محصور بماند؛ اگر آزادانه در پلاسما می‌چرخید، بخشی از آن از دیوارهٔ مویرگ نشت می‌کرد و از صافی گلومرولی کلیه هم عبور می‌کرد. محصور بودن، هموگلوبین را در جای مناسب نگه می‌دارد.</p>
+<p>گلبول قرمز دیسکی دوطرف‌فرورفته است؛ قطر متوسط آن حدود 7.8 µm و حجمش حدود 90–95 µm³ است. مرکز نازک و حاشیهٔ ضخیم، همراه با سطح غشایی زیاد نسبت به حجم، تبادل گاز را تسهیل می‌کند. سلول می‌تواند هنگام عبور از مویرگ‌های باریک تغییر شکل دهد، چون غشای آن برای حجم محتویاتش اضافه است، خم می‌شود بی‌آنکه معمولاً پاره شود.</p>
+<p>کار دوم: جابه‌جایی CO₂ — آنزیم کربنیک انهیدراز درون گلبول قرمز، تبدیل CO₂ و آب به اسیدکربنیک و سپس بی‌کربنات را بسیار سریع می‌کند. بیشتر CO₂ خون به شکل بی‌کربنات از بافت به ریه می‌رود و آنجا دوباره به CO₂ تبدیل و بازدم می‌شود.</p>
+<p>کار سوم: بافری کردن خون — هموگلوبین یک بافر پروتئینی مهم است؛ بنابراین گلبول قرمز در حفظ تعادل اسید–باز خون سهم بزرگی دارد، علاوه بر اینکه حامل گازها است.</p>
+<div class="mn-tblwrap"><table>
+<tr><th>شاخص</th><th>مقدار تقریبی کتاب</th><th>معنای فیزیولوژیک</th></tr>
+<tr><td>شمار RBC در مردان</td><td>5.2 میلیون در هر میلی‌متر مکعب</td><td>میانگین گزارش‌شده؛ ارتفاع زیاد می‌تواند آن را افزایش دهد.</td></tr>
+<tr><td>شمار RBC در زنان</td><td>4.7 میلیون در هر میلی‌متر مکعب</td><td>میانگین گزارش‌شده، نه مرز تشخیصی برای هر فرد.</td></tr>
+<tr><td>هماتوکریت طبیعی</td><td>40–45%</td><td>سهم حجمی سلول‌ها از کل خون؛ شاخصی برای غلظت سلولی، نه به‌تنهایی مقدار اکسیژن‌رسانی.</td></tr>
+<tr><td>هموگلوبین خون کامل</td><td>مردان 15، زنان 14 g/100 ml</td><td>با اشباع کامل، هر گرم Hb حدود 1.34 ml اکسیژن می‌بندد.</td></tr>
+</table></div>
+<div class="mn-note"><span class="mn-t">نکتهٔ ظریف</span>هماتوکریت و هموگلوبین غلظت را توصیف می‌کنند؛ تحویل واقعی اکسیژن به بافت به مقدار اکسیژنِ هر واحد خون و سرعت جریان خون نیز وابسته است.</div>
+<p>ساختار ← تبادل گاز ← کارکرد گردش خون — صفحهٔ ۱ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-2">
+<h2>صفحه ۲ — خون‌سازی — محل تولید و تبار سلولی</h2>
+<p>محل خون‌سازی در طول رشد جابه‌جا می‌شود. در هفته‌های نخست جنینی، کیسهٔ زرده نقش دارد؛ در میانهٔ بارداری، کبد محل اصلی تولید است و طحال و گره‌های لنفی نیز سهم دارند. از ماه پایانی بارداری و پس از تولد، مغز استخوان تولیدکنندهٔ اصلی و سپس تنها محل معمول تولید RBC است.</p>
+<p>در کودکی تقریباً مغز استخوان همهٔ استخوان‌ها فعال است. با افزایش سن، مغز استخوان تنهٔ استخوان‌های دراز چرب و کم‌کار می‌شود؛ حدود ۲۰ سالگی به بعد، تولید عمدتاً در استخوان‌های غشایی مانند مهره‌ها، جناغ، دنده‌ها و استخوان‌های حاصره ادامه دارد. شکل ۳۳-۱ این تغییر را با سن نشان می‌دهد.</p>
+<p>سلول بنیادی خون‌ساز چندتوان ← سلول بنیادی متعهد به ردهٔ اریتروئیدی ← CFU-E ← پرواریتروبلاست ← اریتروبلاست‌ها ← رتیکولوسیت ← گلبول قرمز بالغ</p>
+<p>بازنمایی سادهٔ مسیر قرمز در شکل‌های ۳۳-۲ و ۳۳-۳؛ سلول بنیادی چندتوان، منشأ همهٔ رده‌های خونی است.</p>
+<p>سلول بنیادی چندتوان بخشی از توان خودنوزایی را حفظ می‌کند تا ذخیرهٔ بنیادی از بین نرود؛ بخش دیگر به رده‌های متعهد می‌رود. «متعهد» یعنی مسیر سلول تا حد زیادی انتخاب شده است. برای گلبول قرمز، واحد تشکیل‌دهندهٔ کلونی اریتروئیدی یا CFU-E نام دارد. پروتئین‌های محرک رشد تعداد سلول‌ها را زیاد می‌کنند؛ فاکتورهای تمایز، آن‌ها را به سمت هویت و مرحلهٔ بالغ می‌برند. این دو مفهوم یکی نیستند.</p>
+<p>خواندن شکل ۳۳-۱: محور افقی سن (سال) و محور عمودی سلول‌داری مغز استخوان (درصد) است. منحنی استخوان‌های دراز، به‌ویژه ران و ساق، با افزایش سن افت می‌کند؛ در مقابل مهره، جناغ و دنده‌ها سهم بیشتری از خون‌سازی بزرگسالی را حفظ می‌کنند. پیام این شکل این است که تولید از بین نمی‌رود، بلکه غالب محل آن تغییر می‌کند.</p>
+<div class="mn-note"><span class="mn-t">ارتباط مهم</span>مغز استخوان کارخانهٔ سلولی است، اما تقاضای اکسیژن و پیام اریتروپویتین سرعت خط تولید را تعیین می‌کنند؛ در کمبود مواد اولیه یا آسیب مغز استخوان، افزایش تقاضا لزوماً به تولید کافی تبدیل نمی‌شود.</div>
+<p>خون‌سازی در طول عمر تغییر محل می‌دهد — صفحهٔ ۲ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-3">
+<h2>صفحه ۳ — تنظیم تولید — حسگر اکسیژن و اریتروپویتین</h2>
+<p>بدن باید به‌اندازه‌ای گلبول قرمز داشته باشد که اکسیژن کافی برساند، اما نه آن‌قدر که خون بیش از حد غلیظ و حرکتش دشوار شود. محرک اصلی ساخت RBC، مقدار اکسیژن‌رسانی است که واقعاً به بافت‌ها می‌رسد؛ صرف شمارش سلول‌ها به‌تنهایی تعیین‌کننده نیست. کم‌خونی، حجم خون پایین، هموگلوبین کم، جریان خون ضعیف، بیماری ریه یا زندگی در ارتفاع می‌توانند اکسیژن‌رسانی بافت را کم کنند.</p>
+<p>کاهش اکسیژن بافتی ← کاهش اکسیژن‌رسانی کلیه ← افزایش HIF-1 و ساخت اریتروپویتین ← افزایش تولید RBC در مغز استخوان</p>
+<p>حدود ۹۰٪ اریتروپویتین طبیعی در کلیه ساخته می‌شود و بخش عمدهٔ بقیه در کبد. کمبود اکسیژن بافت کلیه، عامل اصلی افزایش HIF-1 است. این عامل رونویسی، بیان ژن اریتروپویتین را در سلول‌های میان‌بافتی کلیه بالا می‌برد. گلبول‌های قرمز بیشتر به‌تنهایی معیار تنظیم نیستند؛ این اکسیژنِ در دسترس بافت است که تعیین می‌کند.</p>
+<p>کم‌خونی / خونریزی ← کاهش انتقال O₂ ← کلیه: ↑ اریتروپویتین ← ↑ پرواریتروبلاست ← ↑ RBC و ظرفیت حمل O₂<br>منطق بازخوردی شکل ۳۳-۴: پاسخ، محرک اولیه یعنی کمبود اکسیژن را کاهش می‌دهد.</p>
+<p>پس از قرار گرفتن در محیط کم‌اکسیژن، افزایش اریتروپویتین می‌تواند در چند دقیقه تا چند ساعت آغاز شود و در چند ساعت تا چند روز به بیشترین مقدار برسد. اثر کامل افزایش گلبول قرمز، چند روز طول می‌کشد؛ مغز استخوان در این فاصله پیش‌سازها را بیشتر می‌کند و در موارد شدید ممکن است رتیکولوسیت‌های نابالغ نیز وارد خون شوند.</p>
+<div class="mn-note"><span class="mn-t">نکتهٔ امتحانی</span>ارتفاع زیاد یا نارسایی قلبی می‌توانند از راه هیپوکسی، اریتروپویتین و خون‌سازی را بالا ببرند. محرک مستقیم، هیپوکسی بافتی است؛ نه کاهش هموگلوبین به‌خودی‌خود.</div>
+<p>هیپوکسی ← کلیه ← اریتروپویتین ← مغز استخوان — صفحهٔ ۳ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-4">
+<h2>صفحه ۴ — بلوغ و هموگلوبین — ساخت سلول و پروتئین حامل O₂</h2>
+<p>پرواریتروبلاست چند بار تقسیم می‌شود. در مراحل اولیه، سلول به‌سبب رنگ‌پذیری با رنگ‌های بازی «اریتروبلاست بازوفیل» نام دارد. از مرحلهٔ پلی‌کروماتوفیل به بعد آشکار می‌شود و با پیشرفت بلوغ، بخش عمدهٔ فضای سلول را پر می‌کند. هسته فشرده می‌شود و در نهایت حذف می‌شود؛ شبکهٔ آندوپلاسمی نیز از میان می‌رود.</p>
+<p>سلولِ بی‌هستهٔ تازه‌وارد به خون که هنوز بقایای اندکی از اندامک‌ها دارد، رتیکولوسیت است. رتیکولوسیت از مغز استخوان با عبور از منافذ دیواره به خون می‌رسد و طی حدود ۱ تا ۲ روز بقایای بازوفیل خود را از دست می‌دهد. در فرد طبیعی، رتیکولوسیت‌ها کمی کمتر از ۱٪ کل RBCها هستند.</p>
+<h3>چرا B₁₂ و فولات مهم‌اند؟</h3>
+<p>این دو برای ساخت DNA لازم‌اند. کمبودشان تقسیم و بلوغ هسته را مختل می‌کند؛ بنابراین پیش‌سازها بزرگ می‌شوند، تقسیم مؤثر کم می‌شود و سلول‌های درشت و شکننده ساخته می‌شوند. حاصل می‌تواند کم‌خونی مگالوبلاستیک باشد.</p>
+<h3>هموگلوبین چگونه ساخته می‌شود؟</h3>
+<p>سوکسینیل‌کوآ + گلیسین ← پیرول ← پروتوپورفیرین IX + آهن ← هِم + گلوبین ← زنجیرهٔ هموگلوبین<br>خلاصهٔ مسیر شیمیایی شکل ۳۳-۵. هر زنجیرهٔ گلوبین یک گروه هِم دارد.</p>
+<p>در هموگلوبین بالغ شایع بزرگسالان (HbA)، چهار زنجیره وجود دارد: دو آلفا و دو بتا. هر زنجیره یک گروه هِم و هر گروه هِم یک اتم آهن دارد؛ پس هر مولکول هموگلوبین چهار جایگاه برگشت‌پذیر برای اتصال اکسیژن دارد. اکسیژن محکم و دائمی به آهن نمی‌چسبد؛ اتصال سست و برگشت‌پذیر است، به همین دلیل در ریه بارگیری و در بافت آزاد می‌شود.</p>
+<p>زنجیرهٔ گلوبین فقط داربست نیست؛ نوع زنجیره بر میل اتصال هموگلوبین به اکسیژن و ویژگی فیزیکی آن اثر دارد. در کم‌خونی داسی‌شکل، تغییر یک اسیدآمینه در زنجیرهٔ بتا می‌تواند هنگام کم‌اکسیژنی باعث تجمع هموگلوبین غیرطبیعی شود.</p>
+<div class="mn-note"><span class="mn-t">پیوند علت‌ومعلولی</span>کمبود آهن، ساخت هِم را محدود می‌کند؛ کمبود B₁₂/فولات، تقسیم هسته‌ای را مختل می‌کند. هر دو کم‌خونی می‌دهند، اما نقطهٔ اختلالشان متفاوت است.</div>
+<p>بلوغ هسته‌ای ≠ ساخت هِم و گلوبین — صفحهٔ ۴ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-5">
+<h2>صفحه ۵ — متابولیسم آهن — جذب، حمل، ذخیره و بازیافت</h2>
+<p>بدن بالغ حدود 4–5 g آهن دارد؛ نزدیک به ۶۵٪ آن در هموگلوبین است. آهن برای ساخت هِم ضروری است، اما در بدن آزادانه رها نمی‌شود؛ در خون به ترانسفرین و درون سلول عمدتاً به فریتین متصل می‌شود تا جابه‌جایی و ذخیرهٔ کنترل‌شده داشته باشد.</p>
+<p>آهن غذا و آهن بازیافتی ← پلاسما: ترانسفرین ← اریتروبلاست / میتوکندری ← هِم و هموگلوبین<br>ذخیره: فریتین (و در افزونی، هموسیدرین) ↔ ترانسفرین<br>بازسازی مفهومی چرخهٔ انتقال آهن در شکل ۳۳-۷.</p>
+<p>ترانسفرین، پروتئین حامل پلاسما، آهن را به سلول‌ها می‌رساند. گیرنده‌های اریتروبلاست، ترانسفرینِ حامل آهن را می‌گیرند و آن را وارد سلول می‌کنند؛ سپس آهن به میتوکندری می‌رود تا در ساخت هِم مصرف شود. اگر ترانسفرین کافی نباشد، آهن به پیش‌سازهای قرمز نمی‌رسد و هموگلوبین‌سازی افت می‌کند؛ گلبول‌های کمرنگ و کم‌هموگلوبین پدید می‌آیند.</p>
+<p><b>فریتین:</b> شکل محلول‌تر و قابل‌دسترس‌تر ذخیرهٔ آهن در سلول؛ هنگام نیاز می‌تواند آهن را آزاد کند.<br><b>هموسیدرین:</b> شکل کم‌محلول‌تر ذخیره که به‌ویژه وقتی ذخیره از ظرفیت فریتین فراتر رود، به صورت تجمع‌های بزرگ‌تر دیده می‌شود.</p>
+<p>جذب آهن از رودهٔ باریک آهسته است و در حد چند میلی‌گرم در روز می‌ماند. وقتی ذخایر آهن پر باشند، جذب بیشتر به‌شدت افت می‌کند؛ وقتی ذخایر تهی شوند، جذب می‌تواند چند برابر شود. به این ترتیب، تنظیم آهن بدن عمدتاً با کنترل ورودی روده‌ای انجام می‌شود، نه با دفع فعال زیاد آهن.</p>
+<p>مردان به‌طور متوسط حدود 0.6 mg/day آهن از دست می‌دهند؛ در زنان، به‌علت قاعدگی، میانگینِ درازمدت در متن کتاب حدود 1.3 mg/day است. آهن گلبول‌های پیر نیز از دست نمی‌رود؛ ماکروفاژها هموگلوبین را می‌شکنند و آهن آن را به ترانسفرین برمی‌گردانند تا دوباره در ساخت RBC مصرف شود.</p>
+<div class="mn-note"><span class="mn-t">نکتهٔ کلیدی</span>خونریزی مزمن یعنی از دست رفتن هم‌زمان گلبول و آهن. اگر جذب نتواند آهن ازدست‌رفته را جبران کند، ساخت هموگلوبین و سپس تولید RBC محدود می‌شود.</div>
+<p>جذب آهسته؛ بازیافت کارآمد — صفحهٔ ۵ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-6">
+<h2>صفحه ۶ — عمر و تخریب RBC — طحال، ماکروفاژ و سرنوشت هموگلوبین</h2>
+<p>گلبول قرمز بالغ هسته و میتوکندری ندارد، اما آنزیم‌های سیتوپلاسمی‌اش هنوز گلوکز را مصرف و مقدار کمی ATP تولید می‌کنند. این انرژی برای انعطاف غشا، انتقال یون، حفظ آهن هموگلوبین در حالت فرو و جلوگیری از اکسایش پروتئین‌های سلول لازم است.</p>
+<p>با گذشت زمان، فعالیت متابولیک کاهش می‌یابد و غشا شکننده‌تر می‌شود. میانگین عمر RBC در گردش حدود ۱۲۰ روز است. گلبول‌های پیر به‌ویژه در طحال به دام می‌افتند؛ آن‌ها باید از فضاهای بسیار باریک پالپ عبور کنند (حدود 3 µm در برابر قطر حدود 8 µm گلبول قرمز). سلول سالم تغییر شکل می‌دهد؛ سلول پیر یا کم‌انعطاف می‌شکند یا حذف می‌شود.</p>
+<p>پیری RBC ← افت فعالیت آنزیمی و انعطاف‌پذیری ← گیر افتادن در طحال / بافت‌های ماکروفاژی ← بلع توسط ماکروفاژ</p>
+<p>دو سرنوشت اصلی هموگلوبین:<br><b>آهن:</b> از هِم جدا می‌شود، به ترانسفرین متصل می‌شود و یا به مغز استخوان برای ساخت هموگلوبین تازه می‌رود یا در کبد و دستگاه ماکروفاژی به‌صورت فریتین ذخیره می‌شود.<br><b>بخش پورفیرینی هِم:</b> در ماکروفاژها طی چند مرحله به بیلی‌روبین تبدیل می‌شود؛ بیلی‌روبین به کبد می‌رود و از راه صفرا دفع می‌شود.</p>
+<p>این چرخه، پیوندی مستقیم میان تخریب و تولید برقرار می‌کند: مغز استخوان آهن تازه را از روده می‌گیرد، اما بخش بزرگی از آهن مورد نیاز روزانه را از بازیافت RBCهای پیر به دست می‌آورد. بنابراین تخریب طبیعی گلبول، یک فرآیند اتلافی صرف نیست؛ بازیافت مادهٔ خام است.</p>
+<p>RBC پیر ← ماکروفاژ طحال، کبد و مغز استخوان ← آهن ← ترانسفرین ← استفادهٔ دوباره<br>هِمِ بدون آهن ← بیلی‌روبین ← کبد و صفرا</p>
+<div class="mn-note"><span class="mn-t">نکتهٔ ظریف</span>طحال فقط اندام ایمنی نیست؛ در پالایش مکانیکی و حذف RBCهای پیر یا بدشکل نقش دارد. پس تغییرپذیری غشا برای بقای گلبول در گردش اهمیت حیاتی دارد.</div>
+<p>عمر RBC ≈ ۱۲۰ روز؛ آهن دوباره مصرف می‌شود — صفحهٔ ۶ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-7">
+<h2>صفحه ۷ — کم‌خونی — کمبود Hb از کجا ناشی می‌شود؟</h2>
+<p>کم‌خونی یعنی هموگلوبین خون کمتر از مقدار لازم است. علت می‌تواند کمبود تعداد RBC، کمبود هموگلوبین در هر سلول یا کوتاه شدن عمر سلول باشد. بنابراین «کم‌خونی» یک علت واحد نیست؛ حاصل نهایی چند مسیر متفاوت است که همگی ظرفیت حمل اکسیژن خون را کم می‌کنند.</p>
+<div class="mn-tblwrap"><table>
+<tr><th>گروه علت</th><th>اختلال اصلی</th><th>نمونه و زنجیرهٔ فیزیولوژیک</th></tr>
+<tr><td>از دست دادن خون</td><td>کاهش تودهٔ RBC</td><td>خونریزی حاد؛ یا خونریزی مزمن همراه با تخلیهٔ آهن.</td></tr>
+<tr><td>کاهش تولید</td><td>مغز استخوان یا مواد اولیه ناکافی</td><td>آسیب مغز استخوان، کمبود آهن، کمبود B₁₂/فولات، کمبود اریتروپویتین در بیماری کلیه.</td></tr>
+<tr><td>افزایش تخریب</td><td>عمر RBC کوتاه‌تر از جایگزینی آن</td><td>نقص ارثی غشا یا هموگلوبین، آسیب ایمنی و تخریب در طحال.</td></tr>
+</table></div>
+<h3>خونریزی حاد در برابر مزمن</h3>
+<p>پس از خونریزی سریع، بدن بخش مایع پلاسما را طی حدود ۱ تا ۳ روز جبران می‌کند. چون سلول‌ها به همان سرعت جایگزین نمی‌شوند، غلظت RBC پایین می‌آید؛ در نبود خونریزی مجدد، بازگشت شمار سلولی به حدود طبیعی حدود ۳ تا ۶ هفته طول می‌کشد. در خونریزی مزمن، آهن نیز پیوسته از دست می‌رود. وقتی جذب روده‌ای نتواند این اتلاف را جبران کند، RBCهای کوچک و کم‌هموگلوبین ساخته می‌شوند: کم‌خونی میکروسیتیک و هیپوکروم.</p>
+<h3>آسیب مغز استخوان: کم‌خونی آپلاستیک</h3>
+<p>پرتودرمانی با دوز بالا، برخی داروهای شیمی‌درمانی یا مواد سمی می‌توانند سلول‌های بنیادی خون‌ساز را تخریب کنند. بیماری خودایمنی هم ممکن است به آن‌ها حمله کند؛ در بخشی از موارد علت روشن نیست. چون کارخانهٔ تولید از کار افتاده، بدن نمی‌تواند پاسخ اریتروپویتینی مناسبی بسازد. تزریق خون ممکن است موقتاً شمار RBC را بالا ببرد؛ درمان قطعی در موارد شدید می‌تواند به پیوند مغز استخوان نیاز داشته باشد.</p>
+<div class="mn-note"><span class="mn-t">روش تشخیص مفهومی</span>بپرسید آیا سلول از دست می‌رود، ساخته نمی‌شود، یا زودتر از موعد تخریب می‌شود؟ سپس بپرسید کدام جزء مختل است: آهن/هِم، DNA، بلوغ، مغز استخوان یا خود گلبول.</div>
+<p>یک پیامد مشترک، چند سازوکار متفاوت — صفحهٔ ۷ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-8">
+<h2>صفحه ۸ — اختلال بلوغ و همولیز — کم‌خونی مگالوبلاستیک و تخریب زودرس</h2>
+<p><b>کم‌خونی مگالوبلاستیک:</b> ویتامین B₁₂ و فولات برای ساخت DNA لازم‌اند. کمبود هرکدام، بلوغ هسته و تقسیم اریتروبلاست را کند می‌کند؛ سلول‌ها بزرگ و نامنظم می‌شوند و غشای شکننده‌تری دارند. هرچند سلول‌های باقیمانده ممکن است اکسیژن حمل کنند، طول عمرشان کوتاه است و زودتر تخریب می‌شوند.</p>
+<p>در کم‌خونی پرنیشیوز، مخاط معده و سلول‌های جداری آسیب می‌بینند و فاکتور داخلی کم می‌شود. فاکتور داخلی به B₁₂ غذایی متصل می‌شود و از آن در برابر هضم محافظت می‌کند و برای جذب آن در ایلئوم لازم است. ذخیرهٔ کبدی B₁₂ زیاد است؛ بنابراین کمبود جذب ممکن است چند سال طول بکشد تا کم‌خونی ایجاد کند. فولات از سبزی‌ها، بعضی میوه‌ها و گوشت تأمین می‌شود و با پخت‌وپز آسان‌تر تخریب می‌شود.</p>
+<h3>کم‌خونی همولیتیک و نمونه‌های کتاب</h3>
+<p>در همولیز، مغز استخوان ممکن است طبیعی یا حتی بیش‌فعال باشد، اما RBCها سریع‌تر از آنچه جایگزین شوند از بین می‌روند. در اسفروسیتوز ارثی، سلول کروی و کم‌انعطاف است؛ هنگام فشرده شدن در پالپ طحال آسان‌تر می‌شکند.</p>
+<h3>کم‌خونی داسی‌شکل</h3>
+<p>هموگلوبین S در کم‌اکسیژنی تجمع و بلورهای کشیده تشکیل می‌دهد. سلول داسی‌شکل می‌شود، غشایش آسیب می‌بیند و شکننده‌اش افزایش می‌یابد. داسی‌شدن می‌تواند عبور از مویرگ‌های کوچک را دشوار کند و به تخریب بیشتر RBC بینجامد.</p>
+<p>کاهش O₂ بافتی ← داسی‌شدن HbS ← آسیب و تخریب RBC ← افت حمل O₂ ← هیپوکسی بیشتر</p>
+<p>این چرخهٔ تقویت‌شونده می‌تواند بحران داسی‌شدن را در چند ساعت تشدید کند. در اریتروبلاستوز جنینی، آنتی‌بادی‌های مادر Rh-منفی به RBCهای Rh-مثبت جنین آسیب می‌زنند؛ تخریب سریع سلول‌ها کم‌خونی شدید می‌دهد و مغز استخوان جنین سلول‌های نابالغ بیشتری وارد خون می‌کند.</p>
+<div class="mn-note"><span class="mn-t">مقایسهٔ مفهومی</span>در کمبود B₁₂/فولات، مشکل اولیه تکثیر و بلوغ هسته است؛ در کم‌خونی داسی‌شکل، مشکل اولیه ساختار هموگلوبین و رفتار آن در کم‌اکسیژنی است؛ در اسفروسیتوز، نقص اصلی شکل و انعطاف غشا است.</div>
+<p>اختلال DNA، هموگلوبین یا غشا ← فنوتیپ متفاوت — صفحهٔ ۸ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-9">
+<h2>صفحه ۹ — گردش خون در کم‌خونی — جبران جریان در برابر افت ظرفیت حمل</h2>
+<p>کم‌خونی فقط مشکل خون نیست؛ بارِ گردش خون و قلب را هم تغییر می‌دهد. چون گلبول قرمز بخش بزرگی از گرانروی خون را تعیین می‌کند، کم شدن هماتوکریت، خون را رقیق‌تر و مقاومت به جریان را کمتر می‌کند. در کم‌خونی شدید، کتاب گرانروی را تا حدود 1.5 برابر آب گزارش می‌کند، در حالی که مقدار معمول حدود 3 برابر آب است.</p>
+<p>کاهش Hb/RBC ← کاهش O₂ تحویلی در هر واحد خون ← گشادشدن عروق بافتی ← کاهش مقاومت و افزایش بازگشت وریدی ← افزایش برونده قلبی</p>
+<p>دو مسیر، برونده قلبی را بالا می‌برند: نخست، افت گرانروی مقاومت عروقی را کم می‌کند و خون راحت‌تر جریان می‌یابد؛ دوم، هیپوکسی بافتی عروق محیطی را گشاد می‌کند. خون بیشتری به قلب بازمی‌گردد و قلب باید با سرعت یا حجم ضربه‌ای بیشتری آن را پمپ کند. در برخی موارد برونده تا سه یا چهار برابر طبیعی می‌رسد.</p>
+<p>افزایش برونده می‌تواند بخشی از افت ظرفیت حمل اکسیژن را جبران کند: هر میلی‌لیتر خون اکسیژن کمتری دارد، اما حجم بیشتری از خون در واحد زمان به بافت می‌رسد. این جبران محدود است. هنگام ورزش، نیاز بافت به اکسیژن ناگهان بالا می‌رود، اما قلبی که از قبل نزدیک ظرفیت بالای خود کار می‌کند ممکن است نتواند برونده را به اندازهٔ کافی بیشتر کند؛ در نتیجه هیپوکسی شدید و حتی نارسایی حاد قلبی ممکن است رخ دهد.</p>
+<p>محتوای O₂ هر دسی‌لیتر خون ↓ + جریان خون در دقیقه ↑ ≈ تحویل O₂ تا حدی جبران می‌شود<br>تحویل اکسیژن به بافت تابع همِ محتوای اکسیژن خون است و همِ جریان خون؛ هیچ‌کدام به‌تنهایی کافی نیست.</p>
+<p>پیوند با مباحث قبلی گایتون: کاهش مقاومت محیطی و افزایش بازگشت وریدی می‌توانند برونده قلبی را بالا ببرند. این جبران در کم‌خونی با افزایش تقاضای متابولیک ورزش به سقف خود می‌رسد.</p>
+<div class="mn-note"><span class="mn-t">نکتهٔ مهم</span>بالا بودن برونده قلبی در کم‌خونی به معنای طبیعی بودن اکسیژن‌رسانی نیست؛ این پاسخ جبرانی است و ممکن است هزینهٔ کاری زیادی به قلب تحمیل کند.</div>
+<p>جریان بیشتر، افت محتوای اکسیژن را فقط تا حدی جبران می‌کند — صفحهٔ ۹ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-10">
+<h2>صفحه ۱۰ — پلی‌سیتمی — افزایش تعداد RBC و هماتوکریت</h2>
+<p>پلی‌سیتمی یعنی افزایش RBCهای در گردش. این افزایش دو منطق متفاوت دارد: گاهی پاسخ جبرانی به هیپوکسی است؛ گاهی مغز استخوان به‌طور بیمارزا و مستقل از نیاز واقعی، سلول بیش از حد تولید می‌کند.</p>
+<div class="mn-tblwrap"><table>
+<tr><th>ویژگی</th><th>پلی‌سیتمی ثانویه / فیزیولوژیک</th><th>پلی‌سیتمی ورا</th></tr>
+<tr><td>آغازگر</td><td>کمبود اکسیژن بافتی؛ مثلاً ارتفاع زیاد یا نارسایی قلبی</td><td>اختلال کلونی/ژنتیکی در سلول‌های پیش‌ساز خون‌ساز</td></tr>
+<tr><td>منطق</td><td>هیپوکسی ← اریتروپویتین ← افزایش تولید RBC</td><td>تولید RBC از مهار طبیعیِ ناشی از وفور سلول‌ها به‌خوبی پیروی نمی‌کند</td></tr>
+<tr><td>شمار RBC در متن</td><td>حدود ۶ تا ۷ میلیون در میلی‌متر مکعب</td><td>حدود ۷ تا ۸ میلیون در میلی‌متر مکعب</td></tr>
+<tr><td>هماتوکریت</td><td>افزایش می‌یابد</td><td>حدود ۶۰ تا ۷۰٪، در برابر مقدار معمول ۴۰ تا ۴۵٪</td></tr>
+</table></div>
+<p>در زندگی در ارتفاع حدود 14,000–17,000 ft، فشار اکسیژن هوا پایین‌تر است. بافت‌ها اکسیژن کمتری دریافت می‌کنند؛ افزایش اریتروپویتین خون‌سازی را تحریک می‌کند. بالا رفتن RBC ظرفیت حمل اکسیژن را افزایش می‌دهد و به فرد اجازه می‌دهد در هوای رقیق کار پیوستهٔ بیشتری انجام دهد. این پاسخ ثانویه است، چون محرک آن بیرون از مغز استخوان، یعنی هیپوکسی، قرار دارد.</p>
+<p>در پلی‌سیتمی ورا، پیش‌سازهای خونی رفتاری خودمختارتر دارند. کتاب توضیح می‌دهد که گلبول سفید و پلاکت نیز غالباً افزایش می‌یابند. تودهٔ خون می‌تواند بسیار زیاد شود و گاهی نزدیک دو برابر مقدار طبیعی برسد. این حالت به‌جای آنکه صرفاً «اکسیژن‌رسانی بهتر» باشد، مسئلهٔ غلظت و جریان خون ایجاد می‌کند.</p>
+<p>هیپوکسی ← اریتروپویتین ↑ ← RBC ↑ ← پلی‌سیتمی ثانویه<br>اختلال پیش‌ساز مغز استخوان ← تولید مهارنشده‌تر ← RBC و گاه WBC/پلاکت ↑</p>
+<div class="mn-note"><span class="mn-t">اصل تمایز</span>در نوع ثانویه، بدن به کمبود اکسیژن پاسخ می‌دهد؛ در پلی‌سیتمی ورا، خودِ سامانهٔ تولید سلول از تنظیم طبیعی خارج شده است.</div>
+<p>پلی‌سیتمی = افزایش RBC؛ علت تعیین‌کنندهٔ نوع آن است — صفحهٔ ۱۰ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-11">
+<h2>صفحه ۱۱ — پلی‌سیتمی و جمع‌بندی — اثر گرانروی و شبکهٔ مفهومی فصل</h2>
+<p>در پلی‌سیتمی، افزایش هماتوکریت گرانروی را بالا می‌برد. در پلی‌سیتمی ورا، گرانروی گزارش‌شده می‌تواند از حدود 3 برابر آب تا حدود 10 برابر آب برسد. خون در عروق محیطی آهسته‌تر حرکت می‌کند و برخی مویرگ‌ها ممکن است با جریان بسیار غلیظ دچار انسداد شوند. بنابراین افزایش شمار RBC، هرچند ظرفیت حمل اکسیژن را بالا می‌برد، لزوماً جریان اکسیژن‌رسان را بهتر نمی‌کند.</p>
+<p>هماتوکریت و گرانروی ↑ ← مقاومت جریان ↑ و بازگشت وریدی ↓ ← تمایل به کاهش برونده قلبی</p>
+<p>در پلی‌سیتمی ورا، حجم خون بیشتر می‌تواند بازگشت وریدی را بالا ببرد؛ در مقابل، گرانروی بالا آن را پایین می‌آورد. اثر این دو تا حدی همدیگر را خنثی می‌کند و برونده قلبی اغلب خیلی از طبیعی دور نمی‌شود. فشار شریانی در بسیاری موارد طبیعی می‌ماند، اما در حدود یک‌سوم بیماران بالا می‌رود، چون افزایش مقاومت می‌تواند از ظرفیت جبرانی تنظیم فشار فراتر رود. پوست ممکن است سرخ‌فام و متمایل به آبی دیده شود؛ خون‌رسانی سطحی زیاد است و جریان کندتر، هموگلوبین بیشتری را بی‌اکسیژن می‌کند.</p>
+<div class="mn-tblwrap"><table>
+<tr><th></th><th>کم‌خونی</th><th>پلی‌سیتمی</th></tr>
+<tr><td>تغییر اصلی</td><td>Hb/RBC مؤثر کمتر</td><td>RBC و هماتوکریت بیشتر</td></tr>
+<tr><td>اثر بر O₂</td><td>محتوای O₂ هر واحد خون کم می‌شود</td><td>ظرفیت بالقوهٔ حمل بالا می‌رود، ولی جریان می‌تواند کند شود</td></tr>
+<tr><td>گرانروی</td><td>کاهش می‌یابد</td><td>افزایش می‌یابد</td></tr>
+<tr><td>گرایش همودینامیک</td><td>مقاومت و گرانروی کمتر؛ گشادشدن عروق و برونده بیشتر</td><td>مقاومت بیشتر؛ حجم خون بالا می‌تواند اثر متقابل داشته باشد</td></tr>
+</table></div>
+<div class="mn-gold"><span class="mn-t">پیام مرکزی فصل</span>برای فهم وضعیت اکسیژن بافتی، هم ظرفیت حمل خون و هم جریان آن را در نظر بگیر. تعداد RBC به‌تنهایی پاسخ کامل نیست.</div>
+<p>توازن میان ظرفیت حمل و سهولت جریان خون — صفحهٔ ۱۱ از ۱۲</p>
+</section>
+
+
+<section class="mn-page" id="manus-p33-12">
+<h2>صفحه ۱۲ — مرور جزوه‌ای — اعداد مهم و زنجیره‌های علّی فصل</h2>
+<p><b>تولید:</b> هیپوکسی بافتی ← HIF-1 کلیه ← اریتروپویتین ← پیش‌سازهای اریتروئیدی ← رتیکولوسیت ← RBC.<br><b>بلوغ:</b> B₁₂/فولات برای DNA؛ آهن برای هِم؛ گلوبین زنجیرهٔ پروتئینی را می‌سازد. کمبود هرکدام از نقطه‌ای متفاوت تولید مؤثر را مختل می‌کند.<br><b>بازیافت:</b> RBC پیر ← ماکروفاژ ← آهن به ترانسفرین و ذخیره/مغز استخوان؛ بخش پورفیرینی ← بیلی‌روبین ← کبد و صفرا.<br><b>گردش خون:</b> کم‌خونی ← محتوای O₂ و گرانروی ↓، گشادشدن عروق و برونده ↑؛ پلی‌سیتمی ← گرانروی و مقاومت ↑، با اثر متقابل حجم خون.</p>
+<div class="mn-tblwrap"><table>
+<tr><th>عدد</th><th>مفهوم</th><th>چرا مهم است؟</th></tr>
+<tr><td>7.8 µm ; حجم 90–95 µm³</td><td>ابعاد تقریبی RBC</td><td>شکل دوفرورفته و انعطاف‌پذیری به عبور از مویرگ کمک می‌کند.</td></tr>
+<tr><td>40–45%</td><td>هماتوکریت معمول</td><td>مرجع برای سهم حجمی سلول‌های خون.</td></tr>
+<tr><td>34 g/100 ml سلول</td><td>حد بالای تقریبی غلظت Hb در RBC</td><td>حد سازوکار ساخت هموگلوبین سلول.</td></tr>
+<tr><td>1.34 ml O₂/g Hb</td><td>ظرفیت اتصال Hb در اشباع کامل</td><td>توضیح می‌دهد چرا حدود ۱۵ گرم Hb در ۱۰۰ میلی‌لیتر خون نزدیک ۲۰ میلی‌لیتر O₂ حمل می‌کند.</td></tr>
+<tr><td>120 days</td><td>عمر متوسط RBC</td><td>تعادل تولید مغز استخوان با حذف ماکروفاژی.</td></tr>
+<tr><td>90%</td><td>سهم کلیه از اریتروپویتین طبیعی</td><td>علت پیوند نزدیک عملکرد کلیه و تولید RBC.</td></tr>
+<tr><td>1–2 days ; رتیکولوسیت &lt; 1%</td><td>بلوغ رتیکولوسیت در خون؛ سهم طبیعی آن</td><td>نمایانگر عبور کوتاه از مرحلهٔ نابالغ به RBC بالغ.</td></tr>
+</table></div>
+<h3>روش حل هر مسئلهٔ این فصل</h3>
+<ol>
+<li>اکسیژن‌رسانی کم است یا زیاد؟</li>
+<li>ظرفیت حمل تغییر کرده یا جریان؟</li>
+<li>تولید، مادهٔ اولیه، بلوغ یا طول عمر گلبول مختل است؟</li>
+<li>پاسخ جبرانی قلب و عروق چه هزینه‌ای دارد؟</li>
+</ol>
+<p><b>یادآوری شکل‌ها:</b> شکل ۳۳-۱ تغییر محل خون‌سازی با سن؛ شکل ۳۳-۲ تبار سلول‌های خونی؛ شکل ۳۳-۳ مراحل بلوغ و تفاوت‌های ریخت‌شناختی کم‌خونی‌ها؛ شکل ۳۳-۴ بازخورد اریتروپویتین؛ شکل‌های ۳۳-۵ و ۳۳-۶ ساخت و ساختمان هموگلوبین؛ شکل ۳۳-۷ انتقال، ذخیره و بازیافت آهن را نشان می‌دهند.</p>
+<p>خلاصه برای مرور سریع فصل ۳۳ گایتون — پایان · ۱۲ صفحه</p>
+</section>
+</div>
 <div class="srcpanel srcview-cd" data-panel="claude" hidden>
   <div class="cd-doc">
 <!-- ۱ -->
