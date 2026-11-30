@@ -76,13 +76,13 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .uv-badge.whyf { background: #d97706; color: #fff; }
 .uv-btn.flagon { background: #d97706; border-color: #d97706; color: #fff; }
 .uv-btn.flagon:hover { background: #b45309; }
-.srcsel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 12px; }
+.srcsel { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; align-items: center; margin: 2px 0 12px; }
 .srcsel { position: sticky; top: var(--topbar-h, 130px); z-index: 30; background: #fff; padding-top: 8px; padding-bottom: 8px; margin-top: -6px; box-shadow: 0 8px 10px -8px rgba(11, 59, 94, .25); }
 .srcsel .srcsel-label { font-size: 10.5pt; color: #555; font-weight: 700; }
 .srcsel-btn { font-family: inherit; font-size: 10.5pt; padding: 3px 13px; border-radius: 20px; border: 1.5px solid #0b3d62; background: #fff; color: #0b3d62; cursor: pointer; }
 .srcsel-btn:hover { background: #eef5fb; }
 .srcsel-btn.active { background: #0b3d62; color: #fff; }
-.srcsel-btn { display: inline-flex; align-items: center; gap: 7px; }
+.srcsel-btn { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .srcsel-btn .src-logo { height: 17px; width: 17px; object-fit: contain; border-radius: 4px; flex: 0 0 auto; }
 .srcsel-btn .src-logo-round { border-radius: 50%; object-fit: cover; }
 .srcsel-btn .logo-manus-dark { display: none; }
@@ -110,8 +110,8 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 <body id="top">
 <header class="topbar">
 <h1>فلش‌کارت‌های جامع گایتون</h1>
-<div class="sub">۲۶ فصل · هر فصل ۵۰ کارت · ۱۳۰۰ کارت</div>
-<nav><a href="#challenging-view">کارت‌های چالشی<span id="cvNavCount"></span></a> <a href="#ch02">فصل ۲</a> <a href="#ch04">فصل ۴</a> <a href="#ch05">فصل ۵</a> <a href="#ch06">فصل ۶</a> <a href="#ch07">فصل ۷</a> <a href="#ch08">فصل ۸</a> <a href="#ch09">فصل ۹</a> <a href="#ch10">فصل ۱۰</a> <a href="#ch11">فصل ۱۱</a> <a href="#ch12">فصل ۱۲</a> <a href="#ch14">فصل ۱۴</a> <a href="#ch15">فصل ۱۵</a> <a href="#ch16">فصل ۱۶</a> <a href="#ch17">فصل ۱۷</a> <a href="#ch18">فصل ۱۸</a> <a href="#ch19">فصل ۱۹</a> <a href="#ch20">فصل ۲۰</a> <a href="#ch21">فصل ۲۱</a> <a href="#ch24">فصل ۲۴</a> <a href="#ch25">فصل ۲۵</a> <a href="#ch26">فصل ۲۶</a> <a href="#ch27">فصل ۲۷</a> <a href="#ch28">فصل ۲۸</a> <a href="#ch29">فصل ۲۹</a> <a href="#ch30">فصل ۳۰</a> <a href="#ch31">فصل ۳۱</a></nav>
+<div class="sub">۲۷ فصل · هر فصل ۵۰ کارت · ۱۳۵۰ کارت</div>
+<nav><a href="#challenging-view">کارت‌های چالشی<span id="cvNavCount"></span></a> <a href="#ch02">فصل ۲</a> <a href="#ch04">فصل ۴</a> <a href="#ch05">فصل ۵</a> <a href="#ch06">فصل ۶</a> <a href="#ch07">فصل ۷</a> <a href="#ch08">فصل ۸</a> <a href="#ch09">فصل ۹</a> <a href="#ch10">فصل ۱۰</a> <a href="#ch11">فصل ۱۱</a> <a href="#ch12">فصل ۱۲</a> <a href="#ch14">فصل ۱۴</a> <a href="#ch15">فصل ۱۵</a> <a href="#ch16">فصل ۱۶</a> <a href="#ch17">فصل ۱۷</a> <a href="#ch18">فصل ۱۸</a> <a href="#ch19">فصل ۱۹</a> <a href="#ch20">فصل ۲۰</a> <a href="#ch21">فصل ۲۱</a> <a href="#ch24">فصل ۲۴</a> <a href="#ch25">فصل ۲۵</a> <a href="#ch26">فصل ۲۶</a> <a href="#ch27">فصل ۲۷</a> <a href="#ch28">فصل ۲۸</a> <a href="#ch29">فصل ۲۹</a> <a href="#ch30">فصل ۳۰</a> <a href="#ch31">فصل ۳۱</a> <a href="#ch33">فصل ۳۳</a></nav>
 <div class="chapter-bar" aria-live="polite"><span class="cb-prefix">در حال مشاهده:</span> <span id="chapterBarText">فلش‌کارت‌های جامع گایتون</span></div>
 </header>
 <main>
@@ -16158,6 +16158,1172 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
 &lt;/html&gt;" allow="clipboard-write" scrolling="no" style="width:100%;border:0;display:block;min-height:900px" onload="try{this.style.height=(this.contentDocument.documentElement.scrollHeight+24)+'px';}catch(e){}"></iframe>
 <p class="totop"><a href="#top">↑ بازگشت به بالا</a></p>
 </section>
+<section class="chapter" id="ch33">
+<h2>فصل ۳۳ — گلبول‌های قرمز، کم‌خونی و پلی‌سیتمی</h2>
+<p class="count">۵۰ کارت · روی کارت بزنید تا جواب دیده شود</p>
+<div class="srcsel srcsel-gen" role="group" aria-label="انتخاب منبع فلش‌کارت فصل ۳۳"><span class="srcsel-label">منبع کارت‌ها:</span><button type="button" class="srcsel-btn active" data-src="self"><img class="src-logo src-logo-round" src="data:image/jpeg;base64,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" alt=""><span dir="ltr" lang="en">Muse</span></button><button type="button" class="srcsel-btn" data-src="manus"><img class="src-logo logo-manus-light" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABvBAMAAACEDSqhAAAAD1BMVEX///80Mi3Pzs5bWVWRkI4wyDyYAAAACXBIWXMAABYlAAAWJQFJUiTwAAADVElEQVRYw5VX68GrIAxFdIBSHMCqA2j7DSBt95/pqkBegOXmTykek5MnqBSV+a1qZTJmq8WuxvRxPQ6XUG12CWuHb5WxXl1nftA5AAHx2Fe3S8UHdgkUjLn/8s1rO9lcY0FbhxZKcrDs48JkgwahbHaEjVibg07GBnAbA7yW6O4PLEb1MK1LdM8H/QDLDX/zGTBPCPAWuAxFrFezettNyTXtsTYGeCGxy2Yr+OK8gUcxaxMqbj3Pi8qZQLFeT33NRYY9+EDpMbgQ05OKM9ybyZabtDNFz1Mpe54P8laJ3d1LKehxzIOTbf0xV+FgUJ/OKrDzCaqhFnKZ1uZJzfyR3cAgbX14gOgWoLyQiQ4bmTjEMhIT2TdvSA3IllULjedf/xtn0dCt4fIcSN3BhEupBQ812ObzUptE+gmSkMP+jeOH8/Y0ObYFh3xGeKg434aEcCaqezCKcWBzQ6OjT8BuDEvYfxiFjhhVyTzSZLKQgYxYVh44LJIh2IiUB/CQM5oZDRNsiFGg0WuQOcZJjo2Vgfdm2s3PQ9Zxf5aFE2M+Q/Z602fU8Vg8+7iDqo/NlDieFKXhhxgl3GWw9BDLRF+2B9pk0c+x8NloJQlaXih3IMEzJcqcKHa8ekKqjGymBUgMAtxiqIIV7IxNYB+0XXxkziXvIiwLy/55dc4kZ6jowpPRLWLFCSU6Cy9dsSzJLG9FMp0hV6r78R9LvBExb6JzZwkPHbUqscDpjI911BuJ1QxLWlulVxzIAWJBVZLLFGsZP0piDdguxWojwBGLxS2y2qccsLgR+wBX5+/A6ouPQyB884v9SGQ5H3MEl2jgtbK4lLCu0vFFwZWRJqrjf/HIQb1QAK3ExqLGRAFdv3XjWEsT1bNHrOvOij0KOo6sjecpPe8PgJ8V2Adavht2zpuJ/rxe5PLZCfoYrCfdIxYZNl46kvtsiAzdwsuMfQ/pPv8wIDPbEiatDCFXzJisIuMZcETHnN84ll02DvT3+4WdRWDVyMFUNonNnwZJeEH1KwvNfkvt6Jzu4hdFBn3xRZEwWdSFiPht6lJmqntQP8QB1P6C+r765VqQ7j+wuta1Q9Zq13Cw1HwHRsLPCqyqpxBJ1H2Kdr+LAcVVJc3L0a9bJVbpb3TsH18epRUeyiFUAAAAAElFTkSuQmCC" alt=""><img class="src-logo logo-manus-dark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABvBAMAAACEDSqhAAAAD1BMVEU0Mi3///9cWleQj43FxcPez4xvAAAACXBIWXMAABYlAAAWJQFJUiTwAAADS0lEQVRYw42X24GrIBCGES0gqAWgbgGanAJkN/3XdBQY5gIq80TIJ/PPBUSlqC1vVWs/xqy1rDNmgPHb3qLaHBbHGz5VtPZkbRquj2wgpmP0etSwg3LT34owsJp/6p7dgOjMkwavcoBBObYZUtkcxAgOTAnFanWAOGPK+eVZPYf6Sq4HRpvCX+PUfsVGj5Hp0BU3/0eUHNnmKjQd2BFi2kPKxmJWXYD7mKud1KSUM1i4CTpvOifCu9fTx0f2MhvK5Cn9hhCsuoMH6ul6k7aCvbXpsV95ktdK9lg4l6CXuQxn0/oMeKxypmM5bQUbcl7Kjp6FhljLPOTg74+40wkVqWxhGukO2TFfNcxDaTdkWXQTmTe/UgITzOYPHfj4MP+IDd1w1gw2bpUzW46zm2CP/d8m33w3aZPZOKUicDas8TfP/8QT3rVjbJfyrTltVaa3ISlcaIhJ4M6ym0pDytIndmUs9hLCaxJoL9jQ4clVOpALGjDffQqG/NlkPfoPZ4TTwtHwkyakQFOCX8jSXncMPjbTEfdii+tC+/o3xuIf/L7Zf4RNO+hXpSKP9iLwrCkRbo0Q3JpLOASucsXcevTJsl9SEYhGiqDtVWpKnvwibJNLxQ3Or7/PBzK3l9sF2i/Mxr4cUpJ2wU50csNcnYOXYB1rVZecuJwV1wu8HG0me0O1PAa8dAFLznKxszwyQhz9+RsXFzsLrxu+hf0JZ+l/tD5pt/v8jBvNnGSTfuyV/kpDOnGwCUfmk9byhs22PpSxy1nNfyKLgkVVh1wD9iuyUwp1OV+J5DSFMxzZFjqg9a9EdpouUiA0lHfwNZRVRgh0MRh3Ffgtm/7seN1QA7Iv1kiS7VmhUhkn/iju7i6TEMuxI9uAn00uG2URFjd9OCt+ec+V7hFvX6nvl1w+40FqcQYSQK9INA2MbaAE8j4bA6BTeJMY2dr08p8MM8uUdDKFfgFHYFTixNZkAXMa0v3iLLtseN0fvKvs6h6mtkpWXnqIZWlX8J7NTRVt+RbQ8rfUYXNO33xRZEpeSlXTu7o1ptuqB9uQfULJ3fj5w6qtSUM0XRvaaa46NGz/mu/Atlquiqdp5XfgVC0BRFRk4bTtrh8LC1epPU1/bBz9B24uoOJPWIuFAAAAAElFTkSuQmCC" alt=""><span dir="ltr" lang="en">Manus</span></button><button type="button" class="srcsel-btn" data-src="claude"><img class="src-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjI0OCIgdmlld0JveD0iMCAwIDI0OCAyNDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01Mi40Mjg1IDE2Mi44NzNMOTguNzg0NCAxMzYuODc5TDk5LjU0ODUgMTM0LjYwMkw5OC43ODQ0IDEzMy4zMzRIOTYuNDkyMUw4OC43MjM3IDEzMi44NjJMNjIuMjM0NiAxMzIuMTUzTDM5LjMxMTMgMTMxLjIwN0wxNy4wMjQ5IDEzMC4wMjZMMTEuNDIxNCAxMjguODQ0TDYuMiAxMjEuODczTDYuNzA5NCAxMTguNDQ3TDExLjQyMTQgMTE1LjI1N0wxOC4xNzEgMTE1Ljg0N0wzMy4wNzExIDExNi45MTFMNTUuNDg1IDExOC40NDdMNzEuNjU4NiAxMTkuMzkyTDk1LjcyOCAxMjEuODczSDk5LjU0ODVMMTAwLjA1OCAxMjAuMzM3TDk4Ljc4NDQgMTE5LjM5Mkw5Ny43NjU2IDExOC40NDdMNzQuNTg3NyAxMDIuNzMyTDQ5LjQ5OTUgODYuMTkwNUwzNi4zODIzIDc2LjYyTDI5LjM3NzkgNzEuNzc1N0wyNS44MTIxIDY3LjI4NThMMjQuMjgzOSA1Ny4zNjA4TDMwLjY1MTUgNTAuMjcxNkwzOS4zMTEzIDUwLjg2MjNMNDEuNDc2MyA1MS40NTMxTDUwLjI2MzYgNTguMTg3OUw2OC45ODQyIDcyLjcyMDlMOTMuNDM1NyA5MC42ODA0TDk3LjAwMTUgOTMuNjM0M0w5OC40Mzc0IDkyLjY2NTJMOTguNjU3MSA5MS45ODAxTDk3LjAwMTUgODkuMjYyNUw4My43NTcgNjUuMjc3Mkw2OS42MjEgNDAuODE5Mkw2My4yNTM0IDMwLjY1NzlMNjEuNTk3OCAyNC42MzJDNjAuOTU2NSAyMi4xMDMyIDYwLjU3OSAyMC4wMTExIDYwLjU3OSAxNy40MjQ2TDY3LjgzODEgNy40OTk2NUw3MS45MTMzIDYuMTk5OTVMODEuNzE5MyA3LjQ5OTY1TDg1Ljc5NDYgMTEuMDQ0M0w5MS45MDc0IDI0Ljk4NjVMMTAxLjcxNCA0Ni44NDUxTDExNi45OTYgNzYuNjJMMTIxLjQ1MyA4NS40ODE2TDEyMy44NzMgOTMuNjM0M0wxMjQuNzY0IDk2LjExNTVIMTI2LjI5MlY5NC42OTc2TDEyNy41NjYgNzcuOTE5N0wxMjkuODU4IDU3LjM2MDhMMTMyLjE1IDMwLjg5NDJMMTMyLjkxNSAyMy40NTA1TDEzNi42MDggMTQuNDcwOEwxNDMuOTk0IDkuNjI2NDNMMTQ5LjcyNSAxMi4zNDRMMTU0LjQzNyAxOS4wNzg4TDE1My44IDIzLjQ1MDVMMTUwLjk5OCA0MS42NDYzTDE0NS41MjIgNzAuMTIxNUwxNDEuOTU3IDg5LjI2MjVIMTQzLjk5NEwxNDYuNDE0IDg2Ljc4MTNMMTU2LjA5MyA3NC4wMjA2TDE3Mi4yNjYgNTMuNjk4TDE3OS4zOTggNDUuNjYzNUwxODcuODAzIDM2LjgwMkwxOTMuMTUyIDMyLjU0ODRIMjAzLjM0TDIxMC43MjYgNDMuNjU0OUwyMDcuNDE1IDU1LjExNTlMMTk2Ljk3MiA2OC4zNDkyTDE4OC4zMTIgNzkuNTczOUwxNzUuODk2IDk2LjIwOTVMMTY4LjE5MSAxMDkuNTg1TDE2OC44ODIgMTEwLjY4OUwxNzAuNzM4IDExMC41M0wxOTguNzU1IDEwNC41MDRMMjEzLjkxIDEwMS43ODdMMjMxLjk5NCA5OC43MTQ5TDI0MC4xNDQgMTAyLjQ5NkwyNDEuMDM2IDEwNi4zOTVMMjM3Ljg1MiAxMTQuMzExTDIxOC40OTUgMTE5LjAzN0wxOTUuODI2IDEyMy42NDVMMTYyLjA3IDEzMS41OTJMMTYxLjY5NiAxMzEuODkzTDE2Mi4xMzcgMTMyLjU0N0wxNzcuMzYgMTMzLjkyNUwxODMuODU1IDEzNC4yNzlIMTk5Ljc3NEwyMjkuNDQ3IDEzNi41MjRMMjM3LjIxNSAxNDEuNjA1TDI0MS44IDE0Ny44NjdMMjQxLjAzNiAxNTIuNzExTDIyOS4wNjUgMTU4LjczN0wyMTMuMDE5IDE1NC45NTZMMTc1LjQ1IDE0NS45NzdMMTYyLjU4NyAxNDIuNzg3SDE2MC44MDVWMTQzLjg1TDE3MS41MDIgMTU0LjM2NkwxOTEuMjQyIDE3Mi4wODlMMjE1LjgyIDE5NS4wMTFMMjE3LjA5NCAyMDAuNjgyTDIxMy45MSAyMDUuMTcyTDIxMC41OTkgMjA0LjY5OUwxODguOTQ5IDE4OC4zOTRMMTgwLjU0NCAxODEuMDY5TDE2MS42OTYgMTY1LjExOEgxNjAuNDIyVjE2Ni43NzJMMTY0Ljc1MiAxNzMuMTUyTDE4Ny44MDMgMjA3Ljc3MUwxODguOTQ5IDIxOC40MDVMMTg3LjI5NCAyMjEuODMyTDE4MS4zMDggMjIzLjk1OUwxNzQuODEzIDIyMi43NzdMMTYxLjE4NyAyMDMuNzU0TDE0Ny4zMDUgMTgyLjQ4NkwxMzYuMDk4IDE2My4zNDVMMTM0Ljc0NSAxNjQuMkwxMjguMDc1IDIzNS40MkwxMjUuMDE5IDIzOS4wODJMMTE3Ljg4NyAyNDEuOEwxMTEuOTAyIDIzNy4zMUwxMDguNzE4IDIyOS45ODRMMTExLjkwMiAyMTUuNDUyTDExNS43MjIgMTk2LjU0N0wxMTguNzc5IDE4MS41NDFMMTIxLjU4IDE2Mi44NzNMMTIzLjI5MSAxNTYuNjM2TDEyMy4xNCAxNTYuMjE5TDEyMS43NzMgMTU2LjQ0OUwxMDcuNjk5IDE3NS43NTJMODYuMzA0IDIwNC42OTlMNjkuMzY2MyAyMjIuNzc3TDY1LjI5MSAyMjQuNDMxTDU4LjI4NjcgMjIwLjc2OEw1OC45MjM1IDIxNC4yN0w2Mi44NzEzIDIwOC40OEw4Ni4zMDQgMTc4LjcwNUwxMDAuNDQgMTYwLjE1NUwxMDkuNTUxIDE0OS41MDdMMTA5LjQ2MiAxNDcuOTY3TDEwOC45NTkgMTQ3LjkyNEw0Ni42OTc3IDE4OC41MTJMMzUuNjE4MiAxODkuOTNMMzAuNzc4OCAxODUuNDRMMzEuNDE1NiAxNzguMTE1TDMzLjcwNzkgMTc1Ljc1Mkw1Mi40Mjg1IDE2Mi44NzNaIiBmaWxsPSIjRDk3NzU3Ii8+Cjwvc3ZnPgo=" alt=""><span dir="ltr" lang="en">Claude</span></button><button type="button" class="srcsel-btn" data-src="chatgpt"><img class="src-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIj4KICA8c3R5bGU+CiAgICA6cm9vdCB7CiAgICAgIC0tcHJpbWFyeS1maWxsOiAjZmZmOwogICAgICAtLXNlY29uZGFyeS1maWxsOiAjMDAwOwogICAgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICA6cm9vdCB7CiAgICAgICAgLS1wcmltYXJ5LWZpbGw6ICMwMDA7CiAgICAgICAgLS1zZWNvbmRhcnktZmlsbDogI2ZmZjsKICAgICAgfQogICAgfQogIDwvc3R5bGU+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj4KICAgIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSJ2YXIoLS1wcmltYXJ5LWZpbGwpIiByeD0iOTAiIC8+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjYikiPgogICAgICA8cGF0aAogICAgICAgIGZpbGw9InZhcigtLXNlY29uZGFyeS1maWxsKSIKICAgICAgICBkPSJNNzUuOTEgNzMuNjI4VjYyLjIzMmMwLS45Ni4zNi0xLjY4IDEuMTk5LTIuMTZsMjIuOTEyLTEzLjE5NGMzLjExOS0xLjggNi44MzgtMi42MzkgMTAuNjc2LTIuNjM5IDE0LjM5NCAwIDIzLjUxMSAxMS4xNTcgMjMuNTExIDIzLjAzMiAwIC44MzkgMCAxLjc5OS0uMTIgMi43NThsLTIzLjc1Mi0xMy45MTRjLTEuNDM5LS44NC0yLjg3OS0uODQtNC4zMTggMEw3NS45MSA3My42MjdabTUzLjQ5OSA0NC4zODN2LTI3LjIzYzAtMS42OC0uNzItMi44OC0yLjE1OS0zLjcxOUw5Ny4xNDIgNjkuNTVsOS44MzYtNS42MzhjLjgzOS0uNDggMS41NTktLjQ4IDIuMzk5IDBsMjIuOTEyIDEzLjE5NWM2LjU5OCAzLjgzOSAxMS4wMzUgMTEuOTk1IDExLjAzNSAxOS45MTIgMCA5LjExNi01LjM5NyAxNy41MTMtMTMuOTE1IDIwLjk5MnYuMDAxWm0tNjAuNTc3LTIzLjk5LTkuODM2LTUuNzU4Yy0uODQtLjQ4LTEuMi0xLjItMS4yLTIuMTZ2LTI2LjM5YzAtMTIuODM0IDkuODM3LTIyLjU1IDIzLjE1Mi0yMi41NSA1LjAzOSAwIDkuNzE2IDEuNjc5IDEzLjY3NiA0LjY3OEw3MC45OTMgNTUuNTE2Yy0xLjQ0Ljg0LTIuMTYgMi4wMzktMi4xNiAzLjcxOXYzNC43ODctLjAwMlptMjEuMTczIDEyLjIzNEw3NS45MSA5OC4zMzlWODEuNTQ2bDE0LjA5NS03LjkxNyAxNC4wOTQgNy45MTd2MTYuNzkzbC0xNC4wOTQgNy45MTZabTkuMDU2IDM2LjQ2N2MtNS4wMzggMC05LjcxNi0xLjY4LTEzLjY3NS00LjY3OGwyMy42MzEtMTMuNjc2YzEuNDM5LS44MzkgMi4xNTktMi4wMzggMi4xNTktMy43MThWODUuODYzbDkuOTU2IDUuNzU3Yy44NC40OCAxLjIgMS4yIDEuMiAyLjE2djI2LjM4OWMwIDEyLjgzNS05Ljk1NyAyMi41NTItMjMuMjcgMjIuNTUydi4wMDFabS0yOC40My0yNi43NUw0Ny43MiAxMDIuNzc4Yy02LjU5OS0zLjg0LTExLjAzNi0xMS45OTYtMTEuMDM2LTE5LjkxMyAwLTkuMjM2IDUuNTE4LTE3LjUxMyAxNC4wMzQtMjAuOTkydjI3LjM1YzAgMS42OC43MiAyLjg3OSAyLjE2IDMuNzE4bDI5Ljk4OSAxNy4zOTMtOS44MzcgNS42MzhjLS44NC40OC0xLjU2LjQ4LTIuMzk5IDBabS0xLjMxOCAxOS42NzNjLTEzLjU1NSAwLTIzLjUxMi0xMC4xOTYtMjMuNTEyLTIyLjc5MiAwLS45NTkuMTItMS45MTkuMjQtMi44NzlsMjMuNjMgMTMuNjc1YzEuNDQuODQgMi44OC44NCA0LjMyIDBsMzAuMTA4LTE3LjM5MnYxMS4zOTVjMCAuOTYtLjM2MSAxLjY4LTEuMiAyLjE2bC0yMi45MTIgMTMuMTk0Yy0zLjExOSAxLjgtNi44MzcgMi42MzktMTAuNjc1IDIuNjM5Wm0yOS43NDggMTQuMjc0YzE0LjUxNSAwIDI2LjYzLTEwLjMxNiAyOS4zOS0yMy45OTEgMTMuNDM0LTMuNDc5IDIyLjA3MS0xNi4wNzQgMjIuMDcxLTI4LjkxIDAtOC4zOTYtMy41OTgtMTYuNTUzLTEwLjA3Ni0yMi40My42LTIuNTIuOTYtNS4wMzkuOTYtNy41NTcgMC0xNy4xNTMtMTMuOTE1LTI5Ljk5LTI5Ljk4OS0yOS45OS0zLjIzOSAwLTYuMzU4LjQ4LTkuNDc3IDEuNTYtNS4zOTgtNS4yNzgtMTIuODM1LTguNjM3LTIwLjk5Mi04LjYzNy0xNC41MTUgMC0yNi42MyAxMC4zMTYtMjkuMzkgMjMuOTkxLTEzLjQzNCAzLjQ4LTIyLjA3IDE2LjA3NC0yMi4wNyAyOC45MSAwIDguMzk2IDMuNTk4IDE2LjU1MyAxMC4wNzUgMjIuNDMxLS42IDIuNTE5LS45NiA1LjAzOC0uOTYgNy41NTYgMCAxNy4xNTQgMTMuOTE1IDI5Ljk4OSAyOS45OSAyOS45ODkgMy4yMzggMCA2LjM1Ny0uNDc5IDkuNDc2LTEuNTU5IDUuMzk3IDUuMjc4IDEyLjgzNSA4LjYzNyAyMC45OTIgOC42MzdaIgogICAgICAvPgogICAgPC9nPgogIDwvZz4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYSI+CiAgICAgIDxwYXRoIGQ9Ik0wIDBoMTgwdjE4MEgweiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImIiPgogICAgICA8cGF0aCBkPSJNMjkuNDg3IDI5Ljk2NGgxMjEuMDM1djExOS45NTRIMjkuNDg3eiIgLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgo8L3N2Zz4K" alt=""><span dir="ltr" lang="en">ChatGPT</span></button></div>
+<div class="src-alt" hidden></div>
+<iframe title="فلش‌کارت‌های فصل ۳۳" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;فلش‌کارت‌های جامع فصل ۳۳ گایتون — گلبول‌های قرمز، کم‌خونی و پلی‌سیتمی&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; font-family: &#x27;Noto Sans Arabic&#x27;, sans-serif; background: #f2f6fa; color: #1a2332; line-height: 1.9; }
+.en { font-family: &#x27;Liberation Sans&#x27;, &#x27;Noto Sans Arabic&#x27;, sans-serif; direction: ltr; unicode-bidi: embed; }
+header { background: #0b3b5e; color: #fff; padding: 22px 18px 18px; text-align: center; }
+header .kicker { color: #9fd8d7; font-weight: 700; font-size: 13px; margin: 0 0 4px; }
+header h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.5; }
+header p.sub { margin: 0; color: #d7e6f0; font-size: 14px; }
+main { max-width: 1060px; margin: 0 auto; padding: 16px 14px 40px; }
+.numbers { background: #fff; border: 1px solid #d7dee8; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; }
+.numbers h2 { color: #0b3b5e; font-size: 16px; margin: 0 0 8px; }
+.numbers ul { margin: 0; padding-right: 18px; }
+.numbers li { margin-bottom: 3px; }
+.numbers b { color: #0b3b5e; }
+.controls { position: sticky; top: 0; z-index: 20; background: #f2f6fa; padding: 10px 0 12px; }
+.progress-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid #d7dee8; border-radius: 10px; padding: 10px 14px; }
+#counter { font-weight: 700; color: #0b3b5e; font-size: 16px; white-space: nowrap; }
+.bar { flex: 1; min-width: 140px; height: 12px; background: #dfe8ef; border-radius: 6px; overflow: hidden; }
+.bar &gt; div { height: 100%; width: 0%; background: #0e7c7b; transition: width .3s; }
+#resetBtn { background: #fff; border: 1.5px solid #0b3b5e; color: #0b3b5e; border-radius: 8px; padding: 6px 14px; font-family: inherit; font-size: 14px; cursor: pointer; }
+#resetBtn:hover { background: #eaf2f8; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { background: #fff; border: 1.5px solid #0b3b5e; color: #0b3b5e; border-radius: 20px; padding: 5px 14px; font-family: inherit; font-size: 13.5px; cursor: pointer; }
+.chip.active { background: #0b3b5e; color: #fff; }
+.chip:hover { background: #eaf2f8; }
+.chip.active:hover { background: #0b3b5e; }
+.chips.cat-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.chips.cat-row .chip { flex-shrink: 0; padding: 4px 12px; font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #d7dee8; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; }
+.card.known { border-color: #0e7c7b; box-shadow: 0 0 0 1.5px #0e7c7b inset; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.card-num { font-size: 12.5px; color: #5a6a80; font-weight: 700; }
+.cat-badge { font-size: 11.5px; background: #eef6f6; color: #0e7c7b; border-radius: 12px; padding: 2px 10px; font-weight: 700; }
+.flip { perspective: 1200px; cursor: pointer; outline: none; border-radius: 8px; }
+.flip:focus-visible { box-shadow: 0 0 0 2.5px #0e7c7b; }
+.flip-inner { position: relative; min-height: 190px; transform-style: preserve-3d; transition: transform .55s; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: center; overflow: auto; }
+.face .lbl { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+.face.front { background: #eef4f9; color: #0b3b5e; }
+.face.front .lbl { color: #0e7c7b; }
+.face.back { background: #0b3b5e; color: #fff; transform: rotateY(180deg); }
+.face.back .lbl { color: #9fd8d7; }
+.face p { margin: 0; font-size: 15px; line-height: 1.9; }
+.card-footer { display: flex; gap: 8px; margin-top: 10px; }
+.btn { flex: 1; font-family: inherit; font-size: 14px; border-radius: 8px; padding: 8px 6px; cursor: pointer; border: 1.5px solid #0b3b5e; }
+.show-btn { background: #0b3b5e; color: #fff; }
+.show-btn:hover { background: #104e78; }
+.known-btn { background: #fff; color: #0b3b5e; }
+.known-btn:hover { background: #eaf2f8; }
+.card.known .known-btn { background: #0e7c7b; border-color: #0e7c7b; color: #fff; }
+.card.unknown { border-color: #b3402a; box-shadow: 0 0 0 1.5px #b3402a inset; background: #fdf6f4; }
+.unknown-btn { background: #fff; color: #b3402a; border-color: #b3402a; }
+.unknown-btn:hover { background: #fbeeea; }
+.card.unknown .unknown-btn { background: #b3402a; border-color: #b3402a; color: #fff; }
+.status-row { align-items: center; }
+.status-row .lbl { font-size: 13px; font-weight: 700; color: #0b3b5e; }
+.chip.status { border-color: #0e7c7b; color: #0e7c7b; }
+.chip.status:hover { background: #eef6f6; }
+.chip.status.active { background: #0e7c7b; border-color: #0e7c7b; color: #fff; }
+.chip.status.active:hover { background: #0e7c7b; }
+.explain-btn { width: 100%; margin-top: 10px; background: #f2f6fa; border: 1px solid #d7dee8; color: #0b3b5e; border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 13.5px; cursor: pointer; text-align: center; }
+.explain-btn:hover { background: #eaf2f8; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0b3b5e; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; line-height: 1.7; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 100; max-width: 92vw; text-align: center; box-shadow: 0 4px 18px rgba(11,59,94,.35); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.copy-modal { position: fixed; inset: 0; background: rgba(11,59,94,.45); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+.copy-modal.show { display: flex; }
+.copy-box { background: #fff; border-radius: 12px; padding: 16px; width: 100%; max-width: 420px; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.copy-title { margin: 0 0 10px 0; font-size: 14px; color: #0b3b5e; font-weight: bold; line-height: 1.8; }
+.copy-box textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 14px; line-height: 1.9; color: #1a2332; border: 1px solid #d7dee8; border-radius: 8px; padding: 10px; resize: none; -webkit-user-select: text; user-select: text; }
+.copy-close { margin-top: 10px; width: 100%; background: #0b3b5e; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-family: inherit; font-size: 14px; cursor: pointer; }
+.empty { display: none; text-align: center; color: #5a6a80; padding: 30px; }
+footer.note { text-align: center; color: #5a6a80; font-size: 12.5px; margin-top: 24px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;p class=&quot;kicker&quot;&gt;فیزیولوژی پزشکی گایتون و هال — ویرایش ۱۴&lt;/p&gt;
+&lt;h1&gt;فلش‌کارت‌های فصل ۳۳ گایتون&lt;br&gt;گلبول‌های قرمز، کم‌خونی و پلی‌سیتمی&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;۵۰ کارت تعاملی — روی هر کارت کلیک کنید یا دکمه «نمایش جواب» را بزنید؛ با «بلدم» و «بلد نیستم» پیشرفت خود را ثبت کنید و با «توضیح بیشتر» پیام کارت را کپی کنید و در چت بفرستید تا مفصل‌تر توضیح داده شود.&lt;/p&gt;
+&lt;/header&gt;
+&lt;main&gt;
+&lt;section class=&quot;numbers&quot;&gt;&lt;h2&gt;اعداد طلایی فصل&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;نشت هموگلوبین آزاد:&lt;/b&gt; حدود ۳٪ در هر عبور از مویرگ&lt;/li&gt;&lt;li&gt;&lt;b&gt;قطر گلبول قرمز:&lt;/b&gt; ۷٫۸ میکرومتر؛ &lt;b&gt;حجم:&lt;/b&gt; ۹۰ تا ۹۵ میکرومتر مکعب؛ &lt;b&gt;ضخامت لبه / مرکز:&lt;/b&gt; ۲٫۵ / ۱ میکرومتر یا کمتر&lt;/li&gt;&lt;li&gt;&lt;b&gt;شمارش گلبول قرمز:&lt;/b&gt; مرد ۵٬۲۰۰٬۰۰۰ ± ۳۰۰٬۰۰۰؛ زن ۴٬۷۰۰٬۰۰۰ ± ۳۰۰٬۰۰۰ در &lt;span class=&quot;en&quot;&gt;mm³&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;سقف &lt;span class=&quot;en&quot;&gt;Hb&lt;/span&gt; در سلول:&lt;/b&gt; &lt;span class=&quot;en&quot;&gt;۳۴ g/100 mL&lt;/span&gt;؛ &lt;b&gt;&lt;span class=&quot;en&quot;&gt;Hb&lt;/span&gt; خون:&lt;/b&gt; مرد ۱۵، زن ۱۴ &lt;span class=&quot;en&quot;&gt;g/100 mL&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;اکسیژن هر گرم &lt;span class=&quot;en&quot;&gt;Hb&lt;/span&gt;:&lt;/b&gt; &lt;span class=&quot;en&quot;&gt;۱٫۳۴ mL O2&lt;/span&gt; ← حدود ۲۰ (مرد) / ۱۹ (زن) &lt;span class=&quot;en&quot;&gt;mL O2&lt;/span&gt; در &lt;span class=&quot;en&quot;&gt;۱۰۰ mL&lt;/span&gt; خون&lt;/li&gt;&lt;li&gt;&lt;b&gt;هماتوکریت:&lt;/b&gt; ۴۰ تا ۴۵٪&lt;/li&gt;&lt;li&gt;&lt;b&gt;اریتروپویتین:&lt;/b&gt; وزن مولکولی حدود ۳۴٬۰۰۰؛ ~۹۰٪ کلیه؛ حداکثر ظرف ۲۴ ساعت؛ گلبول جدید ~۵ روز بعد؛ تولید تا ۱۰ برابر یا بیشتر&lt;/li&gt;&lt;li&gt;&lt;b&gt;ویتامین &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt;:&lt;/b&gt; نیاز ۱ تا ۳ میکروگرم در روز؛ ذخایر ~۱۰۰۰ برابر؛ ۳ تا ۴ سال تا کم‌خونی&lt;/li&gt;&lt;li&gt;&lt;b&gt;هموگلوبین &lt;span class=&quot;en&quot;&gt;A&lt;/span&gt;:&lt;/b&gt; وزن مولکولی ۶۴٬۴۵۸؛ ۴ هم ← ۴ آهن ← ۴ &lt;span class=&quot;en&quot;&gt;O2&lt;/span&gt;؛ کریستال داسی تا ۱۵ میکرومتر&lt;/li&gt;&lt;li&gt;&lt;b&gt;آهن کل بدن:&lt;/b&gt; ۴ تا ۵ گرم؛ ~۶۵٪ در &lt;span class=&quot;en&quot;&gt;Hb&lt;/span&gt;؛ ذخیره ۱۵ تا ۳۰٪؛ دفع: مرد ۰٫۶، زن ۱٫۳ &lt;span class=&quot;en&quot;&gt;mg/day&lt;/span&gt;؛ جذب تا ~۵ برابر&lt;/li&gt;&lt;li&gt;&lt;b&gt;طول عمر گلبول قرمز:&lt;/b&gt; ~۱۲۰ روز؛ &lt;b&gt;رتیکولوسیت:&lt;/b&gt; کمی کمتر از ۱٪؛ بقایا ۱ تا ۲ روز&lt;/li&gt;&lt;li&gt;&lt;b&gt;پلی‌سیتمی ورا:&lt;/b&gt; ۷ تا ۸ میلیون در &lt;span class=&quot;en&quot;&gt;mm³&lt;/span&gt;؛ هماتوکریت ۶۰ تا ۷۰٪؛ ویسکوزیته ۱۰ برابر آب (طبیعی ۳ برابر)&lt;/li&gt;&lt;li&gt;&lt;b&gt;برون‌ده قلبی در کم‌خونی:&lt;/b&gt; تا ۳ تا ۴ برابر طبیعی؛ &lt;b&gt;ویسکوزیته در کم‌خونی:&lt;/b&gt; تا ۱٫۵ برابر آب&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;
+&lt;div class=&quot;controls&quot;&gt;
+  &lt;div class=&quot;progress-row&quot;&gt;
+    &lt;span id=&quot;counter&quot;&gt;۰ بلدم · ۰ بلد نیستم · ۵۰ بی‌علامت از ۵۰&lt;/span&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div id=&quot;barFill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;button type=&quot;button&quot; id=&quot;resetBtn&quot;&gt;بازنشانی&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;chips cat-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;chip active&quot; data-cat=&quot;all&quot;&gt;همه&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;کارکردهای گلبول قرمز&quot;&gt;کارکردها&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;شکل، اندازه و شمارش&quot;&gt;شکل و شمارش&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;محل‌های تولید&quot;&gt;محل تولید&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;پیدایش و مراحل تمایز&quot;&gt;پیدایش&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;تنظیم اریتروپویتین&quot;&gt;اریتروپویتین&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;ویتامین B12 و اسید فولیک&quot;&gt;B12 و فولات&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;تشکیل هموگلوبین&quot;&gt;هموگلوبین&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;متابولیسم آهن&quot;&gt;آهن&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;طول عمر و تخریب هموگلوبین&quot;&gt;طول عمر و تخریب&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;کم‌خونی‌ها&quot;&gt;کم‌خونی‌ها&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; data-cat=&quot;اثرات کم‌خونی و پلی‌سیتمی&quot;&gt;اثرات کم‌خونی و پلی‌سیتمی&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;chips status-row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;وضعیت:&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;chip status active&quot; data-status=&quot;all&quot;&gt;همه&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip status&quot; data-status=&quot;known&quot;&gt;بلد هستم&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip status&quot; data-status=&quot;unknown&quot;&gt;بلد نیستم&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip status&quot; data-status=&quot;unmarked&quot;&gt;بی‌علامت&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کارکردهای گلبول قرمز&quot; data-num=&quot;1&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 1 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کارکردهای گلبول قرمز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 1: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;چرا هموگلوبین باید داخل گلبول قرمز بماند و اگر آزاد در پلاسما باشد چه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;هموگلوبین آزاد در هر بار عبور از مویرگ حدود ۳٪ به فضای بافتی یا فیلتره گلومرولی نشت می‌کند؛ پس برای این که در خون حفظ شود باید داخل سلول محصور بماند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کارکردهای گلبول قرمز&quot; data-num=&quot;2&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 2 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کارکردهای گلبول قرمز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 2: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کربنیک آنهیدراز گلبول قرمز چه می‌کند و چرا برای حمل &lt;span class=&quot;en&quot;&gt;CO2&lt;/span&gt; مهم است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;واکنش &lt;span class=&quot;en&quot;&gt;CO2&lt;/span&gt; + &lt;span class=&quot;en&quot;&gt;H2O&lt;/span&gt; ↔ &lt;span class=&quot;en&quot;&gt;H2CO3&lt;/span&gt; را چند هزار برابر سریع‌تر می‌کند؛ به این ترتیب &lt;span class=&quot;en&quot;&gt;CO2&lt;/span&gt; به صورت بی‌کربنات در پلاسما حمل می‌شود و در ریه دوباره به &lt;span class=&quot;en&quot;&gt;CO2&lt;/span&gt; تبدیل و دفع می‌گردد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کارکردهای گلبول قرمز&quot; data-num=&quot;3&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 3 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کارکردهای گلبول قرمز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 3: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;هموگلوبین در تنظیم اسید-باز خون چه نقشی دارد؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;بافر اصلی خون کامل است؛ یون هیدروژن را می‌بندد (&lt;span class=&quot;en&quot;&gt;H+&lt;/span&gt; + &lt;span class=&quot;en&quot;&gt;Hb&lt;/span&gt; ⇌ &lt;span class=&quot;en&quot;&gt;HHb&lt;/span&gt;) و از تغییر &lt;span class=&quot;en&quot;&gt;pH&lt;/span&gt; خون جلوگیری می‌کند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;شکل، اندازه و شمارش&quot; data-num=&quot;4&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 4 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;شکل، اندازه و شمارش&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 4: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;شکل و اندازه گلبول قرمز طبیعی چیست؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;دیسک دوطرف‌مقعر با قطر متوسط ۷٫۸ میکرومتر؛ ضخامت در لبه ۲٫۵ میکرومتر و در مرکز ۱ میکرومتر یا کمتر؛ حجم ۹۰ تا ۹۵ میکرومتر مکعب.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;شکل، اندازه و شمارش&quot; data-num=&quot;5&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 5 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;شکل، اندازه و شمارش&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 5: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;چرا گلبول قرمز با وجود تغییر شکل هنگام عبور از مویرگ‌های باریک پاره نمی‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;غشا مقدار اضافی دارد و مثل کیسه‌ای شل دور محتوا را گرفته است؛ پس سلول می‌تواند شکلش را عوض کند بدون این که غشا کشیده و پاره شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;شکل، اندازه و شمارش&quot; data-num=&quot;6&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 6 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;شکل، اندازه و شمارش&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 6: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;شمارش طبیعی گلبول قرمز در مرد و زن چقدر است و در ارتفاع بالا چه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;مرد ۵٬۲۰۰٬۰۰۰ ± ۳۰۰٬۰۰۰ و زن ۴٬۷۰۰٬۰۰۰ ± ۳۰۰٬۰۰۰ در هر میلی‌متر مکعب؛ در ارتفاع بالا تعداد گلبول‌های قرمز بیشتر می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;شکل، اندازه و شمارش&quot; data-num=&quot;7&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 7 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;شکل، اندازه و شمارش&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 7: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;سقف هموگلوبین در هر گلبول قرمز چقدر است و اگر کمتر باشد سلول چگونه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;حداکثر ۳۴ گرم در ۱۰۰ میلی‌لیتر سلول است (محدودیت متابولیک)؛ اگر هموگلوبین کم شود سلول‌ها کوچک‌تر و رنگ‌پریده‌تر می‌شوند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;شکل، اندازه و شمارش&quot; data-num=&quot;8&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 8 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;شکل، اندازه و شمارش&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 8: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;هماتوکریت و هموگلوبین خون طبیعی چقدر است و خون چه مقدار اکسیژن حمل می‌کند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;هماتوکریت ۴۰ تا ۴۵٪؛ هموگلوبین خون مرد ۱۵ و زن ۱۴ گرم در ۱۰۰ میلی‌لیتر؛ هر گرم هموگلوبین تا ۱٫۳۴ میلی‌لیتر اکسیژن می‌بندد، پس خون مرد حدود ۲۰ و زن حدود ۱۹ میلی‌لیتر اکسیژن در ۱۰۰ میلی‌لیتر خون حمل می‌کند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;محل‌های تولید&quot; data-num=&quot;9&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 9 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;محل‌های تولید&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 9: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;محل تولید گلبول قرمز در دوران جنینی چگونه تغییر می‌کند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;در هفته‌های اول جنینی کیسه زرده؛ در سه‌ماهه میانی کبد محل اصلی است (به‌علاوه طحال و غدد لنفاوی)؛ از ماه آخر بارداری و پس از تولد فقط مغز استخوان گلبول قرمز می‌سازد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;محل‌های تولید&quot; data-num=&quot;10&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 10 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;محل‌های تولید&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 10: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;مغز استخوان تا چه سنی در همه استخوان‌ها خون می‌سازد و بعد از ۲۰ سالگی چه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;تا حدود ۵ سالگی مغز تقریباً همه استخوان‌ها فعال است؛ بعد از حدود ۲۰ سالگی مغز استخوان‌های دراز چرب و غیرمولد می‌شود و تولید عمدتاً به استخوان‌های غشایی — مهره‌ها، جناغ، دنده‌ها و ایلیوم — محدود می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;محل‌های تولید&quot; data-num=&quot;11&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 11 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;محل‌های تولید&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 11: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;شکل ۳۳-۱: سلولی‌بودن مغز استخوان با افزایش سن چه تغییری می‌کند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;با افزایش سن سلولی‌بودن مغز استخوان کم می‌شود؛ یعنی نسبت سلول‌های خون‌ساز به چربی در مغز کمتر می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;پیدایش و مراحل تمایز&quot; data-num=&quot;12&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 12 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;پیدایش و مراحل تمایز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 12: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;اولین سلول قابل‌شناسایی سری گلبول قرمز کدام است و مراحل تمایز را به ترتیب بگو.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;سلول‌های بنیادی خون‌ساز چندتوانی به سلول‌های بنیادی متعهد تبدیل می‌شوند؛ اولین سلول قابل‌شناسایی پرواریتروبلاست است (از &lt;span class=&quot;en&quot;&gt;CFU-E&lt;/span&gt;). مراحل: پرواریتروبلاست ← اریتروبلاست بازوفیل ← اریتروبلاست پلی‌کروماتوفیل ← اریتروبلاست ارتوکروماتیک ← رتیکولوسیت ← اریتروسیت بالغ.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;پیدایش و مراحل تمایز&quot; data-num=&quot;13&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 13 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;پیدایش و مراحل تمایز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 13: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;سنتز هموگلوبین از کدام مرحله شروع می‌شود و در مرحله ارتوکروماتیک چه اتفاقی می‌افتد؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;سنتز هموگلوبین از مرحله اریتروبلاست پلی‌کروماتوفیل شروع می‌شود؛ در مرحله ارتوکروماتیک هسته از سلول بیرون رانده و شبکه آندوپلاسمی بازجذب می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;پیدایش و مراحل تمایز&quot; data-num=&quot;14&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 14 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;پیدایش و مراحل تمایز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 14: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;رتیکولوسیت چیست و بقایای آن چه مدت در خون باقی می‌مانند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;سلولی است که بقایای بازوفیلیک دستگاه گلژی و میتوکندری دارد؛ با دیاپدز از مغز استخوان وارد خون می‌شود و بقایا ظرف ۱ تا ۲ روز ناپدید می‌شوند و سلول به اریتروسیت بالغ تبدیل می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;پیدایش و مراحل تمایز&quot; data-num=&quot;15&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 15 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;پیدایش و مراحل تمایز&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 15: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;نسبت طبیعی رتیکولوسیت در خون چقدر است و محرک‌های رشد و تمایز چه تفاوتی دارند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;به‌طور طبیعی کمی کمتر از ۱٪ گلبول‌های قرمز رتیکولوسیت‌اند؛ محرک‌های رشد (مثل اینترلوکین-۳) تکثیر سلول‌های بنیادی را می‌افزایند و محرک‌های تمایز (مثل اریتروپویتین) سلول‌ها را به سمت یک رده خاص هدایت می‌کنند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تنظیم اریتروپویتین&quot; data-num=&quot;16&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 16 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تنظیم اریتروپویتین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 16: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;اریتروپویتین چیست و عمدتاً کجا ساخته می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;گلیکوپروتئینی با وزن مولکولی حدود ۳۴٬۰۰۰؛ حدود ۹۰٪ آن در کلیه ساخته می‌شود — در سلول‌های شبه‌فیبروبلاست بینابینی دور توبول‌ها در قشر و مدولای خارجی — و بقیه عمدتاً در کبد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تنظیم اریتروپویتین&quot; data-num=&quot;17&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 17 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تنظیم اریتروپویتین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 17: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;تنظیم‌کننده اصلی ترشح اریتروپویتین چیست و مکانیسم آن چگونه است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;اکسیژن‌رسانی بافتی، نه غلظت گلبول قرمز؛ در هیپوکسی &lt;span class=&quot;en&quot;&gt;HIF-1&lt;/span&gt; به عنصر پاسخ به هیپوکسی می‌بندد و ساخت اریتروپویتین را افزایش می‌دهد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تنظیم اریتروپویتین&quot; data-num=&quot;18&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 18 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تنظیم اریتروپویتین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 18: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;پس از شروع هیپوکسی، اریتروپویتین و گلبول‌های قرمز جدید در چه زمانی ظاهر می‌شوند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;اریتروپویتین ظرف چند دقیقه تا چند ساعت شروع به افزایش می‌کند و ظرف ۲۴ ساعت به حداکثر می‌رسد؛ گلبول‌های قرمز جدید حدود ۵ روز بعد در گردش ظاهر می‌شوند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تنظیم اریتروپویتین&quot; data-num=&quot;19&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 19 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تنظیم اریتروپویتین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 19: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;اریتروپویتین بر چه مراحلی از اریتروپوئز اثر می‌گذارد؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;تولید پرواریتروبلاست را تحریک می‌کند و گذر سلول‌ها از مراحل اریتروبلاستی را سرعت می‌بخشد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تنظیم اریتروپویتین&quot; data-num=&quot;20&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 20 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تنظیم اریتروپویتین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 20: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;اگر هر دو کلیه برداشته یا تخریب شوند چه می‌شود و سهم کبد چقدر است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;کم‌خونی شدید ایجاد می‌شود؛ سهم حدود ۱۰٪ کبد فقط برای یک‌سوم تا یک‌دوم نیاز به تشکیل گلبول قرمز کافی است.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تنظیم اریتروپویتین&quot; data-num=&quot;21&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 21 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تنظیم اریتروپویتین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 21: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;چه عوامل دیگری اریتروپویتین را تحریک می‌کنند و با اریتروپویتین فراوان تولید چقدر می‌تواند بالا برود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;نوراپی‌نفرین، اپی‌نفرین و بعضی پروستاگلاندین‌ها هم اریتروپویتین را تحریک می‌کنند؛ با اریتروپویتین فراوان تولید گلبول قرمز می‌تواند به ۱۰ برابر یا بیشتر برسد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;ویتامین B12 و اسید فولیک&quot; data-num=&quot;22&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 22 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;ویتامین B12 و اسید فولیک&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 22: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;چرا ویتامین &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; و اسید فولیک برای بلوغ گلبول قرمز ضروری‌اند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;هر دو برای سنتز &lt;span class=&quot;en&quot;&gt;DNA&lt;/span&gt; (تشکیل تیمیدین تری‌فسفات) ضروری‌اند؛ کمبود آن‌ها بلوغ و تقسیم هسته را ناکام می‌گذارد و کم‌خونی ناشی از نارسایی بلوغ می‌سازد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;ویتامین B12 و اسید فولیک&quot; data-num=&quot;23&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 23 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;ویتامین B12 و اسید فولیک&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 23: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کمبود &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; یا اسید فولیک چه شکل سلولی می‌سازد و عمر آن سلول‌ها چقدر است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;ماکروسیت‌ها: سلول‌های بزرگ و بیضی با غشای شکننده؛ اکسیژن را به‌طور طبیعی حمل می‌کنند ولی شکننده‌اند و عمرشان به یک‌دوم تا یک‌سوم طبیعی می‌رسد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;ویتامین B12 و اسید فولیک&quot; data-num=&quot;24&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 24 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;ویتامین B12 و اسید فولیک&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 24: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;نیاز روزانه ویتامین &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; و ذخایر بدن چقدر است و چرا کم‌خونی دیر ظاهر می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;حداقل نیاز ۱ تا ۳ میکروگرم در روز است؛ ذخایر بدن در کبد حدود ۱۰۰۰ برابر نیاز روزانه است، پس ۳ تا ۴ سال جذب معیوب طول می‌کشد تا کم‌خونی ظاهر شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;ویتامین B12 و اسید فولیک&quot; data-num=&quot;25&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 25 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;ویتامین B12 و اسید فولیک&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 25: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی پرنیشیوز چگونه ایجاد می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;آتروفی مخاط معده باعث می‌شود سلول‌های پاریتال نتوانند فاکتور داخلی (یک گلیکوپروتئین) ترشح کنند؛ بدون فاکتور داخلی ویتامین &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; جذب نمی‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;ویتامین B12 و اسید فولیک&quot; data-num=&quot;26&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 26 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;ویتامین B12 و اسید فولیک&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 26: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;فاکتور داخلی ویتامین &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; را چگونه به خون می‌رساند و اسید فولیک کجا یافت می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;فاکتور داخلی محکم به &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; می‌بندد و از هضم آن در دستگاه گوارش محافظت می‌کند؛ کمپلکس به گیرنده‌های خاص غشای برس‌مرزی ایلئوم می‌بندد و ظرف چند ساعت بعد با پینوسیتوز به خون منتقل می‌شود. اسید فولیک (پترویل‌گلوتامیک اسید) در سبزیجات سبز، بعضی میوه‌ها و گوشت‌ها (به‌ویژه جگر) است و با پختن به‌راحتی از بین می‌رود؛ اختلالات جذب نوع اسپیرو جذب اسید فولیک و &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; را مختل می‌کند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تشکیل هموگلوبین&quot; data-num=&quot;27&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 27 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تشکیل هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 27: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;شکل ۳۳-۵: مراحل ساخت هم چیست؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;۲ سوکسینیل-&lt;span class=&quot;en&quot;&gt;CoA&lt;/span&gt; + ۲ گلیسین ← پیرول؛ ۴ پیرول ← پروتوپورفیرین &lt;span class=&quot;en&quot;&gt;IX&lt;/span&gt;؛ پروتوپورفیرین &lt;span class=&quot;en&quot;&gt;IX&lt;/span&gt; + &lt;span class=&quot;en&quot;&gt;Fe++&lt;/span&gt; ← هم.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تشکیل هموگلوبین&quot; data-num=&quot;28&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 28 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تشکیل هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 28: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;هموگلوبین &lt;span class=&quot;en&quot;&gt;A&lt;/span&gt; چگونه ساخته می‌شود و وزن مولکولی آن چقدر است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;هم + زنجیره پلی‌پپتیدی گلوبین (هر زنجیره با وزن مولکولی حدود ۱۶٬۰۰۰) ← زنجیره هموگلوبین؛ ۲ زنجیره آلفا + ۲ زنجیره بتا ← هموگلوبین &lt;span class=&quot;en&quot;&gt;A&lt;/span&gt; با وزن مولکولی ۶۴٬۴۵۸.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تشکیل هموگلوبین&quot; data-num=&quot;29&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 29 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تشکیل هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 29: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;هر مولکول هموگلوبین چند مولکول اکسیژن می‌بندد و اتصال آن چگونه است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;۴ گروه هم ← ۴ اتم آهن ← ۴ مولکول اکسیژن؛ اکسیژن به‌صورت مولکولی (نه یونی) و برگشت‌پذیر به پیوند کوئوردیناسیون آهن می‌بندد؛ نوع زنجیره گلوبین، میل ترکیبی هموگلوبین به اکسیژن را تعیین می‌کند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;تشکیل هموگلوبین&quot; data-num=&quot;30&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 30 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;تشکیل هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 30: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;در کم‌خونی داسی‌شکل چه جایگزینی در زنجیره بتا رخ می‌دهد و در اکسیژن کم چه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;والین به‌جای گلوتامیک اسید در یک نقطه از هر زنجیره بتا جایگزین می‌شود؛ در اکسیژن کم کریستال‌های کشیده تا ۱۵ میکرومتر ساخته می‌شوند که مویرگ‌ها را می‌بندند و غشا را پاره می‌کنند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;متابولیسم آهن&quot; data-num=&quot;31&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 31 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;متابولیسم آهن&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 31: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;آهن کل بدن چقدر است و چگونه تقسیم می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;۴ تا ۵ گرم: حدود ۶۵٪ در هموگلوبین، حدود ۴٪ در میوگلوبین، حدود ۱٪ در ترکیبات هم (سیتوکروم‌ها و غیره)، حدود ۰٫۱٪ متصل به ترانسفرین در پلاسما و ۱۵ تا ۳۰٪ ذخیره‌شده.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;متابولیسم آهن&quot; data-num=&quot;32&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 32 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;متابولیسم آهن&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 32: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;آهن جذب‌شده چگونه در پلاسما حمل می‌شود و اضافه آن کجا ذخیره می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;آهن جذب‌شده + آپوترانسفرین (یک بتاگلوبولین) ← ترانسفرین در پلاسما؛ اضافه آن عمدتاً در هپاتوسیت‌های کبد ذخیره می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;متابولیسم آهن&quot; data-num=&quot;33&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 33 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;متابولیسم آهن&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 33: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;فریتین و هموسیدرین چه‌اند و چه تفاوتی در دیده‌شدن دارند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;آهن داخل‌سلولی + آپوفریتین (وزن مولکولی حدود ۴۶۰٬۰۰۰) ← فریتین، یعنی آهن ذخیره‌ای؛ سرریز آن به شکل بسیار نامحلول هموسیدرین است: هموسیدرین خوشه‌های بزرگی است که با میکروسکوپ نوری دیده می‌شود، ولی ذرات فریتین فقط با میکروسکوپ الکترونی دیده می‌شوند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;متابولیسم آهن&quot; data-num=&quot;34&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 34 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;متابولیسم آهن&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 34: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;ترانسفرین آهن را چگونه به اریتروبلاست می‌رساند و اگر ترانسفرین ناکافی باشد چه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;ترانسفرین محکم به گیرنده‌های غشای اریتروبلاست می‌بندد ← اندوسیتوز ← آهن مستقیم به میتوکندری می‌رسد و هم همان‌جا ساخته می‌شود؛ ترانسفرین ناکافی کم‌خونی هیپوکرومیک شدید می‌سازد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;متابولیسم آهن&quot; data-num=&quot;35&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 35 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;متابولیسم آهن&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 35: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;آهن گلبول‌های قرمز تخریب‌شده چه سرنوشتی دارد و دفع روزانه آهن چقدر است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;پس از حدود ۱۲۰ روز، آهن توسط سلول‌های مونوسیت-ماکروفاژ آزاد و به مخزن فریتین برمی‌گردد؛ دفع روزانه در مرد حدود ۰٫۶ و در زن به‌طور میانگین درازمدت حدود ۱٫۳ میلی‌گرم در روز است (عمدتاً مدفوع و خون قاعدگی).&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;متابولیسم آهن&quot; data-num=&quot;36&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 36 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;متابولیسم آهن&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 36: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;جذب آهن چگونه تنظیم می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;جذب از همه بخش‌های روده کوچک انجام می‌شود: آپوترانسفرین ترشح‌شده کبد در صفرا ← ترانسفرین ← گیرنده‌های سلول‌های اپی‌تلیال روده ← پینوسیتوز؛ جذب بسیار کند است (حداکثر چند میلی‌گرم در روز)؛ وقتی ذخایر اشباع شوند جذب به‌طور چشمگیر کم می‌شود و وقتی ذخایر خالی شوند جذب حدود ۵ برابر یا بیشتر سرعت می‌گیرد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;طول عمر و تخریب هموگلوبین&quot; data-num=&quot;37&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 37 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;طول عمر و تخریب هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 37: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;طول عمر گلبول قرمز چقدر است و با وجود نداشتن هسته و میتوکندری چگونه زنده می‌ماند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;حدود ۱۲۰ روز؛ آنزیم‌های سیتوپلاسمی گلوکز را متابولیزه و مقدار کمی &lt;span class=&quot;en&quot;&gt;ATP&lt;/span&gt; می‌سازند که (۱) انعطاف‌پذیری غشا، (۲) انتقال یونی غشا، (۳) نگه‌داشتن آهن هموگلوبین به شکل فرو (نه فریک) و (۴) جلوگیری از اکسیداسیون پروتئین‌ها را حفظ می‌کند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;طول عمر و تخریب هموگلوبین&quot; data-num=&quot;38&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 38 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;طول عمر و تخریب هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 38: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;گلبول‌های قرمز پیر چگونه می‌میرند و طحال چه نقشی دارد؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;سلول‌های پیر کم‌فعال‌تر و شکننده‌تر می‌شوند و در جاهای تنگ غشایشان پاره می‌شود؛ بسیاری در طحال خودتخریب می‌شوند چون فضاهای پالپ قرمز فقط ۳ میکرومتر عرض دارند در برابر قطر ۸ میکرومتری گلبول قرمز؛ پس از اسپلنکتومی تعداد گلبول‌های پیر غیرطبیعی در گردش به‌طور قابل‌توجهی زیاد می‌شود.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;طول عمر و تخریب هموگلوبین&quot; data-num=&quot;39&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 39 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;طول عمر و تخریب هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 39: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;هموگلوبین گلبول‌های ترکیده چگونه پردازش می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;هموگلوبین آزاد تقریباً بلافاصله توسط ماکروفاژها — به‌ویژه سلول‌های کوپفر کبد، طحال و مغز استخوان — فاگوسیتوز می‌شود؛ ظرف چند ساعت تا چند روز آهن آن از راه ترانسفرین به خون برمی‌گردد: به مغز استخوان برای ساخت گلبول‌های جدید یا به کبد و بافت‌ها به صورت فریتین.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;طول عمر و تخریب هموگلوبین&quot; data-num=&quot;40&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 40 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;طول عمر و تخریب هموگلوبین&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 40: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;بخش پورفیرین هموگلوبین چه سرنوشتی دارد؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;پورفیرین مرحله‌به‌مرحله به بیلی‌روبین تبدیل می‌شود، وارد خون می‌شود و کبد آن را به صفرا دفع می‌کند (جزئیات در فصل ۷۱).&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کم‌خونی‌ها&quot; data-num=&quot;41&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 41 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کم‌خونی‌ها&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 41: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی چیست و خونریزی حاد و مزمن چه می‌کنند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;کم‌خونی کمبود هموگلوبین در خون است (گلبول قرمز کم یا هموگلوبین کم در هر سلول). در خونریزی سریع، مایع پلاسما ظرف ۱ تا ۳ روز جایگزین می‌شود و غلظت گلبول قرمز پایین می‌آید؛ اگر خونریزی دوم رخ ندهد ظرف ۳ تا ۶ هفته به حالت طبیعی برمی‌گردد. در خونریزی مزمن، جذب آهن کافی نیست و کم‌خونی میکروسیتیک هیپوکرومیک می‌سازد (گلبول‌ها بسیار کوچک‌تر از طبیعی و هموگلوبین کم).&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کم‌خونی‌ها&quot; data-num=&quot;42&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 42 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کم‌خونی‌ها&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 42: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی آپلاستیک چیست و علل آن کدام‌اند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;نبود مغز استخوان کارآمد؛ علل: دوز بالای پرتو، شیمی‌درمانی، مواد شیمیایی سمی (حشره‌کش‌ها، بنزن در بنزین) و خودایمنی (مثل لوپوس که به سلول‌های بنیادی حمله می‌کند)؛ حدود نیمی از موارد ایدیوپاتیک‌اند و موارد شدید بدون تزریق خون یا پیوند مغز استخوان می‌میرند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کم‌خونی‌ها&quot; data-num=&quot;43&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 43 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کم‌خونی‌ها&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 43: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی مگالوبلاستیک چیست و علل آن کدام‌اند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;از دست رفتن ویتامین &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; / اسید فولیک / فاکتور داخلی ← تکثیر کند اریتروبلاست ← گلبول‌ها بیش‌ازحد بزرگ با شکل‌های عجیب (مگالوبلاست)؛ علل: کم‌خونی پرنیشیوز (آتروفی مخاط معده)، گاسترکتومی کامل و اسپیروی روده (اسید فولیک، &lt;span class=&quot;en&quot;&gt;B12&lt;/span&gt; و ویتامین‌های &lt;span class=&quot;en&quot;&gt;B&lt;/span&gt; دیگر خوب جذب نمی‌شوند)؛ سلول‌ها بزرگ، شکل‌های عجیب و غشای شکننده دارند و به‌راحتی پاره می‌شوند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کم‌خونی‌ها&quot; data-num=&quot;44&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 44 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کم‌خونی‌ها&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 44: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی همولیتیک چیست و اسفروسیتوز ارثی چگونه است؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;در کم‌خونی همولیتیک ناهنجاری ارثی یا اکتسابی گلبول‌ها را شکننده می‌کند و در مویرگ‌ها، به‌ویژه طحال، پاره می‌شوند؛ عمر آن‌قدر کوتاه است که سلول‌ها سریع‌تر از ساخته‌شدن تخریب می‌شوند. در اسفروسیتوز ارثی گلبول‌ها بسیار کوچک و کروی‌اند (نه دیسک دوطرف‌مقعر) و غشای شل کیسه‌مانند ندارند، پس با فشار خفیف در پالپ طحال پاره می‌شوند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کم‌خونی‌ها&quot; data-num=&quot;45&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 45 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کم‌خونی‌ها&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 45: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی داسی‌شکل در چه جمعیتی دیده می‌شود و بحران داسی‌شکل چگونه پیش می‌رود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;در ۰٫۳ تا ۱٫۰٪ سیاه‌پوستان غرب آفریقا و آمریکا؛ هموگلوبین &lt;span class=&quot;en&quot;&gt;S&lt;/span&gt; با زنجیره‌های بتای معیوب دارد. در اکسیژن کم کریستال‌های بلند ساخته و سلول داسی می‌شود، غشا آسیب می‌بیند و سلول شکننده می‌شود؛ چرخه معیوب بحران: اکسیژن کم ← داسی‌شدن ← پاره‌شدن گلبول‌ها ← کاهش بیشتر اکسیژن ← داسی‌شدن بیشتر؛ به‌سرعت پیش می‌رود و ظرف چند ساعت کاهش جدی گلبول قرمز ایجاد می‌کند و گاهی مرگ.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;کم‌خونی‌ها&quot; data-num=&quot;46&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 46 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;کم‌خونی‌ها&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 46: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;اریتروبلاستوز فتالیس چگونه ایجاد می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;گلبول‌های قرمز &lt;span class=&quot;en&quot;&gt;Rh&lt;/span&gt; مثبت جنین توسط آنتی‌بادی‌های مادر &lt;span class=&quot;en&quot;&gt;Rh&lt;/span&gt; منفی مورد حمله قرار می‌گیرند ← شکننده می‌شوند و به‌سرعت پاره می‌شوند و نوزاد با کم‌خونی جدی به دنیا می‌آید؛ تشکیل سریع گلبول قرمز باعث آزادشدن بسیاری از فرم‌های بلاست اولیه به خون می‌شود (در فصل ۳۶ بحث می‌شود).&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;اثرات کم‌خونی و پلی‌سیتمی&quot; data-num=&quot;47&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 47 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;اثرات کم‌خونی و پلی‌سیتمی&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 47: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;کم‌خونی بر گردش خون چه اثری دارد و در ورزش چه می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;ویسکوزیته خون ممکن است تا ۱٫۵ برابر آب پایین بیاید (طبیعی حدود ۳) ← مقاومت محیطی کم می‌شود ← جریان خون و بازگشت وریدی بیشتر می‌شود ← برون‌ده قلبی گاهی ۳ تا ۴ برابر طبیعی می‌شود؛ هیپوکسی عروق محیطی را هم گشاد می‌کند و برون‌ده را باز هم بیشتر می‌کند؛ برون‌ده زیاد تا حدی کاهش ظرفیت حمل اکسیژن را جبران می‌کند؛ ولی در ورزش قلب نمی‌تواند بیشتر پمپ کند ← هیپوکسی شدید بافتی و گاهی نارسایی حاد قلبی.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;اثرات کم‌خونی و پلی‌سیتمی&quot; data-num=&quot;48&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 48 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;اثرات کم‌خونی و پلی‌سیتمی&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 48: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;پلی‌سیتمی ثانویه چیست و پلی‌سیتمی فیزیولوژیک در چه ارتفاعی دیده می‌شود؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;هیپوکسی بافتی (ارتفاع زیاد یا نارسایی قلبی) ← گلبول قرمز اضافی؛ شمارش معمولاً ۶ تا ۷ میلیون در میلی‌متر مکعب، یعنی حدود ۳۰٪ بالاتر از طبیعی؛ پلی‌سیتمی فیزیولوژیک در ارتفاع ۱۴٬۰۰۰ تا ۱۷٬۰۰۰ فوت دیده می‌شود با شمارش ۶ تا ۷ میلیون در میلی‌متر مکعب.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;اثرات کم‌خونی و پلی‌سیتمی&quot; data-num=&quot;49&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 49 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;اثرات کم‌خونی و پلی‌سیتمی&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 49: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;پلی‌سیتمی ورا (اریترمی) چیست و اعداد آن کدام‌اند؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;شمارش گلبول قرمز ۷ تا ۸ میلیون در میلی‌متر مکعب و هماتوکریت ۶۰ تا ۷۰٪ (طبیعی ۴۰ تا ۴۵٪)؛ ناشی از ناهنجاری ژنتیکی در هموسیتوبلاست‌هاست — سلول‌های بلاست وقتی گلبول‌ها زیادند هم‌چنان تولید می‌کنند (مثل تومور)؛ معمولاً گلبول‌های سفید و پلاکت هم اضافه‌اند؛ حجم کل خون گاهی تقریباً دو برابر طبیعی می‌شود؛ مویرگ‌ها با خون ویسکوز بسته می‌شوند و ویسکوزیته از ۳ برابر آب به ۱۰ برابر آب می‌رسد.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;article class=&quot;card&quot; data-cat=&quot;اثرات کم‌خونی و پلی‌سیتمی&quot; data-num=&quot;50&quot;&gt;
+  &lt;div class=&quot;card-top&quot;&gt;&lt;span class=&quot;card-num&quot;&gt;کارت 50 از ۵۰&lt;/span&gt;&lt;span class=&quot;cat-badge&quot;&gt;اثرات کم‌خونی و پلی‌سیتمی&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;کارت 50: برای نمایش جواب کلیک کنید&quot;&gt;
+    &lt;div class=&quot;flip-inner&quot;&gt;
+      &lt;div class=&quot;face front&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;سؤال&lt;/div&gt;&lt;p&gt;پلی‌سیتمی ورا بر گردش خون و رنگ پوست چه اثری دارد؟&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;جواب&lt;/div&gt;&lt;p&gt;ویسکوزیته بسیار بالا جریان محیطی را کند می‌کند؛ ویسکوزیته زیاد بازگشت وریدی را کم می‌کند ولی حجم خون بسیار زیاد آن را زیاد می‌کند — دو اثر همدیگر را خنثی می‌کنند و برون‌ده قلبی نزدیک طبیعی می‌ماند؛ فشار شریانی در بیشتر بیماران طبیعی است و در حدود یک‌سوم بالا می‌رود؛ اگر از حد بگذرد تنظیم از کار می‌افتد و فشار خون بالا می‌رود؛ پوست: چهره سرخ با ته‌مایه آبی (سیانوتیک) — خون در شبکه وریدی زیر پاپیلا بسیار زیاد و جریان کند است، پس هموگلوبین بدون اکسیژن بیشتر، قرمزی هموگلوبین اکسیژن‌دار را می‌پوشاند.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn show-btn&quot;&gt;نمایش جواب&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn known-btn&quot;&gt;بلدم&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn unknown-btn&quot;&gt;بلد نیستم&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;explain-btn&quot;&gt;توضیح بیشتر&lt;/button&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+&lt;div class=&quot;empty&quot; id=&quot;emptyMsg&quot;&gt;در این دسته کارتی نیست.&lt;/div&gt;
+&lt;footer class=&quot;note&quot;&gt;فیزیولوژی پزشکی گایتون و هال، ویرایش ۱۴ — فصل ۳۳ (کتاب، صفحات ۴۳۹ تا ۴۴۷). فقط بر اساس کتاب.&lt;/footer&gt;
+&lt;/main&gt;
+&lt;div id=&quot;toast&quot; class=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;copyModal&quot; class=&quot;copy-modal&quot; role=&quot;dialog&quot; aria-label=&quot;کپی پیام&quot;&gt;
+  &lt;div class=&quot;copy-box&quot;&gt;
+    &lt;p class=&quot;copy-title&quot;&gt;کپی خودکار نشد — متن را نگه دارید و «کپی» را بزنید&lt;/p&gt;
+    &lt;textarea id=&quot;copyText&quot; readonly rows=&quot;3&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;button&quot; id=&quot;copyClose&quot; class=&quot;copy-close&quot;&gt;بستن&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+var KEY = &#x27;guyton-ch33-hub-known&#x27;;
+var UKEY = &#x27;guyton-ch33-hub-unknown&#x27;;
+var known = new Set();
+var unknown = new Set();
+try { (JSON.parse(localStorage.getItem(KEY) || &#x27;[]&#x27;)).forEach(function(n){ known.add(String(n)); }); } catch(e) {}
+try { (JSON.parse(localStorage.getItem(UKEY) || &#x27;[]&#x27;)).forEach(function(n){ unknown.add(String(n)); }); } catch(e) {}
+var counter = document.getElementById(&#x27;counter&#x27;);
+var barFill = document.getElementById(&#x27;barFill&#x27;);
+function saveAll() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(known))); localStorage.setItem(UKEY, JSON.stringify(Array.from(unknown))); } catch(e) {} }
+function fa(n) { return String(n).replace(/[0-9]/g, function(d){ return &#x27;۰۱۲۳۴۵۶۷۸۹&#x27;[+d]; }); }
+function updateCounter() {
+  var k = known.size, u = unknown.size, m = 50 - k - u;
+  counter.textContent = fa(k) + &#x27; بلدم · &#x27; + fa(u) + &#x27; بلد نیستم · &#x27; + fa(m) + &#x27; بی‌علامت از ۵۰&#x27;;
+  barFill.style.width = (k * 100 / 50) + &#x27;%&#x27;;
+}
+var activeCat = &#x27;all&#x27;;
+var activeStatus = &#x27;all&#x27;;
+function applyFilters() {
+  var visible = 0;
+  document.querySelectorAll(&#x27;.card&#x27;).forEach(function(card) {
+    var n = card.dataset.num;
+    var catOk = (activeCat === &#x27;all&#x27; || card.dataset.cat === activeCat);
+    var stOk = (activeStatus === &#x27;all&#x27;
+      || (activeStatus === &#x27;known&#x27; &amp;&amp; known.has(n))
+      || (activeStatus === &#x27;unknown&#x27; &amp;&amp; unknown.has(n))
+      || (activeStatus === &#x27;unmarked&#x27; &amp;&amp; !known.has(n) &amp;&amp; !unknown.has(n)));
+    var show = catOk &amp;&amp; stOk;
+    card.style.display = show ? &#x27;&#x27; : &#x27;none&#x27;;
+    if (show) visible++;
+  });
+  document.getElementById(&#x27;emptyMsg&#x27;).style.display = visible ? &#x27;none&#x27; : &#x27;block&#x27;;
+}
+function syncKnownBtn(card) {
+  card.querySelector(&#x27;.known-btn&#x27;).textContent = known.has(card.dataset.num) ? &#x27;✓ بلدم&#x27; : &#x27;بلدم&#x27;;
+}
+function syncUnknownBtn(card) {
+  card.querySelector(&#x27;.unknown-btn&#x27;).textContent = unknown.has(card.dataset.num) ? &#x27;✓ بلد نیستم&#x27; : &#x27;بلد نیستم&#x27;;
+}
+document.querySelectorAll(&#x27;.flip&#x27;).forEach(function(f) {
+  f.addEventListener(&#x27;click&#x27;, function() { f.classList.toggle(&#x27;flipped&#x27;); syncShowBtn(f); });
+  f.addEventListener(&#x27;keydown&#x27;, function(e) {
+    if (e.key === &#x27;Enter&#x27; || e.key === &#x27; &#x27;) { e.preventDefault(); f.classList.toggle(&#x27;flipped&#x27;); syncShowBtn(f); }
+  });
+});
+function syncShowBtn(f) {
+  var b = f.closest(&#x27;.card&#x27;).querySelector(&#x27;.show-btn&#x27;);
+  b.textContent = f.classList.contains(&#x27;flipped&#x27;) ? &#x27;پنهان کردن جواب&#x27; : &#x27;نمایش جواب&#x27;;
+}
+document.querySelectorAll(&#x27;.show-btn&#x27;).forEach(function(b) {
+  b.addEventListener(&#x27;click&#x27;, function() {
+    var f = b.closest(&#x27;.card&#x27;).querySelector(&#x27;.flip&#x27;);
+    f.classList.toggle(&#x27;flipped&#x27;); syncShowBtn(f);
+  });
+});
+document.querySelectorAll(&#x27;.known-btn&#x27;).forEach(function(b) {
+  b.addEventListener(&#x27;click&#x27;, function() {
+    var card = b.closest(&#x27;.card&#x27;);
+    var n = card.dataset.num;
+    if (known.has(n)) { known.delete(n); card.classList.remove(&#x27;known&#x27;); }
+    else { known.add(n); card.classList.add(&#x27;known&#x27;); unknown.delete(n); card.classList.remove(&#x27;unknown&#x27;); }
+    syncKnownBtn(card); syncUnknownBtn(card);
+    saveAll(); updateCounter(); applyFilters();
+  });
+});
+document.querySelectorAll(&#x27;.unknown-btn&#x27;).forEach(function(b) {
+  b.addEventListener(&#x27;click&#x27;, function() {
+    var card = b.closest(&#x27;.card&#x27;);
+    var n = card.dataset.num;
+    if (unknown.has(n)) { unknown.delete(n); card.classList.remove(&#x27;unknown&#x27;); }
+    else { unknown.add(n); card.classList.add(&#x27;unknown&#x27;); known.delete(n); card.classList.remove(&#x27;known&#x27;); }
+    syncKnownBtn(card); syncUnknownBtn(card);
+    saveAll(); updateCounter(); applyFilters();
+  });
+});
+var toastEl = document.getElementById(&#x27;toast&#x27;);
+var toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add(&#x27;show&#x27;);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { toastEl.classList.remove(&#x27;show&#x27;); }, 2600);
+}
+function fallbackCopy(text) {
+  var ta = document.createElement(&#x27;textarea&#x27;);
+  ta.value = text;
+  ta.style.position = &#x27;fixed&#x27;;
+  ta.style.top = &#x27;0&#x27;;
+  ta.style.left = &#x27;0&#x27;;
+  ta.style.width = &#x27;2em&#x27;;
+  ta.style.height = &#x27;2em&#x27;;
+  ta.style.padding = &#x27;0&#x27;;
+  ta.style.border = &#x27;none&#x27;;
+  ta.style.outline = &#x27;none&#x27;;
+  ta.style.boxShadow = &#x27;none&#x27;;
+  ta.style.background = &#x27;transparent&#x27;;
+  ta.setAttribute(&#x27;readonly&#x27;, &#x27;&#x27;);
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { ta.setSelectionRange(0, ta.value.length); } catch(e) {}
+  var ok = false;
+  try { ok = document.execCommand(&#x27;copy&#x27;); } catch(e) { ok = false; }
+  document.body.removeChild(ta);
+  return !!ok;
+}
+function showCopyModal(text) {
+  var m = document.getElementById(&#x27;copyModal&#x27;);
+  var t = document.getElementById(&#x27;copyText&#x27;);
+  t.value = text;
+  m.classList.add(&#x27;show&#x27;);
+  t.focus();
+  t.select();
+  try { t.setSelectionRange(0, t.value.length); } catch(e) {}
+}
+function hideCopyModal() {
+  document.getElementById(&#x27;copyModal&#x27;).classList.remove(&#x27;show&#x27;);
+}
+function copyExplain(text) {
+  if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showToast(&#x27;کپی شد — تو چت بفرست تا مفصل توضیح بدم&#x27;);
+    }, function() {
+      if (fallbackCopy(text)) { showToast(&#x27;کپی شد — تو چت بفرست تا مفصل توضیح بدم&#x27;); }
+      else { showCopyModal(text); }
+    });
+  } else if (fallbackCopy(text)) {
+    showToast(&#x27;کپی شد — تو چت بفرست تا مفصل توضیح بدم&#x27;);
+  } else {
+    showCopyModal(text);
+  }
+}
+document.getElementById(&#x27;copyClose&#x27;).addEventListener(&#x27;click&#x27;, hideCopyModal);
+document.getElementById(&#x27;copyModal&#x27;).addEventListener(&#x27;click&#x27;, function(e) {
+  if (e.target === this) hideCopyModal();
+});
+document.querySelectorAll(&#x27;.explain-btn&#x27;).forEach(function(b) {
+  b.addEventListener(&#x27;click&#x27;, function() {
+    var card = b.closest(&#x27;.card&#x27;);
+    var n = card.dataset.num;
+    var q = card.querySelector(&#x27;.face.front p&#x27;).textContent.trim();
+    copyExplain(&#x27;فلش‌کارت فصل ۳۳، کارت &#x27; + n + &#x27;: &#x27; + q + &#x27; — لطفاً مفصل‌تر توضیح بده&#x27;);
+  });
+});
+document.querySelectorAll(&#x27;.card&#x27;).forEach(function(card) {
+  if (known.has(card.dataset.num)) card.classList.add(&#x27;known&#x27;);
+  if (unknown.has(card.dataset.num)) card.classList.add(&#x27;unknown&#x27;);
+  syncKnownBtn(card); syncUnknownBtn(card);
+});
+document.getElementById(&#x27;resetBtn&#x27;).addEventListener(&#x27;click&#x27;, function() {
+  known.clear(); unknown.clear(); saveAll();
+  document.querySelectorAll(&#x27;.card.known&#x27;).forEach(function(c) { c.classList.remove(&#x27;known&#x27;); });
+  document.querySelectorAll(&#x27;.card.unknown&#x27;).forEach(function(c) { c.classList.remove(&#x27;unknown&#x27;); });
+  document.querySelectorAll(&#x27;.known-btn&#x27;).forEach(function(b) { b.textContent = &#x27;بلدم&#x27;; });
+  document.querySelectorAll(&#x27;.unknown-btn&#x27;).forEach(function(b) { b.textContent = &#x27;بلد نیستم&#x27;; });
+  document.querySelectorAll(&#x27;.flip.flipped&#x27;).forEach(function(f) { f.classList.remove(&#x27;flipped&#x27;); });
+  document.querySelectorAll(&#x27;.show-btn&#x27;).forEach(function(b) { b.textContent = &#x27;نمایش جواب&#x27;; });
+  activeCat = &#x27;all&#x27;; activeStatus = &#x27;all&#x27;;
+  document.querySelectorAll(&#x27;.chip[data-cat]&#x27;).forEach(function(c) { c.classList.toggle(&#x27;active&#x27;, c.dataset.cat === &#x27;all&#x27;); });
+  document.querySelectorAll(&#x27;.chip[data-status]&#x27;).forEach(function(c) { c.classList.toggle(&#x27;active&#x27;, c.dataset.status === &#x27;all&#x27;); });
+  updateCounter(); applyFilters();
+});
+document.querySelectorAll(&#x27;.chip[data-cat]&#x27;).forEach(function(chip) {
+  chip.addEventListener(&#x27;click&#x27;, function() {
+    document.querySelectorAll(&#x27;.chip[data-cat]&#x27;).forEach(function(c) { c.classList.remove(&#x27;active&#x27;); });
+    chip.classList.add(&#x27;active&#x27;);
+    activeCat = chip.dataset.cat;
+    applyFilters();
+  });
+});
+document.querySelectorAll(&#x27;.chip[data-status]&#x27;).forEach(function(chip) {
+  chip.addEventListener(&#x27;click&#x27;, function() {
+    document.querySelectorAll(&#x27;.chip[data-status]&#x27;).forEach(function(c) { c.classList.remove(&#x27;active&#x27;); });
+    chip.classList.add(&#x27;active&#x27;);
+    activeStatus = chip.dataset.status;
+    applyFilters();
+  });
+});
+updateCounter();
+&lt;/script&gt;
+
+
+
+&lt;script&gt;
+(function(){
+var FKEY=&#x27;guyton-ch33-flagged&#x27;, UKEY=&#x27;guyton-ch33-hub-unknown&#x27;, HASU=true;
+var flagged={}, unknown={};
+function readSet(k){var s={};try{(JSON.parse(localStorage.getItem(k)||&#x27;[]&#x27;)).forEach(function(x){s[String(x)]=1;});}catch(e){}return s;}
+function load(){flagged=readSet(FKEY); if(!HASU) unknown=readSet(UKEY);}
+function saveF(){try{localStorage.setItem(FKEY,JSON.stringify(Object.keys(flagged)));}catch(e){}}
+function saveU(){try{localStorage.setItem(UKEY,JSON.stringify(Object.keys(unknown)));}catch(e){}}
+load();
+var css=&#x27;.enh-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}&#x27;
++&#x27;.enh-btn{font-family:inherit;font-size:12.5px;padding:4px 12px;border-radius:20px;cursor:pointer;border:1.5px solid #8a94a6;background:#fff;color:#33475e}&#x27;
++&#x27;.enh-btn:hover{background:#eef2f7}&#x27;
++&#x27;.enh-btn.enh-flag.on{background:#d97706;border-color:#d97706;color:#fff}&#x27;
++&#x27;.enh-btn.enh-unk.on{background:#b3402a;border-color:#b3402a;color:#fff}&#x27;
++&#x27;.enh-flagged{box-shadow:0 0 0 2.5px #d97706!important}&#x27;;
+var st=document.createElement(&#x27;style&#x27;); st.textContent=css; document.head.appendChild(st);
+window.__enhCards={};
+function fa2en(s){return String(s).replace(/[۰-۹]/g,function(d){return &#x27;۰۱۲۳۴۵۶۷۸۹&#x27;.indexOf(d);}).replace(/[٠-٩]/g,function(d){return &#x27;٠١٢٣٤٥٦٧٨٩&#x27;.indexOf(d);});}
+function numOf(card, idx){
+  var v=card.getAttribute(&#x27;data-num&#x27;); if(v){var n=parseInt(fa2en(v),10); if(!isNaN(n)) return String(n);}
+  v=card.getAttribute(&#x27;data-n&#x27;); if(v){var n2=parseInt(fa2en(v),10); if(!isNaN(n2)) return String(n2);}
+  v=card.getAttribute(&#x27;data-idx&#x27;); if(v!==null&amp;&amp;v!==&#x27;&#x27;){var n3=parseInt(fa2en(v),10); if(!isNaN(n3)) return String(n3+1);}
+  var m=(card.textContent||&#x27;&#x27;).match(/کارت\s*([۰-۹0-9]+)/); if(m) return String(parseInt(fa2en(m[1]),10));
+  return String(idx+1);
+}
+function snap(card,num){
+  if(window.__enhCards[num]) return;
+  var q=&#x27;&#x27;,a=&#x27;&#x27;,cat=card.getAttribute(&#x27;data-cat&#x27;)||&#x27;&#x27;;
+  var qe=card.querySelector(&#x27;.q&#x27;)||card.querySelector(&#x27;.face.front .txt&#x27;)||card.querySelector(&#x27;.face.front p&#x27;)||card.querySelector(&#x27;.face-front p&#x27;)||card.querySelector(&#x27;.face.front h3&#x27;)||card.querySelector(&#x27;.face-front h3&#x27;);
+  var ae=card.querySelector(&#x27;.a&#x27;)||card.querySelector(&#x27;.face.back .txt&#x27;)||card.querySelector(&#x27;.face.back p&#x27;)||card.querySelector(&#x27;.face-back p&#x27;);
+  if(qe) q=qe.innerHTML; if(ae) a=ae.innerHTML;
+  if(!cat){var ce=card.querySelector(&#x27;.cat,.card-cat,.cat-badge,.cat-label,.cat-tag&#x27;); if(ce) cat=ce.textContent.trim();}
+  window.__enhCards[num]={q:q,a:a,cat:cat};
+}
+function setBtn(b,on,labelOn,labelOff){var t=on?labelOn:labelOff; if(b.textContent!==t) b.textContent=t; b.classList.toggle(&#x27;on&#x27;,!!on);}
+function syncCard(card){
+  var num=card.getAttribute(&#x27;data-enh-num&#x27;); if(!num) return;
+  card.querySelectorAll(&#x27;.enh-flag&#x27;).forEach(function(b){ setBtn(b,flagged[num],&#x27;⚑ نشان‌دار ✓&#x27;,&#x27;⚑ نشان‌دار&#x27;); });
+  card.querySelectorAll(&#x27;.enh-unk&#x27;).forEach(function(b){ setBtn(b,unknown[num],&#x27;✓ بلد نیستم&#x27;,&#x27;بلد نیستم&#x27;); });
+  card.classList.toggle(&#x27;enh-flagged&#x27;, !!flagged[num]);
+}
+function toggleFlag(card){
+  var num=card.getAttribute(&#x27;data-enh-num&#x27;); if(!num) return;
+  if(flagged[num]) delete flagged[num]; else flagged[num]=1;
+  saveF(); syncCard(card);
+}
+function toggleUnknown(card){
+  var num=card.getAttribute(&#x27;data-enh-num&#x27;); if(!num) return;
+  if(unknown[num]){ delete unknown[num]; }
+  else{
+    unknown[num]=1;
+    if(card.classList.contains(&#x27;known&#x27;)){
+      var kb=card.querySelector(&#x27;.known-btn,.btn-known,.knownBtn,.knownbtn&#x27;);
+      if(kb) kb.click();
+    }
+  }
+  saveU(); syncCard(card);
+}
+function makeRow(card){
+  var row=document.createElement(&#x27;div&#x27;); row.className=&#x27;enh-btns&#x27;;
+  if(!HASU){ var ub=document.createElement(&#x27;button&#x27;); ub.type=&#x27;button&#x27;; ub.className=&#x27;enh-btn enh-unk&#x27;; ub.textContent=&#x27;بلد نیستم&#x27;;
+    ub.addEventListener(&#x27;click&#x27;,function(e){e.stopPropagation(); toggleUnknown(card);});
+    ub.addEventListener(&#x27;keydown&#x27;,function(e){e.stopPropagation();});
+    row.appendChild(ub); }
+  var fb=document.createElement(&#x27;button&#x27;); fb.type=&#x27;button&#x27;; fb.className=&#x27;enh-btn enh-flag&#x27;; fb.textContent=&#x27;⚑ نشان‌دار&#x27;;
+  fb.addEventListener(&#x27;click&#x27;,function(e){e.stopPropagation(); toggleFlag(card);});
+  fb.addEventListener(&#x27;keydown&#x27;,function(e){e.stopPropagation();});
+  row.appendChild(fb);
+  return row;
+}
+function enhance(card, idx){
+  var num=numOf(card, idx);
+  card.setAttribute(&#x27;data-enh-num&#x27;, num);
+  snap(card, num);
+  if(card.querySelector(&#x27;.enh-btns&#x27;)){ syncCard(card); return; }
+  var foot=card.querySelector(&#x27;.card-foot,.card-footer,.cardfooter,.card-actions,.footer&#x27;);
+  if(foot){ foot.parentNode.insertBefore(makeRow(card), foot.nextSibling); }
+  else{
+    var faces=card.querySelectorAll(&#x27;.face-front,.face-back,.face.front,.face.back&#x27;);
+    if(faces.length){ faces.forEach(function(f){ f.appendChild(makeRow(card)); }); }
+    else{ card.appendChild(makeRow(card)); }
+  }
+  syncCard(card);
+}
+function isCard(el){
+  return (el.classList.contains(&#x27;card&#x27;)||el.classList.contains(&#x27;card-wrap&#x27;)||el.classList.contains(&#x27;cardwrap&#x27;)||el.classList.contains(&#x27;flip-card&#x27;))
+    &amp;&amp; !!el.querySelector(&#x27;.q,.face.front,.face-front,.face.back,.face-back&#x27;);
+}
+function scan(){
+  var all=document.querySelectorAll(&#x27;.card,.card-wrap,.cardwrap,.flip-card&#x27;);
+  var tops=[];
+  all.forEach(function(el){ if(!isCard(el)) return; var nested=false; all.forEach(function(o){ if(o!==el&amp;&amp;o.contains(el)&amp;&amp;isCard(o)) nested=true; }); if(!nested) tops.push(el); });
+  tops.forEach(function(el,i){ enhance(el,i); });
+}
+var pending=false;
+function schedule(){ if(pending) return; pending=true; setTimeout(function(){ pending=false; scan(); },80); }
+new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener(&#x27;click&#x27;,function(e){
+  if(!e.target.closest) return;
+  var kb=e.target.closest(&#x27;.known-btn,.btn-known,.knownBtn,.knownbtn&#x27;); if(!kb) return;
+  var card=kb.closest(&#x27;[data-enh-num]&#x27;); if(!card) return;
+  var num=card.getAttribute(&#x27;data-enh-num&#x27;);
+  setTimeout(function(){
+    var cur=document.querySelector(&#x27;[data-enh-num=&quot;&#x27;+num+&#x27;&quot;]&#x27;);
+    if(cur&amp;&amp;cur.classList.contains(&#x27;known&#x27;)&amp;&amp;unknown[num]){ delete unknown[num]; saveU(); syncCard(cur); }
+  },90);
+},false);
+window.addEventListener(&#x27;storage&#x27;,function(e){ if(e.key===FKEY||e.key===UKEY){ load(); document.querySelectorAll(&#x27;[data-enh-num]&#x27;).forEach(syncCard); } });
+scan(); setTimeout(scan,400); setTimeout(scan,1200);
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;" allow="clipboard-write" scrolling="no" style="width:100%;border:0;display:block;min-height:900px" onload="try{this.style.height=(this.contentDocument.documentElement.scrollHeight+24)+'px';}catch(e){}"></iframe>
+<p class="totop"><a href="#top">↑ بازگشت به بالا</a></p>
+</section>
 </main>
 <script>
 (function () {
@@ -16195,7 +17361,8 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     { sectionId: 'ch28', ukey: 'guyton-ch28-unknown', fkey: 'guyton-ch28-flagged' },
     { sectionId: 'ch29', ukey: 'guyton-ch29-unknown', fkey: 'guyton-ch29-flagged' },
     { sectionId: 'ch30', ukey: 'guyton-ch30-hub-unknown', fkey: 'guyton-ch30-flagged' },
-    { sectionId: 'ch31', ukey: 'guyton-ch31-hub-unknown', fkey: 'guyton-ch31-flagged' }
+    { sectionId: 'ch31', ukey: 'guyton-ch31-hub-unknown', fkey: 'guyton-ch31-flagged' },
+    { sectionId: 'ch33', ukey: 'guyton-ch33-hub-unknown', fkey: 'guyton-ch33-flagged' }
   ];
   window.__MANUS_CARDS = MANUS_CARDS;
   var SOURCES = [
@@ -16780,7 +17947,8 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
     ch28: ['guyton-ch28-unknown', 'guyton-ch28-flagged'],
     ch29: ['guyton-ch29-unknown', 'guyton-ch29-flagged'],
     ch30: ['guyton-ch30-hub-unknown', 'guyton-ch30-flagged'],
-    ch31: ['guyton-ch31-hub-unknown', 'guyton-ch31-flagged']
+    ch31: ['guyton-ch31-hub-unknown', 'guyton-ch31-flagged'],
+    ch33: ['guyton-ch33-hub-unknown', 'guyton-ch33-flagged']
   };
   var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
   function readSet(k) {

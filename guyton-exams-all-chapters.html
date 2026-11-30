@@ -26,9 +26,9 @@ main { max-width: 920px; margin: 0 auto; padding: 10px 18px 60px; }
 .note { background: #eef5fb; border-right: 4px solid #0b3d62; padding: 10px 14px; margin: 18px 0; font-size: 11pt; font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; }
 
 
-.srcsel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; position: sticky; top: var(--topbar-h, 132px); z-index: 40; background: #fff; padding: 8px 0; border-bottom: 1px solid #eee5d5; }
+.srcsel { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; align-items: center; margin: 0 0 12px; position: sticky; top: var(--topbar-h, 132px); z-index: 40; background: #fff; padding: 8px 0; border-bottom: 1px solid #eee5d5; }
 .srcsel .srcsel-label { font-size: 10.5pt; color: #555; font-weight: 700; }
-.srcsel-btn { font-family: inherit; font-size: 10.5pt; padding: 3px 13px; border-radius: 20px; border: 1.5px solid #0b3d62; background: #fff; color: #0b3d62; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.srcsel-btn { font-family: inherit; font-size: 10.5pt; padding: 3px 13px; border-radius: 20px; border: 1.5px solid #0b3d62; background: #fff; color: #0b3d62; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .srcsel-btn:hover { background: #eef5fb; }
 .srcsel-btn.active { background: #0b3d62; color: #fff; }
 .srcsel-btn .src-logo { height: 17px; width: 17px; object-fit: contain; border-radius: 4px; flex: 0 0 auto; }
