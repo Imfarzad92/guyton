@@ -18098,7 +18098,7 @@ scan(); setTimeout(scan,400); setTimeout(scan,1200);
         setTimeout(function () { sync(); syncProgress(); }, 250);
         setTimeout(function () { sync(); syncProgress(); refreshViews(); }, 850);
       }
-      unkBtn.addEventListener('click', function () { clickInFrame(frame, num, '.enh-unk'); afterMark(); });
+      unkBtn.addEventListener('click', function () { clickInFrame(frame, num, '.unknown-btn,.enh-unk'); afterMark(); });
       knBtn.addEventListener('click', function () { clickInFrame(frame, num, '.known-btn, .btn-known, .knownBtn, .knownbtn'); afterMark(); });
       flBtn.addEventListener('click', function () { clickInFrame(frame, num, '.enh-flag'); afterMark(); });
       // Button order matches the Manus cards: «بلد نیستم», then «بلدم», then flag.
